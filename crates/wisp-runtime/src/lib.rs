@@ -2,6 +2,7 @@
 
 pub mod builtins;
 pub mod certificate;
+pub mod checkpoint_forensics;
 pub mod decoder;
 mod decoder_api;
 mod decoder_weights;

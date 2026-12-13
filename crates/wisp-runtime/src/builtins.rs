@@ -113,6 +113,14 @@ pub const NAMES: &[&str] = &[
     "ninfer_resource",
     "ninfer_tokens",
     "ninfer_rewrite",
+    // checkpoint & hardware provenance forensics
+    "philox4x32_10",
+    "philox_gpu_probe",
+    "mantissa_profile",
+    "spectral_alpha",
+    "subspace_lineage",
+    "weight_decay_profile",
+    "diff_rank_audit",
     // forensics, vocab/Unicode, solvers, and I/O
     "tok_decode_vocab",
     "utf8_codepoints",
@@ -1505,6 +1513,9 @@ pub fn call(
         // ------------------------------------------------ networks
         n if crate::gguf::NAMES.contains(&n) => crate::gguf::call(it, name, a, span),
         n if crate::ninfer::NAMES.contains(&n) => crate::ninfer::call(it, name, a, span),
+        n if crate::checkpoint_forensics::NAMES.contains(&n) => {
+            crate::checkpoint_forensics::call(it, name, a, span)
+        }
         n if crate::forensics::NAMES.contains(&n) => {
             crate::forensics::call(it, name, a, span, nargout)
         }
