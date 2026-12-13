@@ -72,26 +72,57 @@ pub fn philox_box_muller_4(words: [u32; 4]) -> [f64; 4] {
 }
 
 /// Generates `n` Box-Muller normal values at linear indices `start_idx..start_idx+n`
-/// under a PyTorch CUDA grid of `grid_threads` (`SMs * 2048`) where thread `t = idx % grid_threads`
-/// draws Philox subsequence `t` at counter `idx / grid_threads`.
-pub fn philox_strided_normals(seed: u64, start_idx: usize, n: usize, grid_threads: usize) -> Vec<f64> {
+/// under a PyTorch CUDA grid of `grid_threads` (`SMs * 2048`) and base `philox_offset`
+/// (in element units, matching PyTorch `PhiloxCudaState` where `offset` advances in multiples of 4).
+pub fn philox_strided_normals_offset(
+    seed: u64,
+    start_idx: usize,
+    n: usize,
+    grid_threads: usize,
+    philox_offset: u64,
+) -> Vec<f64> {
     let key = [(seed & 0xFFFF_FFFF) as u32, (seed >> 32) as u32];
     let g = grid_threads.max(1);
+    let base_blk = philox_offset / 4;
     let mut out = vec![0.0f64; n];
-    // Group by 4-element vector stride or elementwise thread assignment
-    out.par_iter_mut().enumerate().for_each(|(j, slot)| {
-        let idx = start_idx + j;
-        let tid = (idx % g) as u32;
-        let step = (idx / g) as u32;
-        let blk = philox4x32_10_block([step / 4, 0, tid, 0], key);
-        let z = philox_box_muller_4(blk);
-        *slot = z[(step % 4) as usize];
-    });
+    if n >= 512 {
+        out.par_iter_mut().enumerate().for_each(|(j, slot)| {
+            let idx = start_idx + j;
+            let tid = (idx % g) as u32;
+            let step = (idx / g) as u64;
+            let blk_ctr = base_blk.wrapping_add(step / 4);
+            let blk = philox4x32_10_block(
+                [blk_ctr as u32, (blk_ctr >> 32) as u32, tid, 0],
+                key,
+            );
+            let z = philox_box_muller_4(blk);
+            *slot = z[(step % 4) as usize];
+        });
+    } else {
+        for (j, slot) in out.iter_mut().enumerate() {
+            let idx = start_idx + j;
+            let tid = (idx % g) as u32;
+            let step = (idx / g) as u64;
+            let blk_ctr = base_blk.wrapping_add(step / 4);
+            let blk = philox4x32_10_block(
+                [blk_ctr as u32, (blk_ctr >> 32) as u32, tid, 0],
+                key,
+            );
+            let z = philox_box_muller_4(blk);
+            *slot = z[(step % 4) as usize];
+        }
+    }
     out
+}
+
+/// Generates `n` Box-Muller normal values at `philox_offset = 0`.
+pub fn philox_strided_normals(seed: u64, start_idx: usize, n: usize, grid_threads: usize) -> Vec<f64> {
+    philox_strided_normals_offset(seed, start_idx, n, grid_threads, 0)
 }
 
 /// Known NVIDIA GPU SM counts and their PyTorch CUDA initialization thread grid (`SMs * 2048`).
 const GPU_SIGNATURES: &[(&str, usize)] = &[
+    ("H20 (78 SMs)", 78),
     ("A100/A800 (108 SMs)", 108),
     ("RTX_4090 (128 SMs)", 128),
     ("H100/H800/H200 (132 SMs)", 132),
@@ -322,33 +353,38 @@ fn expect_num(v: &Value, what: &str, span: Span) -> R<f64> {
 
 pub fn call(_it: &mut Interp, name: &str, a: &[Value], span: Span) -> R<Vec<Value>> {
     match name {
-        // philox4x32_10(seed, start_idx, n [, grid_threads])
+        // philox4x32_10(seed, start_idx, n [, grid_threads [, philox_offset]])
         "philox4x32_10" => {
-            if a.len() < 3 || a.len() > 4 {
+            if a.len() < 3 || a.len() > 5 {
                 return Err(err(
                     "E-ARITY",
-                    "philox4x32_10(seed, start_idx, n [, grid_threads]) takes 3 or 4 arguments",
+                    "philox4x32_10(seed, start_idx, n [, grid_threads [, philox_offset]]) takes 3 to 5 arguments",
                     span,
                 ));
             }
             let seed = expect_num(&a[0], "seed", span)? as u64;
             let start = expect_num(&a[1], "start_idx", span)? as usize;
             let n = expect_num(&a[2], "n", span)? as usize;
-            let g = if a.len() == 4 {
+            let g = if a.len() >= 4 {
                 expect_num(&a[3], "grid_threads", span)? as usize
             } else {
                 132 * 2048 // default H100 grid
             };
-            let vals = philox_strided_normals(seed, start, n, g);
+            let philox_offset = if a.len() == 5 {
+                expect_num(&a[4], "philox_offset", span)? as u64
+            } else {
+                0
+            };
+            let vals = philox_strided_normals_offset(seed, start, n, g, philox_offset);
             Ok(vec![Value::Arr(Tensor::new(vec![1, n], vals, Tag::Lit))])
         }
 
-        // philox_gpu_probe(W, row_idx, seeds [, linear_offset [, extra_sm_counts]])
+        // philox_gpu_probe(W, row_idx, seeds [, linear_offset [, extra_sm_counts [, philox_offsets]]])
         "philox_gpu_probe" => {
-            if a.len() < 3 || a.len() > 5 {
+            if a.len() < 3 || a.len() > 6 {
                 return Err(err(
                     "E-ARITY",
-                    "philox_gpu_probe(W, row_idx, seeds [, linear_offset [, sm_counts]]) takes 3 to 5 arguments",
+                    "philox_gpu_probe(W, row_idx, seeds [, linear_offset [, sm_counts [, philox_offsets]]]) takes 3 to 6 arguments",
                     span,
                 ));
             }
@@ -377,7 +413,7 @@ pub fn call(_it: &mut Interp, name: &str, a: &[Value], span: Span) -> R<Vec<Valu
                 .iter()
                 .map(|&(label, sms)| (label.to_string(), sms))
                 .collect();
-            if a.len() == 5 {
+            if a.len() >= 5 {
                 let extra = expect_tensor(&a[4], "sm_counts", span)?;
                 for &s in &extra.data {
                     let sms = s as usize;
@@ -386,29 +422,55 @@ pub fn call(_it: &mut Interp, name: &str, a: &[Value], span: Span) -> R<Vec<Valu
                     }
                 }
             }
+            let philox_offsets: Vec<u64> = if a.len() == 6 {
+                let off_t = expect_tensor(&a[5], "philox_offsets", span)?;
+                if off_t.data.is_empty() {
+                    vec![0]
+                } else {
+                    off_t.data.iter().map(|&x| x as u64).collect()
+                }
+            } else {
+                vec![0]
+            };
 
             let target_row = &w.data[row_idx * cols..(row_idx + 1) * cols];
+            let use_screen = philox_offsets.len() > 1 && cols >= 128;
+            let screen_n = 32usize.min(cols);
 
-            // Search all (candidate_gpu, seed) pairs in parallel
-            let pairs: Vec<(usize, u64)> = (0..candidates.len())
-                .flat_map(|ci| seeds.iter().map(move |&s| (ci, s)))
-                .collect();
+            // Search all (candidate_gpu, seed, philox_offset) triples in parallel
+            let mut triples: Vec<(usize, u64, u64)> =
+                Vec::with_capacity(candidates.len() * seeds.len() * philox_offsets.len());
+            for ci in 0..candidates.len() {
+                for &s in &seeds {
+                    for &po in &philox_offsets {
+                        triples.push((ci, s, po));
+                    }
+                }
+            }
 
-            let results: Vec<(f64, usize, u64)> = pairs
+            let results: Vec<(f64, usize, u64, u64)> = triples
                 .par_iter()
-                .map(|&(ci, seed)| {
+                .map(|&(ci, seed, po)| {
                     let sms = candidates[ci].1;
-                    let sim = philox_strided_normals(seed, start_idx, cols, sms * 2048);
+                    let g = sms * 2048;
+                    if use_screen {
+                        let sim_s = philox_strided_normals_offset(seed, start_idx, screen_n, g, po);
+                        let sc = pearson_abs(&target_row[..screen_n], &sim_s);
+                        if sc < 0.32 {
+                            return (0.0, ci, seed, po);
+                        }
+                    }
+                    let sim = philox_strided_normals_offset(seed, start_idx, cols, g, po);
                     let corr = pearson_abs(target_row, &sim);
-                    (corr, ci, seed)
+                    (corr, ci, seed, po)
                 })
                 .collect();
 
-            let mut best = (0.0f64, 0usize, 0u64);
+            let mut best = (0.0f64, 0usize, 0u64, 0u64);
             let mut per_gpu_best: IndexMap<String, Value> = IndexMap::new();
-            for &(corr, ci, seed) in &results {
+            for &(corr, ci, seed, po) in &results {
                 if corr > best.0 {
-                    best = (corr, ci, seed);
+                    best = (corr, ci, seed, po);
                 }
                 let label = &candidates[ci].0;
                 let prev = per_gpu_best
@@ -438,6 +500,7 @@ pub fn call(_it: &mut Interp, name: &str, a: &[Value], span: Span) -> R<Vec<Valu
                 Value::num((candidates[best.1].1 * 2048) as f64),
             );
             m.insert("best_seed".into(), Value::num(best.2 as f64));
+            m.insert("best_philox_offset".into(), Value::num(best.3 as f64));
             m.insert("best_corr".into(), Value::num(best.0));
             m.insert("z_score".into(), Value::num(z_score));
             m.insert("scores".into(), Value::strukt(per_gpu_best));
