@@ -116,6 +116,9 @@ pub const NAMES: &[&str] = &[
     // checkpoint & hardware provenance forensics
     "philox4x32_10",
     "philox_gpu_probe",
+    "philox_block_probe",
+    "curand_sfu_match",
+    "bf16_mantissa_comb",
     "mantissa_profile",
     "spectral_alpha",
     "subspace_lineage",

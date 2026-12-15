@@ -20,6 +20,9 @@ use wisp_syntax::Span;
 pub const NAMES: &[&str] = &[
     "philox4x32_10",
     "philox_gpu_probe",
+    "philox_block_probe",
+    "curand_sfu_match",
+    "bf16_mantissa_comb",
     "mantissa_profile",
     "spectral_alpha",
     "subspace_lineage",
@@ -68,7 +71,8 @@ pub fn philox_box_muller_4(words: [u32; 4]) -> [f64; 4] {
     let t0 = 2.0 * PI * u1;
     let r1 = (-2.0 * u2.ln()).sqrt();
     let t1 = 2.0 * PI * u3;
-    [r0 * t0.cos(), r0 * t0.sin(), r1 * t1.cos(), r1 * t1.sin()]
+    // NVIDIA cuRAND `curand_box_muller` / PyTorch CUDA convention: sin first, cos second.
+    [r0 * t0.sin(), r0 * t0.cos(), r1 * t1.sin(), r1 * t1.cos()]
 }
 
 /// Generates `n` Box-Muller normal values at linear indices `start_idx..start_idx+n`
@@ -131,6 +135,109 @@ const GPU_SIGNATURES: &[(&str, usize)] = &[
     ("GB200/GB300 (152 SMs)", 152),
     ("RTX_5090 (170 SMs)", 170),
 ];
+
+/// Extended 22-layout GPU table matching Checkpoint Forensics 2 (Dec 2026) multi-layout probes.
+const GPU_SIGNATURES_22: &[(&str, usize)] = &[
+    ("T4 (40 SMs)", 40),
+    ("L4 (58 SMs)", 58),
+    ("A10/A10G (72 SMs)", 72),
+    ("H20 (78 SMs)", 78),
+    ("V100 (80 SMs)", 80),
+    ("A30 (56 SMs)", 56),
+    ("RTX_3090 (82 SMs)", 82),
+    ("RTX_4080 (76 SMs)", 76),
+    ("A40/A6000 (84 SMs)", 84),
+    ("H100_PCIe (114 SMs)", 114),
+    ("A100/A800 (108 SMs)", 108),
+    ("RTX_4090 (128 SMs)", 128),
+    ("H100/H800/H200 (132 SMs)", 132),
+    ("L40S/RTX_6000Ada (142 SMs)", 142),
+    ("B200/B300 (148 SMs)", 148),
+    ("GB200/GB300 (152 SMs)", 152),
+    ("RTX_5090 (170 SMs)", 170),
+    ("B100_136 (136 SMs)", 136),
+    ("Custom_144 (144 SMs)", 144),
+    ("Custom_160 (160 SMs)", 160),
+    ("Custom_168 (168 SMs)", 168),
+    ("MI300X_304 (304 CUs)", 304),
+];
+
+/// Single-precision `f32` Box-Muller (approximating NVIDIA `curand_normal4` SFU path).
+#[inline]
+pub fn philox_box_muller_4_f32(words: [u32; 4]) -> [f32; 4] {
+    const SCALE: f32 = 1.0f32 / 4294967296.0f32;
+    const TWO_PI: f32 = std::f32::consts::TAU;
+    let u0 = ((words[0] as f32) + 0.5f32) * SCALE;
+    let u1 = ((words[1] as f32) + 0.5f32) * SCALE;
+    let u2 = ((words[2] as f32) + 0.5f32) * SCALE;
+    let u3 = ((words[3] as f32) + 0.5f32) * SCALE;
+    let r0 = (-2.0f32 * u0.ln()).sqrt();
+    let t0 = TWO_PI * u1;
+    let r1 = (-2.0f32 * u2.ln()).sqrt();
+    let t1 = TWO_PI * u3;
+    // NVIDIA cuRAND `curand_normal4` convention: sin first, cos second.
+    [r0 * t0.sin(), r0 * t0.cos(), r1 * t1.sin(), r1 * t1.cos()]
+}
+
+#[inline]
+fn f32_to_bf16_rne(v: f32) -> u16 {
+    let bits = v.to_bits();
+    let lsb = (bits >> 16) & 1;
+    ((bits.wrapping_add(0x7FFF).wrapping_add(lsb)) >> 16) as u16
+}
+
+/// Streaming zero-allocation Pearson correlation between pre-centered `target` (with precomputed `target_norm`)
+/// and a Philox4x32-10 strided normal stream at `(seed, start_idx, grid_threads, philox_offset)`.
+fn philox_stream_corr(
+    target: &[f64],
+    target_norm: f64,
+    seed: u64,
+    start_idx: usize,
+    grid_threads: usize,
+    philox_offset: u64,
+) -> f64 {
+    let n = target.len();
+    if n < 2 || target_norm <= 0.0 {
+        return 0.0;
+    }
+    let key = [(seed & 0xFFFF_FFFF) as u32, (seed >> 32) as u32];
+    let g = grid_threads.max(1);
+    let base_blk = philox_offset / 4;
+    let chunk = 4096usize;
+    let (dot, sum_y, sum_y2) = target
+        .par_chunks(chunk)
+        .enumerate()
+        .map(|(ci, slice)| {
+            let base_j = ci * chunk;
+            let mut d = 0.0f64;
+            let mut sy = 0.0f64;
+            let mut sy2 = 0.0f64;
+            for (k, &x) in slice.iter().enumerate() {
+                let idx = start_idx + base_j + k;
+                let tid = (idx % g) as u32;
+                let step = (idx / g) as u64;
+                let blk_ctr = base_blk.wrapping_add(step / 4);
+                let blk = philox4x32_10_block(
+                    [blk_ctr as u32, (blk_ctr >> 32) as u32, tid, 0],
+                    key,
+                );
+                let z = philox_box_muller_4(blk)[(step % 4) as usize];
+                d += x * z;
+                sy += z;
+                sy2 += z * z;
+            }
+            (d, sy, sy2)
+        })
+        .reduce(|| (0.0, 0.0, 0.0), |a, b| (a.0 + b.0, a.1 + b.1, a.2 + b.2));
+    // target is already zero-mean (or close to zero-mean), so num = dot
+    let var_y = (sum_y2 - (sum_y * sum_y) / (n as f64)).max(0.0);
+    let den = target_norm * var_y.sqrt();
+    if den <= 0.0 {
+        0.0
+    } else {
+        (dot / den).abs()
+    }
+}
 
 fn pearson_abs(a: &[f64], b: &[f64]) -> f64 {
     let n = a.len().min(b.len());
@@ -890,6 +997,381 @@ pub fn call(_it: &mut Interp, name: &str, a: &[Value], span: Span) -> R<Vec<Valu
                 "singular_values".into(),
                 Value::Arr(Tensor::new(vec![1, svals.len()], svals, Tag::Lit)),
             );
+            Ok(vec![Value::strukt(m)])
+        }
+
+        // philox_block_probe(W, row_start, seeds, philox_offsets [, sm_counts [, col_demean]])
+        // Checkpoint Forensics 2 (Dec 2026) multi-row block probe:
+        // subtracts column means to expose weak surviving initialization traces (0.002..0.055)
+        // across millions of elements, tests 22 GPU SM layouts, and runs built-in negative controls.
+        "philox_block_probe" => {
+            if a.len() < 4 || a.len() > 6 {
+                return Err(err(
+                    "E-ARITY",
+                    "philox_block_probe(W, row_start, seeds, philox_offsets [, sm_counts [, col_demean]]) takes 4 to 6 arguments",
+                    span,
+                ));
+            }
+            let w = expect_tensor(&a[0], "W", span)?;
+            if w.shape.len() != 2 {
+                return Err(err("E-SHAPE", "W must be a 2D matrix [rows, cols]", span));
+            }
+            let (rows, cols) = (w.shape[0], w.shape[1]);
+            let row_start = expect_num(&a[1], "row_start", span)? as usize;
+            let seeds_t = expect_tensor(&a[2], "seeds", span)?;
+            let seeds: Vec<u64> = seeds_t.data.iter().map(|&x| x as u64).collect();
+            let offs_t = expect_tensor(&a[3], "philox_offsets", span)?;
+            let philox_offsets: Vec<u64> = if offs_t.data.is_empty() {
+                vec![0]
+            } else {
+                offs_t.data.iter().map(|&x| x as u64).collect()
+            };
+            let mut candidates: Vec<(String, usize)> = GPU_SIGNATURES_22
+                .iter()
+                .map(|&(label, sms)| (label.to_string(), sms))
+                .collect();
+            if a.len() >= 5 {
+                let extra = expect_tensor(&a[4], "sm_counts", span)?;
+                if !extra.data.is_empty() {
+                    candidates.clear();
+                    for &s in &extra.data {
+                        let sms = s as usize;
+                        if sms > 0 {
+                            let label = GPU_SIGNATURES_22
+                                .iter()
+                                .find(|&&(_, m)| m == sms)
+                                .map(|&(l, _)| l.to_string())
+                                .unwrap_or_else(|| format!("Custom ({sms} SMs)"));
+                            candidates.push((label, sms));
+                        }
+                    }
+                }
+            }
+            let col_demean = if a.len() == 6 {
+                expect_num(&a[5], "col_demean", span)? != 0.0
+            } else {
+                true
+            };
+
+            let n_total = rows * cols;
+            let linear_start = row_start * cols;
+
+            // Prepare demeaned flattened target vector
+            let mut target = w.data.clone();
+            if col_demean && rows > 1 {
+                let mut col_means = vec![0.0f64; cols];
+                for r in 0..rows {
+                    let row_slice = &target[r * cols..(r + 1) * cols];
+                    for c in 0..cols {
+                        col_means[c] += row_slice[c];
+                    }
+                }
+                let inv_r = 1.0 / (rows as f64);
+                for c in 0..cols {
+                    col_means[c] *= inv_r;
+                }
+                target.par_chunks_mut(cols).for_each(|row_slice| {
+                    for c in 0..cols {
+                        row_slice[c] -= col_means[c];
+                    }
+                });
+            }
+            // Global zero-mean centering
+            let g_mean = target.par_iter().sum::<f64>() / (n_total as f64);
+            target.par_iter_mut().for_each(|x| *x -= g_mean);
+            let target_norm = target.par_iter().map(|&x| x * x).sum::<f64>().sqrt();
+
+            let mut triples: Vec<(usize, u64, u64)> =
+                Vec::with_capacity(candidates.len() * seeds.len() * philox_offsets.len());
+            for ci in 0..candidates.len() {
+                for &s in &seeds {
+                    for &po in &philox_offsets {
+                        triples.push((ci, s, po));
+                    }
+                }
+            }
+
+            // 2-stage screening when searching many triples on a large block
+            let screen_n = (65536usize).min(n_total);
+            let use_screen = triples.len() > 32 && n_total > screen_n * 2;
+            let screen_slice = &target[..screen_n];
+            let screen_norm = screen_slice.iter().map(|&x| x * x).sum::<f64>().sqrt();
+            let screen_thresh = 3.2 / (screen_n as f64).sqrt();
+
+            let results: Vec<(f64, usize, u64, u64)> = if use_screen {
+                // Parallelize across triples during screening
+                let survivors: Vec<(usize, u64, u64)> = triples
+                    .par_iter()
+                    .filter_map(|&(ci, seed, po)| {
+                        let g = candidates[ci].1 * 2048;
+                        let key = [(seed & 0xFFFF_FFFF) as u32, (seed >> 32) as u32];
+                        let base_blk = po / 4;
+                        let mut dot = 0.0f64;
+                        let mut sy = 0.0f64;
+                        let mut sy2 = 0.0f64;
+                        for (j, &x) in screen_slice.iter().enumerate() {
+                            let idx = linear_start + j;
+                            let tid = (idx % g) as u32;
+                            let step = (idx / g) as u64;
+                            let blk_ctr = base_blk.wrapping_add(step / 4);
+                            let blk = philox4x32_10_block(
+                                [blk_ctr as u32, (blk_ctr >> 32) as u32, tid, 0],
+                                key,
+                            );
+                            let z = philox_box_muller_4(blk)[(step % 4) as usize];
+                            dot += x * z;
+                            sy += z;
+                            sy2 += z * z;
+                        }
+                        let vy = (sy2 - sy * sy / (screen_n as f64)).max(0.0);
+                        let den = screen_norm * vy.sqrt();
+                        let sc = if den > 0.0 { (dot / den).abs() } else { 0.0 };
+                        if sc >= screen_thresh {
+                            Some((ci, seed, po))
+                        } else {
+                            None
+                        }
+                    })
+                    .collect();
+                survivors
+                    .into_iter()
+                    .map(|(ci, seed, po)| {
+                        let g = candidates[ci].1 * 2048;
+                        let c = philox_stream_corr(&target, target_norm, seed, linear_start, g, po);
+                        (c, ci, seed, po)
+                    })
+                    .collect()
+            } else {
+                triples
+                    .into_iter()
+                    .map(|(ci, seed, po)| {
+                        let g = candidates[ci].1 * 2048;
+                        let c = philox_stream_corr(&target, target_norm, seed, linear_start, g, po);
+                        (c, ci, seed, po)
+                    })
+                    .collect()
+            };
+
+            let mut best = (0.0f64, 0usize, seeds.first().copied().unwrap_or(0), philox_offsets[0]);
+            let mut per_gpu_best: IndexMap<String, Value> = IndexMap::new();
+            for &(corr, ci, seed, po) in &results {
+                if corr > best.0 {
+                    best = (corr, ci, seed, po);
+                }
+                let label = &candidates[ci].0;
+                let prev = per_gpu_best
+                    .get(label)
+                    .and_then(as_f64)
+                    .unwrap_or(-1.0);
+                if corr > prev {
+                    per_gpu_best.insert(label.clone(), Value::num(corr));
+                }
+            }
+
+            // Built-in negative controls (Checkpoint Forensics 2 protocol)
+            let best_g = candidates[best.1].1 * 2048;
+            let ctrl_seed_m1 = philox_stream_corr(
+                &target,
+                target_norm,
+                best.2.wrapping_sub(1),
+                linear_start,
+                best_g,
+                best.3,
+            );
+            let ctrl_off_p4 = philox_stream_corr(
+                &target,
+                target_norm,
+                best.2,
+                linear_start,
+                best_g,
+                best.3.wrapping_add(4),
+            );
+            let z_score = best.0 * (n_total as f64).sqrt();
+            let ctrl_max = ctrl_seed_m1.max(ctrl_off_p4);
+            let detected = z_score > 6.0 && best.0 > 3.0 * ctrl_max.max(1e-6);
+
+            let mut m = IndexMap::new();
+            m.insert("detected".into(), Value::boolean(detected));
+            m.insert("best_gpu".into(), Value::str(&candidates[best.1].0));
+            m.insert("best_sm_count".into(), Value::num(candidates[best.1].1 as f64));
+            m.insert("best_seed".into(), Value::num(best.2 as f64));
+            m.insert("best_philox_offset".into(), Value::num(best.3 as f64));
+            m.insert("best_corr".into(), Value::num(best.0));
+            m.insert("z_score".into(), Value::num(z_score));
+            m.insert("n_elements".into(), Value::num(n_total as f64));
+            m.insert("ctrl_seed_minus1_corr".into(), Value::num(ctrl_seed_m1));
+            m.insert("ctrl_offset_plus4_corr".into(), Value::num(ctrl_off_p4));
+            m.insert("scores".into(), Value::strukt(per_gpu_best));
+            Ok(vec![Value::strukt(m)])
+        }
+
+        // curand_sfu_match(W, seed, start_idx [, grid_threads [, philox_offset [, scale]]])
+        // DeepSeek-V4.1-Flash NVIDIA curand_normal4 f32 vs IEEE f64 BF16 tie-breaker test.
+        // Set grid_threads = 0 for linear (non-SM-strided) Philox stream.
+        "curand_sfu_match" => {
+            if a.len() < 3 || a.len() > 6 {
+                return Err(err(
+                    "E-ARITY",
+                    "curand_sfu_match(W, seed, start_idx [, grid_threads [, philox_offset [, scale]]]) takes 3 to 6 arguments",
+                    span,
+                ));
+            }
+            let w = expect_tensor(&a[0], "W", span)?;
+            let seed = expect_num(&a[1], "seed", span)? as u64;
+            let start_idx = expect_num(&a[2], "start_idx", span)? as usize;
+            let grid_threads = if a.len() >= 4 {
+                expect_num(&a[3], "grid_threads", span)? as usize
+            } else {
+                0 // linear stream by default
+            };
+            let philox_offset = if a.len() >= 5 {
+                expect_num(&a[4], "philox_offset", span)? as u64
+            } else {
+                0
+            };
+            let scale = if a.len() == 6 {
+                expect_num(&a[5], "scale", span)?
+            } else {
+                // Estimate scale from target std
+                let n = w.data.len() as f64;
+                let mean = w.data.iter().sum::<f64>() / n;
+                (w.data.iter().map(|&x| (x - mean).powi(2)).sum::<f64>() / n).sqrt()
+            };
+
+            let key = [(seed & 0xFFFF_FFFF) as u32, (seed >> 32) as u32];
+            let base_blk = philox_offset / 4;
+            let n = w.data.len();
+
+            let (f32_hits, f64_hits, tb_total, tb_f32_wins, tb_f64_wins) = (0..n)
+                .into_par_iter()
+                .map(|j| {
+                    let idx = start_idx + j;
+                    let (blk, lane) = if grid_threads == 0 {
+                        // Linear sequence: 4 consecutive values per Philox block
+                        let blk_ctr = base_blk.wrapping_add((idx / 4) as u64);
+                        (
+                            philox4x32_10_block([blk_ctr as u32, (blk_ctr >> 32) as u32, 0, 0], key),
+                            idx % 4,
+                        )
+                    } else {
+                        let tid = (idx % grid_threads) as u32;
+                        let step = (idx / grid_threads) as u64;
+                        let blk_ctr = base_blk.wrapping_add(step / 4);
+                        (
+                            philox4x32_10_block([blk_ctr as u32, (blk_ctr >> 32) as u32, tid, 0], key),
+                            (step % 4) as usize,
+                        )
+                    };
+                    let z32 = philox_box_muller_4_f32(blk)[lane] * (scale as f32);
+                    let z64 = (philox_box_muller_4(blk)[lane] * scale) as f32;
+                    let b_obs = f32_to_bf16_rne(w.data[j] as f32);
+                    let b32 = f32_to_bf16_rne(z32);
+                    let b64 = f32_to_bf16_rne(z64);
+                    let h32 = usize::from(b_obs == b32);
+                    let h64 = usize::from(b_obs == b64);
+                    if b32 != b64 {
+                        (h32, h64, 1usize, h32, h64)
+                    } else {
+                        (h32, h64, 0usize, 0usize, 0usize)
+                    }
+                })
+                .reduce(
+                    || (0, 0, 0, 0, 0),
+                    |a, b| (a.0 + b.0, a.1 + b.1, a.2 + b.2, a.3 + b.3, a.4 + b.4),
+                );
+
+            let mut m = IndexMap::new();
+            m.insert("n_elements".into(), Value::num(n as f64));
+            m.insert("scale_used".into(), Value::num(scale));
+            m.insert("f32_match_rate".into(), Value::num(f32_hits as f64 / n.max(1) as f64));
+            m.insert("f64_match_rate".into(), Value::num(f64_hits as f64 / n.max(1) as f64));
+            m.insert("tie_breaker_total".into(), Value::num(tb_total as f64));
+            m.insert("tie_breaker_f32_wins".into(), Value::num(tb_f32_wins as f64));
+            m.insert("tie_breaker_f64_wins".into(), Value::num(tb_f64_wins as f64));
+            Ok(vec![Value::strukt(m)])
+        }
+
+        // bf16_mantissa_comb(W [, target_exp])
+        // Detects missing BF16 mantissa bins (comb artifacts) caused by BF16 checkpoint reload
+        // followed by post-training weight decay vs continuous FP32 master weights.
+        "bf16_mantissa_comb" => {
+            if a.is_empty() || a.len() > 2 {
+                return Err(err(
+                    "E-ARITY",
+                    "bf16_mantissa_comb(W [, target_exp]) takes 1 or 2 arguments",
+                    span,
+                ));
+            }
+            let w = expect_tensor(&a[0], "W", span)?;
+            if w.data.is_empty() {
+                return Err(err("E-SHAPE", "W must be non-empty", span));
+            }
+            let mut exp_counts = [0usize; 256];
+            for &v in &w.data {
+                let u16_bits = f32_to_bf16_rne(v as f32);
+                let exp = ((u16_bits >> 7) & 0xFF) as usize;
+                if exp > 0 && exp < 255 {
+                    exp_counts[exp] += 1;
+                }
+            }
+            let chosen_exp = if a.len() == 2 {
+                (expect_num(&a[1], "target_exp", span)? as usize).clamp(1, 254)
+            } else {
+                // Auto-select peak populated exponent band
+                (1..255).max_by_key(|&e| exp_counts[e]).unwrap_or(120)
+            };
+
+            let mut bins = [0usize; 128];
+            let mut n_band = 0usize;
+            let mut even_cnt = 0usize;
+            for &v in &w.data {
+                let u16_bits = f32_to_bf16_rne(v as f32);
+                let exp = ((u16_bits >> 7) & 0xFF) as usize;
+                if exp == chosen_exp {
+                    let mant = (u16_bits & 0x7F) as usize;
+                    bins[mant] += 1;
+                    n_band += 1;
+                    if mant % 2 == 0 {
+                        even_cnt += 1;
+                    }
+                }
+            }
+            let missing_bins = bins.iter().filter(|&&c| c == 0).count();
+            // Linear trend removal across mantissa 0..127 for residual chi2/dof
+            let mean_b = (n_band as f64) / 128.0;
+            let mut num_s = 0.0f64;
+            let mut den_s = 0.0f64;
+            for i in 0..128 {
+                let di = (i as f64) - 63.5;
+                num_s += di * ((bins[i] as f64) - mean_b);
+                den_s += di * di;
+            }
+            let slope = if den_s > 0.0 { num_s / den_s } else { 0.0 };
+            let mut chi2 = 0.0f64;
+            for i in 0..128 {
+                let pred = (mean_b + slope * ((i as f64) - 63.5)).max(1.0);
+                let diff = (bins[i] as f64) - pred;
+                chi2 += (diff * diff) / pred;
+            }
+            let resid_chi2_dof = chi2 / 126.0;
+            let even_lsb = if n_band > 0 {
+                (even_cnt as f64) / (n_band as f64)
+            } else {
+                0.5
+            };
+            let verdict = if missing_bins >= 3 && n_band >= 5000 || resid_chi2_dof > 8.0 {
+                "bf16-reload-or-bf16-decay"
+            } else {
+                "fp32-master-single-export"
+            };
+
+            let mut m = IndexMap::new();
+            m.insert("exponent".into(), Value::num(chosen_exp as f64));
+            m.insert("n_in_band".into(), Value::num(n_band as f64));
+            m.insert("missing_bins".into(), Value::num(missing_bins as f64));
+            m.insert("resid_chi2_dof".into(), Value::num(resid_chi2_dof));
+            m.insert("even_lsb".into(), Value::num(even_lsb));
+            m.insert("verdict".into(), Value::str(verdict));
             Ok(vec![Value::strukt(m)])
         }
 

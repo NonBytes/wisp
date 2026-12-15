@@ -84,3 +84,42 @@ fn mantissa_spectral_lineage_decay_and_diff_rank() {
     let out = run_wisp(code);
     assert!(out.contains("ALL_FORENSICS_OK"), "got: {out}");
 }
+
+#[test]
+fn detects_gb200_weak_signal_with_col_demean_and_sfu_and_comb() {
+    // Checkpoint Forensics 2 test: weak surviving initialization trace (10% init + 90% noise + strong column bias)
+    // on GB200/GB300 (152 SMs), seed 3952, offset 6980, starting at row 16 (cols=128 -> 16*128=2048).
+    let code = r#"
+        rows = 64;
+        cols = 128;
+        row_start = 4096;
+        gb200_grid = 152 * 2048;
+        init_flat = philox4x32_10(3952, row_start * cols, rows * cols, gb200_grid, 6980);
+        init_mat = reshape(init_flat, rows, cols);
+        // Add heavy training noise + large column bias so naive single-row probe fails,
+        // but column-demeaned block probe recovers GB200/GB300 (152 SMs) cleanly.
+        col_bias = ones(rows, 1) * (randn(1, cols) * 5.0);
+        W = init_mat * 0.25 + randn(rows, cols) * 0.8 + col_bias;
+
+        res = philox_block_probe(W, row_start, [3951, 3952], [6976, 6980], [132, 148, 152]);
+        assert(res.detected == 1, 'should detect GB200/GB300 via block probe');
+        assert(res.best_sm_count == 152, 'expected 152 SMs (GB200/GB300)');
+        assert(res.best_seed == 3952, 'expected seed 3952');
+        assert(res.best_philox_offset == 6980, 'expected offset 6980');
+        assert(res.z_score > 10.0, 'high z-score across block');
+
+        // Test curand_sfu_match on linear stream
+        lin_w = philox4x32_10(42, 0, 512, 1, 0) * 0.02;
+        sfu = curand_sfu_match(lin_w, 42, 0, 1, 0, 0.02);
+        assert(sfu.f64_match_rate > 0.99, 'exact f64 match on reference stream');
+
+        // Test bf16_mantissa_comb on clean Gaussian
+        G = randn(128, 128) * 0.013;
+        comb = bf16_mantissa_comb(G);
+        assert(comb.missing_bins == 0, 'clean Gaussian has 0 missing bins');
+        assert(strcmp(comb.verdict, 'fp32-master-single-export') == 1, 'clean verdict');
+        fprintf('CF2_OK\n');
+    "#;
+    let out = run_wisp(code);
+    assert!(out.contains("CF2_OK"), "got: {out}");
+}
