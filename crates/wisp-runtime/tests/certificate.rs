@@ -327,3 +327,99 @@ fn audits_undecodable_iq3_s_untouched_tensors_by_raw_bytes() {
         .iter()
         .any(|e| e.contains("E-CERT-UNDECLARED-EDIT")));
 }
+
+fn write_st_with_fp8(path: &Path, out_bf16: u16, fp8_e4m3_byte0: u8) {
+    // Construct a valid safetensors file with BF16 output.weight + F8_E4M3 + F8_E5M2 + U8 (NVFP4)
+    let mut payload: Vec<u8> = Vec::new();
+    // output.weight: BF16 [2, 2] = 8 bytes (offset 0..8)
+    for b in [0x3F80u16, 0x4000u16, 0x4040u16, out_bf16] {
+        payload.extend_from_slice(&b.to_le_bytes());
+    }
+    // experts.scale: F8_E4M3 [4] = 4 bytes (offset 8..12) -> [byte0, 0x38(1.0), 0x7E(448.0), 0x01(2^-9)]
+    payload.extend_from_slice(&[fp8_e4m3_byte0, 0x38, 0x7E, 0x01]);
+    // experts.e5m2: F8_E5M2 [2] = 2 bytes (offset 12..14) -> [0x3C(1.0), 0x7B(57344.0)]
+    payload.extend_from_slice(&[0x3C, 0x7B]);
+    // experts.packed_fp4: U8 [4] = 4 bytes (offset 14..18)
+    payload.extend_from_slice(&[0x12, 0x34, 0x56, 0x78]);
+
+    let hdr = r#"{"output.weight":{"dtype":"BF16","shape":[2,2],"data_offsets":[0,8]},"experts.scale":{"dtype":"F8_E4M3","shape":[4],"data_offsets":[8,12]},"experts.e5m2":{"dtype":"F8_E5M2","shape":[2],"data_offsets":[12,14]},"experts.packed_fp4":{"dtype":"U8","shape":[4],"data_offsets":[14,18]}}"#;
+    let hdr_bytes = hdr.as_bytes();
+    let mut out = Vec::with_capacity(8 + hdr_bytes.len() + payload.len());
+    out.extend_from_slice(&(hdr_bytes.len() as u64).to_le_bytes());
+    out.extend_from_slice(hdr_bytes);
+    out.extend_from_slice(&payload);
+    fs::write(path, out).unwrap();
+}
+
+#[test]
+fn audits_safetensors_fp8_e4m3_and_nvfp4_by_raw_bytes_and_decodes_fp8() {
+    let dir = tempdir().unwrap();
+    let base_p = dir.path().join("base_nvfp4.safetensors");
+    let model_ok_p = dir.path().join("model_ok_nvfp4.safetensors");
+    let model_bad_p = dir.path().join("model_bad_nvfp4.safetensors");
+
+    write_st_with_fp8(&base_p, 0x4080, 0x38); // 4.0 BF16, 1.0 FP8
+    write_st_with_fp8(&model_ok_p, 0x4090, 0x38); // only declared output.weight edited (4.5 BF16)
+    write_st_with_fp8(&model_bad_p, 0x4090, 0x40); // 1 byte flipped in untouched F8_E4M3 tensor
+
+    let base_sha = sha256_of(&base_p);
+    let ok_sha = sha256_of(&model_ok_p);
+    let bad_sha = sha256_of(&model_bad_p);
+
+    // 1. Untouched F8_E4M3 / F8_E5M2 / U8 tensors -> VERIFIED GOLD
+    //    Also verify safetensors_read decodes F8_E4M3 and F8_E5M2 accurately inside cert mode!
+    let cert_p = dir.path().join("certificate.wisp");
+    let fp8_checks = format!(
+        "s = safetensors_read('{}', 'experts.scale'); \
+         assert(abs(s[0] - 1.0) < 1e-12); \
+         assert(abs(s[1] - 1.0) < 1e-12); \
+         assert(abs(s[2] - 448.0) < 1e-12); \
+         assert(abs(s[3] - (1.0 / 512.0)) < 1e-12); \
+         e = safetensors_read('{}', 'experts.e5m2'); \
+         assert(abs(e[0] - 1.0) < 1e-12); \
+         assert(abs(e[1] - 57344.0) < 1e-12);",
+        base_p.to_str().unwrap(),
+        base_p.to_str().unwrap(),
+    );
+    let src_ok = cert_source(
+        base_p.to_str().unwrap(),
+        &base_sha,
+        model_ok_p.to_str().unwrap(),
+        &ok_sha,
+        100.0,
+        0.39,
+        0.00,
+        100.0,
+        100.0,
+        &fp8_checks,
+    )
+    .replace("gguf_read_rows", "safetensors_read_rows");
+    fs::write(&cert_p, src_ok).unwrap();
+    let rep_ok = verify(cert_p.to_str().unwrap(), &CertOptions::default()).unwrap();
+    assert!(rep_ok.is_verified(), "expected Gold verified, errors={:?}", rep_ok.errors);
+    assert_eq!(rep_ok.tier, "gold");
+    assert!(rep_ok.undeclared_edited_tensors.is_empty());
+
+    // 2. 1-byte flip in untouched F8_E4M3 tensor -> E-CERT-UNDECLARED-EDIT
+    let src_bad = cert_source(
+        base_p.to_str().unwrap(),
+        &base_sha,
+        model_bad_p.to_str().unwrap(),
+        &bad_sha,
+        100.0,
+        0.39,
+        0.00,
+        100.0,
+        100.0,
+        "",
+    )
+    .replace("gguf_read_rows", "safetensors_read_rows");
+    fs::write(&cert_p, src_bad).unwrap();
+    let rep_bad = verify(cert_p.to_str().unwrap(), &CertOptions::default()).unwrap();
+    assert!(!rep_bad.is_verified());
+    assert_eq!(rep_bad.undeclared_edited_tensors, vec!["experts.scale"]);
+    assert!(rep_bad
+        .errors
+        .iter()
+        .any(|e| e.contains("E-CERT-UNDECLARED-EDIT")));
+}

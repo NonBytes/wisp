@@ -110,13 +110,85 @@ fn parse_safetensors_index(idx_path: &Path) -> Result<BTreeMap<String, PathBuf>,
     Ok(out)
 }
 
-fn names_in_single_safetensors(path: &Path) -> Result<BTreeMap<String, PathBuf>, String> {
-    let bytes = fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
-    let st = SafeTensors::deserialize(&bytes)
-        .map_err(|e| format!("{}: {e}", path.display()))?;
+#[derive(Debug, Clone)]
+pub(crate) struct StTensorHeader {
+    pub(crate) dtype: String,
+    pub(crate) shape: Vec<usize>,
+    pub(crate) start: u64,
+    pub(crate) end: u64,
+}
+
+/// Reads only the JSON header of a single `.safetensors` file (O(header_len), never loads payload).
+pub(crate) fn read_safetensors_header(
+    path: &Path,
+) -> Result<(u64, BTreeMap<String, StTensorHeader>), String> {
+    use std::io::Read;
+    let mut f = fs::File::open(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let mut len_buf = [0u8; 8];
+    f.read_exact(&mut len_buf)
+        .map_err(|e| format!("{}: failed reading header length: {e}", path.display()))?;
+    let header_len = u64::from_le_bytes(len_buf);
+    if header_len > 256 * 1024 * 1024 {
+        return Err(format!("{}: safetensors header too large ({header_len} bytes)", path.display()));
+    }
+    let mut header_buf = vec![0u8; header_len as usize];
+    f.read_exact(&mut header_buf)
+        .map_err(|e| format!("{}: failed reading header: {e}", path.display()))?;
+    let j: JVal = serde_json::from_slice(&header_buf)
+        .map_err(|e| format!("{}: invalid safetensors header JSON: {e}", path.display()))?;
+    let obj = j
+        .as_object()
+        .ok_or_else(|| format!("{}: safetensors header is not a JSON object", path.display()))?;
     let mut out = BTreeMap::new();
-    for name in st.names() {
-        out.insert(name.to_string(), path.to_path_buf());
+    for (k, v) in obj {
+        if k == "__metadata__" {
+            continue;
+        }
+        let dtype = v
+            .get("dtype")
+            .and_then(|d| d.as_str())
+            .ok_or_else(|| format!("{}: tensor '{k}' missing dtype", path.display()))?
+            .to_string();
+        let shape = v
+            .get("shape")
+            .and_then(|s| s.as_array())
+            .ok_or_else(|| format!("{}: tensor '{k}' missing shape", path.display()))?
+            .iter()
+            .map(|x| {
+                x.as_u64()
+                    .map(|n| n as usize)
+                    .ok_or_else(|| format!("{}: tensor '{k}' invalid shape dim", path.display()))
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        let offsets = v
+            .get("data_offsets")
+            .and_then(|o| o.as_array())
+            .filter(|a| a.len() == 2)
+            .ok_or_else(|| format!("{}: tensor '{k}' missing data_offsets", path.display()))?;
+        let start = offsets[0]
+            .as_u64()
+            .ok_or_else(|| format!("{}: tensor '{k}' invalid start offset", path.display()))?;
+        let end = offsets[1]
+            .as_u64()
+            .ok_or_else(|| format!("{}: tensor '{k}' invalid end offset", path.display()))?;
+        out.insert(
+            k.clone(),
+            StTensorHeader {
+                dtype,
+                shape,
+                start,
+                end,
+            },
+        );
+    }
+    Ok((8 + header_len, out))
+}
+
+fn names_in_single_safetensors(path: &Path) -> Result<BTreeMap<String, PathBuf>, String> {
+    let (_data_start, hdrs) = read_safetensors_header(path)?;
+    let mut out = BTreeMap::new();
+    for name in hdrs.into_keys() {
+        out.insert(name, path.to_path_buf());
     }
     Ok(out)
 }
@@ -135,12 +207,65 @@ pub(crate) fn resolve_safetensors_shard(path_str: &str, tensor_name: &str) -> Re
         .ok_or_else(|| format!("{path_str}: tensor '{tensor_name}' not found"))
 }
 
+#[inline]
+pub(crate) fn fp8_e4m3_to_f64(b: u8) -> f64 {
+    let sign = if (b & 0x80) != 0 { -1.0 } else { 1.0 };
+    let exp = (b >> 3) & 0x0F;
+    let man = b & 0x07;
+    if exp == 0x0F && man == 0x07 {
+        f64::NAN
+    } else if exp == 0 {
+        sign * (man as f64) * 2.0_f64.powi(-9)
+    } else {
+        sign * (1.0 + (man as f64) / 8.0) * 2.0_f64.powi((exp as i32) - 7)
+    }
+}
+
+#[inline]
+pub(crate) fn fp8_e5m2_to_f64(b: u8) -> f64 {
+    let sign = if (b & 0x80) != 0 { -1.0 } else { 1.0 };
+    let exp = (b >> 2) & 0x1F;
+    let man = b & 0x03;
+    if exp == 0x1F {
+        if man == 0 {
+            sign * f64::INFINITY
+        } else {
+            f64::NAN
+        }
+    } else if exp == 0 {
+        sign * (man as f64) * 2.0_f64.powi(-16)
+    } else {
+        sign * (1.0 + (man as f64) / 4.0) * 2.0_f64.powi((exp as i32) - 15)
+    }
+}
+
 fn st_elem_bytes(dt: StDtype) -> Option<usize> {
     Some(match dt {
-        StDtype::U8 | StDtype::I8 | StDtype::BOOL => 1,
+        StDtype::U8 | StDtype::I8 | StDtype::BOOL | StDtype::F8_E4M3 | StDtype::F8_E5M2 => 1,
         StDtype::F16 | StDtype::BF16 | StDtype::I16 | StDtype::U16 => 2,
         StDtype::F32 | StDtype::I32 | StDtype::U32 => 4,
         StDtype::F64 | StDtype::I64 | StDtype::U64 => 8,
+        _ => return None,
+    })
+}
+
+pub(crate) fn parse_st_dtype_name(name: &str) -> Option<StDtype> {
+    Some(match name {
+        "F32" => StDtype::F32,
+        "F64" => StDtype::F64,
+        "F16" => StDtype::F16,
+        "BF16" => StDtype::BF16,
+        "F8_E4M3" => StDtype::F8_E4M3,
+        "F8_E5M2" => StDtype::F8_E5M2,
+        "I64" => StDtype::I64,
+        "U64" => StDtype::U64,
+        "I32" => StDtype::I32,
+        "U32" => StDtype::U32,
+        "I16" => StDtype::I16,
+        "U16" => StDtype::U16,
+        "I8" => StDtype::I8,
+        "U8" => StDtype::U8,
+        "BOOL" => StDtype::BOOL,
         _ => return None,
     })
 }
@@ -163,15 +288,33 @@ pub(crate) fn decode_st_slice(dt: StDtype, raw: &[u8]) -> Result<Vec<f64>, Strin
             .chunks_exact(2)
             .map(|c| bf16_to_f32(u16::from_le_bytes([c[0], c[1]])) as f64)
             .collect(),
-        StDtype::I32 => raw
-            .chunks_exact(4)
-            .map(|c| i32::from_le_bytes(c.try_into().unwrap()) as f64)
-            .collect(),
+        StDtype::F8_E4M3 => raw.iter().map(|&b| fp8_e4m3_to_f64(b)).collect(),
+        StDtype::F8_E5M2 => raw.iter().map(|&b| fp8_e5m2_to_f64(b)).collect(),
         StDtype::I64 => raw
             .chunks_exact(8)
             .map(|c| i64::from_le_bytes(c.try_into().unwrap()) as f64)
             .collect(),
-        StDtype::U8 => raw.iter().map(|&b| b as f64).collect(),
+        StDtype::U64 => raw
+            .chunks_exact(8)
+            .map(|c| u64::from_le_bytes(c.try_into().unwrap()) as f64)
+            .collect(),
+        StDtype::I32 => raw
+            .chunks_exact(4)
+            .map(|c| i32::from_le_bytes(c.try_into().unwrap()) as f64)
+            .collect(),
+        StDtype::U32 => raw
+            .chunks_exact(4)
+            .map(|c| u32::from_le_bytes(c.try_into().unwrap()) as f64)
+            .collect(),
+        StDtype::I16 => raw
+            .chunks_exact(2)
+            .map(|c| i16::from_le_bytes([c[0], c[1]]) as f64)
+            .collect(),
+        StDtype::U16 => raw
+            .chunks_exact(2)
+            .map(|c| u16::from_le_bytes([c[0], c[1]]) as f64)
+            .collect(),
+        StDtype::U8 | StDtype::BOOL => raw.iter().map(|&b| b as f64).collect(),
         StDtype::I8 => raw.iter().map(|&b| b as i8 as f64).collect(),
         other => return Err(format!("unsupported safetensors dtype {other:?}")),
     })

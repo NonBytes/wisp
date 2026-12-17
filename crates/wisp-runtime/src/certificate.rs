@@ -10,13 +10,16 @@ use crate::gguf::Gguf;
 use crate::ninfer::NinferArtifact;
 use crate::testing::{self, TestMethod};
 use crate::value::{FuncVal, Value};
-use crate::weight_study::{read_st_tensor, resolve_safetensors_map};
+use crate::weight_study::{
+    decode_st_slice, parse_st_dtype_name, read_safetensors_header, resolve_safetensors_map,
+    StTensorHeader,
+};
 use crate::Interp;
 use indexmap::IndexMap;
 use rayon::prelude::*;
 use serde::Serialize;
 use sha2::{Digest, Sha256};
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::ffi::OsStr;
 use std::fs;
 use std::io::{Read, Seek, SeekFrom};
@@ -440,28 +443,90 @@ fn audit_model_diff(
     } else {
         let mb = resolve_safetensors_map(&base_s)?;
         let mm = resolve_safetensors_map(&model_s)?;
-        for name in mm.keys() {
-            let is_decl = declared.contains(name);
-            if is_decl {
-                let xm = read_st_tensor(&model_s, name)?;
-                if xm.data.par_iter().any(|x| !x.is_finite()) {
-                    nonfinite.push(name.clone());
+
+        // Cache parsed headers and open file handles per unique shard (O(header_len), zero full-file reads)
+        let mut base_hdrs: HashMap<PathBuf, (u64, BTreeMap<String, StTensorHeader>)> =
+            HashMap::new();
+        let mut model_hdrs: HashMap<PathBuf, (u64, BTreeMap<String, StTensorHeader>)> =
+            HashMap::new();
+        let mut base_files: HashMap<PathBuf, fs::File> = HashMap::new();
+        let mut model_files: HashMap<PathBuf, fs::File> = HashMap::new();
+        let mut buf_b = vec![0u8; 4 * 1024 * 1024];
+        let mut buf_m = vec![0u8; 4 * 1024 * 1024];
+
+        for name in mb.keys() {
+            if !mm.contains_key(name) && !declared.contains(name) {
+                undeclared.push(format!("{name} (deleted)"));
+            }
+        }
+
+        for (name, m_shard) in &mm {
+            if !model_hdrs.contains_key(m_shard) {
+                model_hdrs.insert(m_shard.clone(), read_safetensors_header(m_shard)?);
+            }
+            if !model_files.contains_key(m_shard) {
+                let fm = fs::File::open(m_shard)
+                    .map_err(|e| format!("{}: {e}", m_shard.display()))?;
+                model_files.insert(m_shard.clone(), fm);
+            }
+            let (m_data_start, m_map) = &model_hdrs[m_shard];
+            let hm = m_map
+                .get(name)
+                .ok_or_else(|| format!("{}: tensor '{name}' missing in header", m_shard.display()))?;
+
+            if declared.contains(name) {
+                // Check NaN/Inf on declared edited tensors when Wisp can decode their dtype.
+                if let Some(dt) = parse_st_dtype_name(&hm.dtype) {
+                    let nbytes = hm.end.saturating_sub(hm.start) as usize;
+                    let fm = model_files.get_mut(m_shard).unwrap();
+                    fm.seek(SeekFrom::Start(m_data_start + hm.start))
+                        .map_err(|e| format!("seek {}: {e}", m_shard.display()))?;
+                    let mut raw = vec![0u8; nbytes];
+                    fm.read_exact(&mut raw)
+                        .map_err(|e| format!("read {}: {e}", m_shard.display()))?;
+                    let vals = decode_st_slice(dt, &raw)?;
+                    if vals.par_iter().any(|x| !x.is_finite()) {
+                        nonfinite.push(name.clone());
+                    }
                 }
                 continue;
             }
-            if !mb.contains_key(name) {
+
+            let Some(b_shard) = mb.get(name) else {
                 undeclared.push(format!("{name} (added)"));
                 continue;
+            };
+            if !base_hdrs.contains_key(b_shard) {
+                base_hdrs.insert(b_shard.clone(), read_safetensors_header(b_shard)?);
             }
-            let xb = read_st_tensor(&base_s, name)?;
-            let xm = read_st_tensor(&model_s, name)?;
-            if xb.shape != xm.shape
-                || xb
-                    .data
-                    .par_iter()
-                    .zip(xm.data.par_iter())
-                    .any(|(&a, &b)| a.to_bits() != b.to_bits())
-            {
+            if !base_files.contains_key(b_shard) {
+                let fb = fs::File::open(b_shard)
+                    .map_err(|e| format!("{}: {e}", b_shard.display()))?;
+                base_files.insert(b_shard.clone(), fb);
+            }
+            let (b_data_start, b_map) = &base_hdrs[b_shard];
+            let hb = b_map
+                .get(name)
+                .ok_or_else(|| format!("{}: tensor '{name}' missing in header", b_shard.display()))?;
+
+            let b_len = hb.end.saturating_sub(hb.start);
+            let m_len = hm.end.saturating_sub(hm.start);
+            if hb.shape != hm.shape || hb.dtype != hm.dtype || b_len != m_len {
+                undeclared.push(format!("{name} (shape/dtype/size changed)"));
+                continue;
+            }
+            let fb = base_files.get_mut(b_shard).unwrap();
+            let fm = model_files.get_mut(m_shard).unwrap();
+            let equal = raw_ranges_equal(
+                fb,
+                b_data_start + hb.start,
+                fm,
+                m_data_start + hm.start,
+                b_len,
+                &mut buf_b,
+                &mut buf_m,
+            )?;
+            if !equal {
                 undeclared.push(name.clone());
             }
         }
