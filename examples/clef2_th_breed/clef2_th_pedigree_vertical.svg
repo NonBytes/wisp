@@ -63,10 +63,10 @@
   <rect x="26" y="26" width="1208" height="1928" fill="none" stroke="#805e3a" stroke-width="1" opacity="0.72"/>
 
   <!-- Header -->
-  <text x="44" y="52" font-family="Georgia, serif" font-size="11.5" fill="#6e5033" letter-spacing="2">CODEX CENTILLEX · FOLIO VII · PEDIGREE METHOD (แนวตั้งแบบผสมพันธุ์ถั่วเขียว)</text>
-  <text x="1216" y="52" text-anchor="end" font-family="Georgia, serif" font-size="11.5" fill="#6e5033" letter-spacing="2">15,940 CANDIDATES · 19 HF JSON LOGS</text>
-  <text x="630.0" y="86" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="27.5" font-weight="700" fill="#29190c">แผนผังจดประวัติสายพันธุ์แนวตั้ง — CLEF-2-TH-BRED</text>
-  <text x="630.0" y="110" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="13.5" font-style="italic" fill="#5c4026">Pedigree Family Tree (P → F₁ → F₂ → F₃ → F₄ → พันธุ์แท้): ผสมข้าม · แปลงประชากรรายต้น (P=40/48) · คัดต้นดี (★) และตัดแถวอ่อนแอทิ้ง (✗)</text>
+  <text x="44" y="52" font-family="Georgia, serif" font-size="11.5" fill="#6e5033" letter-spacing="2">CODEX CENTILLEX · FOLIO VII · PEDIGREE EVOLUTION (P₀ → F₄)</text>
+  <text x="1216" y="52" text-anchor="end" font-family="Georgia, serif" font-size="11.5" fill="#6e5033" letter-spacing="2">15,940 MODELS EVALUATED · 19 HF JSON LOGS</text>
+  <text x="630.0" y="86" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="27.5" font-weight="700" fill="#29190c">แผนผังจดประวัติสายพันธุ์โมเดลแนวตั้ง — CLEF-2-TH-BRED</text>
+  <text x="630.0" y="110" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="13.5" font-style="italic" fill="#5c4026">Pedigree Family Tree (P₀ → F₁ → F₂ → F₃ → F₄ → Final Release): ผสมข้ามสาย · ประชากรโมเดล (P=40/48) · คัดตัวเก่งสุด (★) และตัดกิ่งด้อยทิ้ง (✗)</text>
   <line x1="44" y1="122" x2="1216" y2="122" stroke="#5b3e22" stroke-width="1.4"/>
   <line x1="44" y1="126" x2="1216" y2="126" stroke="#8a6842" stroke-width="0.7"/>
 
@@ -74,22 +74,22 @@
   <g transform="translate(44, 134)">
     <rect x="0" y="0" width="1172" height="28" rx="6" fill="#f5ead4" stroke="#9e7f58" stroke-width="1"/>
     <line x1="16" y1="14" x2="50" y2="14" stroke="#1e5c3b" stroke-width="3.2" marker-end="url(#arrBlood)"/>
-    <text x="58" y="18" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#1e5c3b">สายเลือดต้นที่คัดไว้ (★)</text>
+    <text x="58" y="18" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#1e5c3b">สายโมเดลที่คัดไว้ (★)</text>
 
-    <line x1="214" y1="14" x2="248" y2="14" stroke="#8b281c" stroke-width="2.6" marker-end="url(#arrCrimson)"/>
-    <text x="256" y="18" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#8b281c">ผสมข้ามด้วยพ่อพันธุ์ใหม่ (×)</text>
+    <line x1="204" y1="14" x2="238" y2="14" stroke="#8b281c" stroke-width="2.6" marker-end="url(#arrCrimson)"/>
+    <text x="246" y="18" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#8b281c">ผสมข้ามด้วยโมเดลใหม่ (×)</text>
 
-    <line x1="436" y1="14" x2="470" y2="14" stroke="#0f6c78" stroke-width="3" marker-end="url(#arrBridge)"/>
-    <text x="478" y="18" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#0f6c78">เก็บสายพันธุ์ F₂ ผสมซ้ำใน F₄</text>
+    <line x1="416" y1="14" x2="450" y2="14" stroke="#0f6c78" stroke-width="3" marker-end="url(#arrBridge)"/>
+    <text x="458" y="18" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#0f6c78">ดึงโมเดล F₂ ผสมข้ามรุ่นสู่ F₄</text>
 
-    <line x1="664" y1="14" x2="698" y2="14" stroke="#a63c2c" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrPrune)"/>
-    <text x="706" y="18" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#a63c2c">ตัดทิ้งทั้งแถว / ปัดตกจริง (✗)</text>
+    <line x1="646" y1="14" x2="680" y2="14" stroke="#a63c2c" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrPrune)"/>
+    <text x="688" y="18" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#a63c2c">ตัดกิ่งทิ้ง / ปัดตกจริง (✗)</text>
 
-    <circle cx="904" cy="14" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
-    <text x="915" y="18" font-family="Noto Sans Thai, sans-serif" font-size="11" fill="#5c4026">ประชากรที่ปลูกสอบ</text>
-    <circle cx="1044" cy="14" r="6.5" fill="#1e5c3b" stroke="#d4a024" stroke-width="1.6"/>
-    <text x="1044" y="17" text-anchor="middle" font-family="Georgia, serif" font-size="8" font-weight="700" fill="#fff7dc">★</text>
-    <text x="1057" y="18" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#1e5c3b">ต้นดีสุดที่เก็บเมล็ด</text>
+    <circle cx="870" cy="14" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
+    <text x="881" y="18" font-family="Noto Sans Thai, sans-serif" font-size="11" fill="#5c4026">โมเดลที่ประเมิน</text>
+    <circle cx="1002" cy="14" r="6.5" fill="#1e5c3b" stroke="#d4a024" stroke-width="1.6"/>
+    <text x="1002" y="17" text-anchor="middle" font-family="Georgia, serif" font-size="8" font-weight="700" fill="#fff7dc">★</text>
+    <text x="1015" y="18" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#1e5c3b">โมเดลชนะเลิศที่สืบทอด</text>
   </g>
 
 <rect x="130" y="174" width="1086" height="210" rx="10" fill="#fbf5e8" fill-opacity="0.58" stroke="#cbb58d" stroke-width="1" stroke-dasharray="5 4"/>
@@ -101,43 +101,43 @@
 
     <g filter="url(#softInk)">
       <rect x="34" y="244" width="84" height="58" rx="9" fill="#5c3b1c"/>
-      <text x="76" y="270" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#fff7dc">P₀</text>
-      <text x="76" y="290" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#f5e3be">พ่อแม่ตั้งต้น</text>
+      <text x="76" y="270" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#fff7dc">P₀</text>
+      <text x="76" y="290" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#f5e3be">โมเดลตั้งต้น</text>
     </g>
     
 
     <g filter="url(#softInk)">
       <rect x="34" y="508" width="84" height="58" rx="9" fill="#6b4f32"/>
-      <text x="76" y="534" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#fff7dc">F₁</text>
-      <text x="76" y="554" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#f5e3be">Round 1</text>
+      <text x="76" y="534" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#fff7dc">F₁</text>
+      <text x="76" y="554" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#f5e3be">Round 1</text>
     </g>
     
 
     <g filter="url(#softInk)">
       <rect x="34" y="816" width="84" height="58" rx="9" fill="#8a5a1e"/>
-      <text x="76" y="842" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#fff7dc">F₂</text>
-      <text x="76" y="862" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#f5e3be">Round 2</text>
+      <text x="76" y="842" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#fff7dc">F₂</text>
+      <text x="76" y="862" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#f5e3be">Round 2</text>
     </g>
     
 
     <g filter="url(#softInk)">
       <rect x="34" y="1126" width="84" height="58" rx="9" fill="#8b281c"/>
-      <text x="76" y="1152" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#fff7dc">F₃</text>
-      <text x="76" y="1172" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#f5e3be">Round 3</text>
+      <text x="76" y="1152" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#fff7dc">F₃</text>
+      <text x="76" y="1172" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#f5e3be">Round 3</text>
     </g>
     
 
     <g filter="url(#softInk)">
       <rect x="34" y="1456" width="84" height="58" rx="9" fill="#1e5c3b"/>
-      <text x="76" y="1482" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#fff7dc">F₄</text>
-      <text x="76" y="1502" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#f5e3be">Round 4</text>
+      <text x="76" y="1482" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#fff7dc">F₄</text>
+      <text x="76" y="1502" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#f5e3be">Round 4</text>
     </g>
     
 
     <g filter="url(#softInk)">
       <rect x="34" y="1768" width="84" height="58" rx="9" fill="#16482d"/>
-      <text x="76" y="1794" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#fff7dc">พันธุ์แท้</text>
-      <text x="76" y="1814" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#f5e3be">Release ★</text>
+      <text x="76" y="1794" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#fff7dc">FINAL</text>
+      <text x="76" y="1814" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#f5e3be">Release ★</text>
     </g>
     
 <g id='pedigree-lines'>
@@ -160,8 +160,8 @@
 <rect x="832" y="966" width="176" height="19" rx="6" fill="#faf3e3" stroke="#8a5a18" stroke-width="0.9"/>
 <text x="920" y="979" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#7a4f12">AC/DC ขุดจุดพลาด F₂ ฝึก P₄</text>
 <path d="M 218 976 L 166 976 L 166 1352 L 494 1352" fill="none" stroke="#0f6c78" stroke-width="3.8" marker-end="url(#arrBridge)"/>
-<rect x="148" y="1084" width="36" height="194" rx="8" fill="#e6f5f6" stroke="#0f6c78" stroke-width="1.3"/>
-<text x="170" y="1181" transform="rotate(-90 170 1181)" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#0c555f">สายเลือดข้ามรุ่น F₂ → F₄ (ยีนภาพ + v7)</text>
+<rect x="148" y="1078" width="36" height="206" rx="8" fill="#e6f5f6" stroke="#0f6c78" stroke-width="1.3"/>
+<text x="170" y="1181" transform="rotate(-90 170 1181)" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#0c555f">สายข้ามรุ่น F₂ → F₄ (น้ำหนักภาพ + v7)</text>
 <line x1="856" y1="1044" x2="526" y2="1044" stroke="#8b281c" stroke-width="3" marker-end="url(#arrCrimson)"/>
 <line x1="510" y1="1058" x2="510" y2="1074" stroke="#1e5c3b" stroke-width="3.6" marker-end="url(#arrBlood)"/>
 <line x1="510" y1="1168" x2="510" y2="1190" stroke="#1e5c3b" stroke-width="3.6" marker-end="url(#arrBlood)"/>
@@ -171,8 +171,8 @@
 <line x1="856" y1="1352" x2="526" y2="1352" stroke="#8b281c" stroke-width="3" marker-end="url(#arrCrimson)"/>
 <line x1="510" y1="1366" x2="510" y2="1384" stroke="#1e5c3b" stroke-width="4" marker-end="url(#arrBlood)"/>
 <line x1="510" y1="1502" x2="510" y2="1688" stroke="#1e5c3b" stroke-width="4.5" marker-end="url(#arrBlood)"/>
-<rect x="388" y="1576" width="244" height="24" rx="12" fill="#e6f5ea" stroke="#1e5c3b" stroke-width="1.4"/>
-<text x="510" y="1592" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.8" font-weight="700" fill="#184e31">★ ผ่านตรงสู่รุ่นรับรอง (ใช้ R3 Head เดิม)</text>
+<rect x="380" y="1576" width="260" height="24" rx="12" fill="#e6f5ea" stroke="#1e5c3b" stroke-width="1.4"/>
+<text x="510" y="1592" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.8" font-weight="700" fill="#184e31">★ ผ่านตรงสู่รุ่นปล่อยจริง (คง R3 Head เดิม)</text>
 <line x1="510" y1="1538" x2="852" y2="1538" stroke="#a63c2c" stroke-width="2.3" stroke-dasharray="5 3.5" marker-end="url(#arrPrune)"/>
 <line x1="510" y1="1624" x2="852" y2="1624" stroke="#a63c2c" stroke-width="2.3" stroke-dasharray="5 3.5" marker-end="url(#arrPrune)"/>
 </g>
@@ -197,48 +197,47 @@
     <!-- Root Anchor -->
     <rect x="336" y="182" width="348" height="50" rx="9" fill="url(#parentBg)" stroke="#5b3e22" stroke-width="2"/>
     <text x="510" y="203" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#2b1a0c">ROOT ANCHOR: Qwen/Qwen4-35B-A3B (BF16)</text>
-    <text x="510" y="222" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.8" fill="#5b4024">บรรพบุรุษฐานร่วม 1,466 tensors ตรงกัน 100% (ใช้หักลบ Task Vector Δ)</text>
+    <text x="510" y="222" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.8" fill="#5b4024">โมเดลฐานร่วม 1,466 tensors ตรงกัน 100% (ใช้หักลบ Task Vector Δ)</text>
 
-    <!-- P1 (Mother / Parent A) -->
+    <!-- P1 (Base Mother Model) -->
     <rect x="164" y="260" width="312" height="96" rx="10" fill="url(#cardBg)" stroke="#3d2815" stroke-width="2.2"/>
     <rect x="164" y="260" width="312" height="25" rx="8" fill="#3d2815"/>
-    <text x="320" y="277" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.5" font-weight="700" fill="#fbf5e8">P₁ แม่พันธุ์ · Cloudflare/clef-2</text>
+    <text x="320" y="277" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.5" font-weight="700" fill="#fbf5e8">P₁ โมเดลแม่ (Base) · Cloudflare/clef-2</text>
     <text x="178" y="303" font-family="Noto Sans Thai, sans-serif" font-size="10.8" fill="#1e5c3b" font-weight="700">✓ เด่น: ใบเสร็จ OCR 96.9% · EN 100% · Head 209MB</text>
     <text x="178" y="322" font-family="Noto Sans Thai, sans-serif" font-size="10.6" fill="#8b281c">✗ ด้อย: Thai Weak 47.9% (NLL 2.200) · หลุดจีน 1/3</text>
     <text x="178" y="341" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#5c4026">อคติภาพ Δlogit −0.703 · นาฬิกาไทย 43.8% · หน่วย 37.5%</text>
 
-    <!-- P2 (Father / Parent B) -->
+    <!-- P2 (Donor Father Model) -->
     <rect x="544" y="260" width="312" height="96" rx="10" fill="url(#parentBg)" stroke="#8a5a1e" stroke-width="2.2"/>
     <rect x="544" y="260" width="312" height="25" rx="8" fill="#8a5a1e"/>
-    <text x="700" y="277" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.5" font-weight="700" fill="#fbf5e8">P₂ พ่อพันธุ์ · OpenThai2.2-Wisp + v7</text>
+    <text x="700" y="277" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.5" font-weight="700" fill="#fbf5e8">P₂ โมเดลพ่อ (Donor) · OpenThai2.2-Wisp</text>
     <text x="558" y="303" font-family="Noto Sans Thai, sans-serif" font-size="10.8" fill="#1e5c3b" font-weight="700">✓ เด่น: Lossless BF16 แค่ 251 dense tensors (3.83 GB)</text>
     <text x="558" y="322" font-family="Noto Sans Thai, sans-serif" font-size="10.6" fill="#6e4312">✓ ผนวก Wisp v7 (L36–39) ล้างหลุดจีน Dual-Mode 0/3!</text>
     <text x="558" y="341" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#5c4026">ไม่แตะ Vision / MoE ของ Clef-2 เลย (0% โครงสร้างเสียหาย)</text>
 
-    <!-- Pedigree Method Side Explainer (Right of Tier 0) -->
+    <!-- Pedigree AI Method Side Explainer -->
     <rect x="884" y="218" width="312" height="138" rx="10" fill="#f5ead4" stroke="#8a6842" stroke-width="1.5" stroke-dasharray="4 3"/>
-    <text x="1040" y="241" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="12" font-weight="700" fill="#5c3b1c">เทียบวิธีจดประวัติถั่วเขียว (Pedigree Method)</text>
-    <text x="898" y="262" font-family="Noto Sans Thai, sans-serif" font-size="10.5" fill="#3a2816">• P₀ ผสมข้าม: แม่เก่งภาพ (P₁) × พ่อสะอาดไทย (P₂)</text>
-    <text x="898" y="281" font-family="Noto Sans Thai, sans-serif" font-size="10.5" fill="#3a2816">• แปลงประชากร: ปลูกสอบทีละ P=40 (GA) / P=48 (ES)</text>
-    <text x="898" y="300" font-family="Noto Sans Thai, sans-serif" font-size="10.5" fill="#3a2816">• คัดรายต้น (★): เก็บเฉพาะต้นที่ชนะ Unseen Val</text>
-    <text x="898" y="319" font-family="Noto Sans Thai, sans-serif" font-size="10.5" fill="#3a2816">• ตัดทิ้งทั้งแถว (✗): กิ่งที่ overfit / drift โดนถอนทิ้งจริง</text>
-    <text x="898" y="338" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#1e5c3b">• รหัสสายประวัติ: CL2-R1g2 → R2g1 → R3D3 → R4g2</text>
+    <text x="1040" y="241" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="12" font-weight="700" fill="#5c3b1c">หลักการจดประวัติโมเดล (Pedigree Method)</text>
+    <text x="898" y="262" font-family="Noto Sans Thai, sans-serif" font-size="10.4" fill="#3a2816">• P₀ ผสมข้าม: โมเดลแม่เก่งภาพ (P₁) × พ่อสะอาดไทย (P₂)</text>
+    <text x="898" y="281" font-family="Noto Sans Thai, sans-serif" font-size="10.4" fill="#3a2816">• ประชากรโมเดล: ประเมินทีละ P=40 (GA) / P=48 (ES)</text>
+    <text x="898" y="300" font-family="Noto Sans Thai, sans-serif" font-size="10.4" fill="#3a2816">• คัดรายโมเดล (★): เก็บเฉพาะตัวชนะบน Unseen Val</text>
+    <text x="898" y="319" font-family="Noto Sans Thai, sans-serif" font-size="10.4" fill="#3a2816">• ตัดกิ่งทิ้ง (✗): รอบที่ overfit / drift โดนปัดตกจริง</text>
+    <text x="898" y="338" font-family="Noto Sans Thai, sans-serif" font-size="10.4" font-weight="700" fill="#1e5c3b">• รหัสสายประวัติ: CL2-R1g2 → R2g1 → R3D3 → R4g2</text>
   </g>
 
 
   <g filter="url(#softInk)">
-    <!-- Stage 1A Progeny Bed -->
+    <!-- Stage 1A -->
     <rect x="218" y="416" width="584" height="100" rx="10" fill="url(#cardBg)" stroke="#1e5c3b" stroke-width="2"/>
     <rect x="218" y="416" width="584" height="24" rx="8" fill="#6b4f32"/>
-    <text x="510" y="432.5" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.2" font-weight="700" fill="#fbf5e8">F₁ แปลงคัด Backbone · Stage 0 (25) + Stage 1A GA (P=40 × 5 รุ่น = 200 ต้น)</text>
+    <text x="510" y="432.5" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.2" font-weight="700" fill="#fbf5e8">F₁ คัดประชากร Backbone · Stage 0 (25) + Stage 1A GA (P=40 × 5 รุ่น = 200 โมเดล)</text>
     <line x1="346.0" y1="468.0" x2="674.0" y2="468.0" stroke="#b59a72" stroke-width="1.2" stroke-dasharray="2 2"/>
 <circle cx="356.0" cy="468.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
 <circle cx="378.0" cy="468.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
 <circle cx="400.0" cy="468.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
 <circle cx="422.0" cy="468.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
-<path d="M 444.0 460.0 Q 439.0 453.0 443.0 451.0 Q 446.0 455.0 444.0 460.0 Z" fill="#2e7d4f"/>
-<path d="M 444.0 460.0 Q 449.0 453.0 445.0 451.0 Q 442.0 455.0 444.0 460.0 Z" fill="#1e5c3b"/>
-<circle cx="444.0" cy="468.0" r="8.5" fill="#1e5c3b" stroke="#d4a024" stroke-width="2.2"/>
+<circle cx="444.0" cy="468.0" r="12.5" fill="none" stroke="#d4a024" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.9"/>
+<circle cx="444.0" cy="468.0" r="8.8" fill="#1e5c3b" stroke="#d4a024" stroke-width="2.2"/>
 <text x="444.0" y="471.3" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#fff7dc">★</text>
 <circle cx="466.0" cy="468.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
 <circle cx="488.0" cy="468.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
@@ -259,49 +258,48 @@
 <text x="664.0" y="470.7" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="700" fill="#a63c2c">✗</text>
 <text x="340.0" y="471.5" text-anchor="end" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#5c4026">P=40×5รุ่น</text>
 <text x="680.0" y="471.5" text-anchor="start" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#8b281c">G3–5 ✗</text>
-    <text x="510" y="502" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.6" font-weight="700" fill="#1e5c3b">★ คัดต้น CL2-R1-g2 (Gen 2: Val −1.774 → −1.751) · เก็บเมล็ดไปคัด Head ต่อ</text>
+    <text x="510" y="502" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.6" font-weight="700" fill="#1e5c3b">★ คัดโมเดล CL2-R1-g2 (Gen 2: Val −1.774 → −1.751) · ส่งต่อจูน Head</text>
 
-    <!-- Pruned Row Right: Stage 1B -->
+    <!-- Pruned Branch Right: Stage 1B -->
     <rect x="856" y="418" width="340" height="96" rx="9" fill="url(#prunedBg)" stroke="#a63c2c" stroke-width="1.9" stroke-dasharray="5 3"/>
     <rect x="856" y="418" width="340" height="23" rx="7" fill="#a63c2c"/>
-    <text x="1026" y="434" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#fff5f2">✗ ตัดทิ้งทั้งแถว · Stage 1B Backbone ES</text>
-    <text x="870" y="460" font-family="Noto Sans Thai, sans-serif" font-size="10.8" font-weight="700" fill="#7c2015">ปลูกสอบ P=40 × 4 รุ่น = 160 ตัว → ปัดตก 100%!</text>
+    <text x="1026" y="434" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#fff5f2">✗ ตัดกิ่งทิ้ง · Stage 1B Backbone ES</text>
+    <text x="870" y="460" font-family="Noto Sans Thai, sans-serif" font-size="10.6" font-weight="700" fill="#7c2015">ประเมิน P=40 × 4 รุ่น = 160 โมเดล → ปัดตก 100%!</text>
     <text x="870" y="478" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#5e261e">Val fit ร่วง −1.751 → −1.849 .. −1.859 (แพ้ 1A)</text>
-    <text x="870" y="496" font-family="Noto Sans Thai, sans-serif" font-size="9.8" font-style="italic" fill="#8c3b2e">ถอนทิ้งทั้งแปลง &amp; ย้อนกลับใช้ต้น CL2-R1-g2</text>
+    <text x="870" y="496" font-family="Noto Sans Thai, sans-serif" font-size="9.8" font-style="italic" fill="#8c3b2e">ปัดตกทั้งชุด &amp; ย้อนกลับใช้โมเดล CL2-R1-g2</text>
 
     <!-- Stage 2 Head ES -->
     <rect x="218" y="546" width="584" height="68" rx="9" fill="url(#cardBg)" stroke="#2c5e42" stroke-width="2"/>
-    <text x="510" y="567" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.2" font-weight="700" fill="#235c3d">F₁ แปลงขัด JointHead · Stage 2 Cached Head ES (P=48 × 100 รุ่น = 4,800 ต้น)</text>
+    <text x="510" y="567" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.2" font-weight="700" fill="#235c3d">F₁ ขัดจูน JointHead · Stage 2 Cached Head ES (P=48 × 100 รุ่น = 4,800 โมเดล)</text>
     <text x="510" y="586" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" fill="#3a2816">2A (40 รุ่น) → 2B (60 รุ่น) · ดีขึ้นต่อเนื่อง 41/42 จุดตรวจ · ไม่ overfit</text>
     <text x="510" y="604" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#1e5c3b">★ คัดได้ CL2-R1-2B60 (Val −2.01 → −1.629)</text>
 
     <!-- F1 Champion Ribbon -->
     <rect x="218" y="630" width="584" height="44" rx="9" fill="url(#champBg)" stroke="#1e5c3b" stroke-width="2.2"/>
-    <text x="510" y="650" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#16482d">★ ต้นแม่พันธุ์ F₁ (CL2-R1) · รวมสอบ 5,185 ตัว</text>
+    <text x="510" y="650" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#16482d">★ โมเดลชนะเลิศ F₁ (CL2-R1) · ประเมินรวม 5,185 โมเดล</text>
     <text x="510" y="667" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" fill="#234a34">Sealed: Thai Weak 47.9% · NLL 2.200 → 1.632 (−0.568) · ใบเสร็จ 96.9% · หลุดจีน 0/3!</text>
   </g>
 
 
   <g filter="url(#softInk)">
-    <!-- Donor Parent C (Right side at Cross level!) -->
+    <!-- Donor Parent C -->
     <rect x="856" y="704" width="340" height="104" rx="10" fill="url(#parentBg)" stroke="#8b281c" stroke-width="2.2"/>
     <rect x="856" y="704" width="340" height="24" rx="8" fill="#8b281c"/>
-    <text x="1026" y="720" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.2" font-weight="700" fill="#fbf5e8">P₃ พ่อพันธุ์เสริม · Parent C (LoRA L24–39)</text>
+    <text x="1026" y="720" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.2" font-weight="700" fill="#fbf5e8">P₃ โมเดลพ่อเสริม · Parent C (LoRA L24–39)</text>
     <text x="870" y="744" font-family="Noto Sans Thai, sans-serif" font-size="10.5" fill="#3a2816">ฝึกจาก 582 กฎไทยสังเคราะห์ (0% ซ้ำ Val/Sealed)</text>
     <text x="870" y="763" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#1e5c3b">★ คัดเก็บ Ep 1 (−0.608 · ภาพตกเหลือ 96%)</text>
     <text x="870" y="781" font-family="Noto Sans Thai, sans-serif" font-size="10.3" font-weight="700" fill="#a63c2c">✗ ตัดทิ้ง Ep 2–4 (−1.16 → −2.22 overfit!)</text>
-    <text x="870" y="798" font-family="Noto Sans Thai, sans-serif" font-size="9.6" fill="#5c4026">→ ส่งละอองเกสร Ep 1 มาผสมข้าม (×) กับ F₁</text>
+    <text x="870" y="798" font-family="Noto Sans Thai, sans-serif" font-size="9.6" fill="#5c4026">→ ส่ง Delta Weights (Ep 1) ผสมข้าม (×) กับ F₁</text>
 
-    <!-- Stage 2.1 Progeny Bed -->
+    <!-- Stage 2.1 GA -->
     <rect x="218" y="760" width="584" height="98" rx="10" fill="url(#cardBg)" stroke="#1e5c3b" stroke-width="2.2"/>
     <rect x="218" y="760" width="584" height="24" rx="8" fill="#8a5a1e"/>
-    <text x="510" y="776.5" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.2" font-weight="700" fill="#fbf5e8">F₂ แปลงแยกสาย (Segregation) · Stage 2.1 GA 3 พ่อแม่ (P=40 × 4 รุ่น = 160 ต้น)</text>
+    <text x="510" y="776.5" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.2" font-weight="700" fill="#fbf5e8">F₂ ผสมข้าม 3 โมเดล (Crossover) · Stage 2.1 GA (P=40 × 4 รุ่น = 160 โมเดล)</text>
     <line x1="346.0" y1="810.0" x2="674.0" y2="810.0" stroke="#b59a72" stroke-width="1.2" stroke-dasharray="2 2"/>
 <circle cx="356.0" cy="810.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
 <circle cx="378.0" cy="810.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
-<path d="M 400.0 802.0 Q 395.0 795.0 399.0 793.0 Q 402.0 797.0 400.0 802.0 Z" fill="#2e7d4f"/>
-<path d="M 400.0 802.0 Q 405.0 795.0 401.0 793.0 Q 398.0 797.0 400.0 802.0 Z" fill="#1e5c3b"/>
-<circle cx="400.0" cy="810.0" r="8.5" fill="#1e5c3b" stroke="#d4a024" stroke-width="2.2"/>
+<circle cx="400.0" cy="810.0" r="12.5" fill="none" stroke="#d4a024" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.9"/>
+<circle cx="400.0" cy="810.0" r="8.8" fill="#1e5c3b" stroke="#d4a024" stroke-width="2.2"/>
 <text x="400.0" y="813.3" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#fff7dc">★</text>
 <circle cx="422.0" cy="810.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
 <circle cx="444.0" cy="810.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
@@ -326,23 +324,23 @@
 <text x="664.0" y="812.7" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="700" fill="#a63c2c">✗</text>
 <text x="340.0" y="813.5" text-anchor="end" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#5c4026">P=40×4รุ่น</text>
 <text x="680.0" y="813.5" text-anchor="start" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#8b281c">G2–4 ✗</text>
-    <text x="510" y="844" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#1e5c3b">★ คัดต้น CL2-R2-g1 (Crossover แท้! ชนะ C เดี่ยว +0.193 · กู้ภาพ 96%→100%)</text>
+    <text x="510" y="844" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#1e5c3b">★ คัดโมเดล CL2-R2-g1 (Crossover แท้! ชนะ C เดี่ยว +0.193 · กู้ภาพ 96%→100%)</text>
 
     <!-- Stage 2.2 Head Adam-ES -->
     <rect x="218" y="884" width="584" height="58" rx="9" fill="url(#cardBg)" stroke="#2c5e42" stroke-width="2"/>
-    <text x="510" y="904" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.2" font-weight="700" fill="#235c3d">F₂ แปลงขัด JointHead · Stage 2.2 Adam-ES (P=48 × 125 รุ่น = 6,000 ต้น)</text>
+    <text x="510" y="904" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.2" font-weight="700" fill="#235c3d">F₂ ขัดจูน JointHead · Stage 2.2 Adam-ES (P=48 × 125 รุ่น = 6,000 โมเดล)</text>
     <text x="510" y="926" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#1e5c3b">★ คัดได้ CL2-R2-2B15 (Val −0.330 · Δlogit +0.002) · Early-Stop</text>
 
-    <!-- Pruned Row Right: R2 2B g20-45 -->
+    <!-- Pruned Branch Right: R2 2B g20-45 -->
     <rect x="856" y="878" width="340" height="72" rx="9" fill="url(#prunedBg)" stroke="#a63c2c" stroke-width="1.8" stroke-dasharray="5 3"/>
     <rect x="856" y="878" width="340" height="22" rx="7" fill="#a63c2c"/>
-    <text x="1026" y="893.5" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.6" font-weight="700" fill="#fff5f2">✗ ตัดทิ้งท้ายแถว · R2 2B Gen 20–45</text>
-    <text x="870" y="917" font-family="Noto Sans Thai, sans-serif" font-size="10.4" font-weight="700" fill="#7c2015">1,440 ต้นหลังจุดพีค → ปัดตกทั้งหมด!</text>
+    <text x="1026" y="893.5" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.6" font-weight="700" fill="#fff5f2">✗ ตัดกิ่งทิ้ง · R2 2B Gen 20–45</text>
+    <text x="870" y="917" font-family="Noto Sans Thai, sans-serif" font-size="10.4" font-weight="700" fill="#7c2015">1,440 โมเดลหลังจุดพีค → ปัดตกทั้งหมด!</text>
     <text x="870" y="936" font-family="Noto Sans Thai, sans-serif" font-size="9.8" fill="#5e261e">Val นิ่ง/ตก 30 รุ่น → Gate หยุดและคืน 2B_gen15</text>
 
     <!-- F2 Champion Ribbon -->
     <rect x="218" y="954" width="584" height="42" rx="9" fill="url(#champBg)" stroke="#0f6c78" stroke-width="2.4"/>
-    <text x="510" y="972" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#16482d">★ ต้นแม่พันธุ์ F₂ (CL2-R2) · รวมสอบ 6,164 ตัว · แยกเก็บเมล็ด 2 สาย!</text>
+    <text x="510" y="972" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#16482d">★ โมเดลชนะเลิศ F₂ (CL2-R2) · ประเมินรวม 6,164 โมเดล · แยกส่งต่อ 2 สาย!</text>
     <text x="510" y="989" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" fill="#234a34">Sealed: Thai Weak 79.2% (+31.2%) · NLL 0.484 · ใบเสร็จ 96.9% · หลุดจีน 0/3</text>
   </g>
 
@@ -351,19 +349,18 @@
     <!-- Donor Parent D -->
     <rect x="856" y="1018" width="340" height="96" rx="10" fill="url(#parentBg)" stroke="#8b281c" stroke-width="2.2"/>
     <rect x="856" y="1018" width="340" height="24" rx="8" fill="#8b281c"/>
-    <text x="1026" y="1034" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.2" font-weight="700" fill="#fbf5e8">P₄ พ่อพันธุ์โจทย์หิน · Parent D (L20–39)</text>
+    <text x="1026" y="1034" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.2" font-weight="700" fill="#fbf5e8">P₄ โมเดลโจทย์หิน · Parent D (L20–39)</text>
     <text x="870" y="1058" font-family="Noto Sans Thai, sans-serif" font-size="10.5" fill="#3a2816">ฝึกจาก 552 โจทย์หินที่ขุดจากจุดพลาดของ F₂</text>
     <text x="870" y="1077" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#1e5c3b">★ ดีขึ้นครบ 3 epoch: Ep1 → Ep2 → ★ Ep3 (−0.150)</text>
-    <text x="870" y="1096" font-family="Noto Sans Thai, sans-serif" font-size="9.8" fill="#5c4026">→ ส่งผสมข้าม (×) กับ F₂ ในรุ่นลูกชั่วที่ 3</text>
+    <text x="870" y="1096" font-family="Noto Sans Thai, sans-serif" font-size="9.8" fill="#5c4026">→ ส่ง Delta Weights ผสมข้าม (×) กับ F₂ ในรุ่น F₃</text>
 
-    <!-- Stage 3.1 Progeny Bed -->
+    <!-- Stage 3.1 GA -->
     <rect x="218" y="1076" width="584" height="92" rx="10" fill="url(#cardBg)" stroke="#8b281c" stroke-width="2"/>
     <rect x="218" y="1076" width="584" height="24" rx="8" fill="#8b281c"/>
-    <text x="510" y="1092.5" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.2" font-weight="700" fill="#fbf5e8">F₃ แปลงปลูกแถวต่อต้น · Stage 3.1 GA (P=40 × 4 รุ่น = 160 ต้น)</text>
+    <text x="510" y="1092.5" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.2" font-weight="700" fill="#fbf5e8">F₃ คัดประชากร Backbone · Stage 3.1 GA (P=40 × 4 รุ่น = 160 โมเดล)</text>
     <line x1="346.0" y1="1126.0" x2="674.0" y2="1126.0" stroke="#b59a72" stroke-width="1.2" stroke-dasharray="2 2"/>
-<path d="M 356.0 1118.0 Q 351.0 1111.0 355.0 1109.0 Q 358.0 1113.0 356.0 1118.0 Z" fill="#2e7d4f"/>
-<path d="M 356.0 1118.0 Q 361.0 1111.0 357.0 1109.0 Q 354.0 1113.0 356.0 1118.0 Z" fill="#1e5c3b"/>
-<circle cx="356.0" cy="1126.0" r="8.5" fill="#1e5c3b" stroke="#d4a024" stroke-width="2.2"/>
+<circle cx="356.0" cy="1126.0" r="12.5" fill="none" stroke="#d4a024" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.9"/>
+<circle cx="356.0" cy="1126.0" r="8.8" fill="#1e5c3b" stroke="#d4a024" stroke-width="2.2"/>
 <text x="356.0" y="1129.3" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#fff7dc">★</text>
 <circle cx="378.0" cy="1126.0" r="4.8" fill="#f9eee9" stroke="#a63c2c" stroke-width="1.1"/>
 <text x="378.0" y="1128.7" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="700" fill="#a63c2c">✗</text>
@@ -395,50 +392,49 @@
 <text x="664.0" y="1128.7" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="700" fill="#a63c2c">✗</text>
 <text x="340.0" y="1129.5" text-anchor="end" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#5c4026">P=40×4รุ่น</text>
 <text x="680.0" y="1129.5" text-anchor="start" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#8b281c">159 ตัวแพ้ D ✗</text>
-    <text x="510" y="1156" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#8b281c">★ บันทึกตามจริง: Seed #1 (Pure Parent D 1.0, −0.202) ชนะลูกผสมทั้ง 159 ตัว!</text>
+    <text x="510" y="1156" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#8b281c">★ บันทึกตามจริง: Seed #1 (Pure Parent D 1.0, −0.202) ชนะลูกผสมทั้ง 159 โมเดล!</text>
 
     <!-- Stage 3.2 Rich Head Adam-ES -->
     <rect x="218" y="1192" width="584" height="54" rx="9" fill="url(#cardBg)" stroke="#2c5e42" stroke-width="2"/>
-    <text x="510" y="1212" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.2" font-weight="700" fill="#235c3d">F₃ แปลงขัด JointHead · Stage 3.2 Rich Adam-ES (P=48 × 44 รุ่น = 2,112 ต้น)</text>
+    <text x="510" y="1212" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.2" font-weight="700" fill="#235c3d">F₃ ขัดจูน JointHead · Stage 3.2 Rich Adam-ES (P=48 × 44 รุ่น = 2,112 โมเดล)</text>
     <text x="510" y="1233" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#1e5c3b">★ คัดได้ CL2-R3-3A20 (Val −0.201 · แคช 248 ข้อความ + 6 ภาพ)</text>
 
-    <!-- Pruned Row Right: R3 3B -->
+    <!-- Pruned Branch Right: R3 3B -->
     <rect x="856" y="1184" width="340" height="76" rx="9" fill="url(#prunedBg)" stroke="#a63c2c" stroke-width="1.9" stroke-dasharray="5 3"/>
     <rect x="856" y="1184" width="340" height="22" rx="7" fill="#a63c2c"/>
-    <text x="1026" y="1199.5" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.6" font-weight="700" fill="#fff5f2">✗ ตัดทิ้งทั้งแถว · Stage 3.2B ทั้ง 24 รุ่น</text>
-    <text x="870" y="1223" font-family="Noto Sans Thai, sans-serif" font-size="10.4" font-weight="700" fill="#7c2015">1,152 ต้นในเฟส 3B → ปัดตก 100%!</text>
+    <text x="1026" y="1199.5" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.6" font-weight="700" fill="#fff5f2">✗ ตัดกิ่งทิ้ง · Stage 3.2B ทั้ง 24 รุ่น</text>
+    <text x="870" y="1223" font-family="Noto Sans Thai, sans-serif" font-size="10.4" font-weight="700" fill="#7c2015">1,152 โมเดลในเฟส 3B → ปัดตก 100%!</text>
     <text x="870" y="1243" font-family="Noto Sans Thai, sans-serif" font-size="9.8" fill="#5e261e">อคติภาพ Δlogit เริ่มไหล → Gate เก็บไว้แค่ 3A_gen20</text>
 
     <!-- F3 Champion Ribbon -->
     <rect x="218" y="1258" width="584" height="42" rx="9" fill="url(#champBg)" stroke="#8b281c" stroke-width="2.2"/>
-    <text x="510" y="1276" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#16482d">★ ต้นแม่พันธุ์ F₃ (CL2-R3) · รวมสอบ 2,275 ตัว</text>
+    <text x="510" y="1276" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#16482d">★ โมเดลชนะเลิศ F₃ (CL2-R3) · ประเมินรวม 2,275 โมเดล</text>
     <text x="510" y="1293" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" fill="#7c2015" font-weight="700">Sealed: Thai Weak 89.6% (+41.7% · NLL 0.203!) · ⚠ ใบเสร็จ EN ตก 1 ข้อ (93.8%)</text>
   </g>
 
 
   <g filter="url(#softInk)">
-    <!-- Donor Parent E (Multimodal Replay) -->
+    <!-- Donor Parent E -->
     <rect x="856" y="1326" width="340" height="106" rx="10" fill="url(#parentBg)" stroke="#1e5c3b" stroke-width="2.2"/>
     <rect x="856" y="1326" width="340" height="24" rx="8" fill="#1e5c3b"/>
-    <text x="1026" y="1342" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.2" font-weight="700" fill="#fbf5e8">P₅ พ่อพันธุ์ภาพ+ข้อความ · Parent E (L24–39)</text>
+    <text x="1026" y="1342" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.2" font-weight="700" fill="#fbf5e8">P₅ โมเดลภาพ+ข้อความ · Parent E (L24–39)</text>
     <text x="870" y="1366" font-family="Noto Sans Thai, sans-serif" font-size="10.4" fill="#3a2816">540 โจทย์หิน + 8× Visual Receipt Replay (EN+TH)</text>
     <text x="870" y="1385" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#1e5c3b">★ คัดเก็บ Ep 1 (+0.061 · ภาพ 100% ทุก epoch!)</text>
     <text x="870" y="1403" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#a63c2c">✗ ตัดทิ้ง Ep 2–3 (−0.15, −0.20)</text>
     <text x="870" y="1421" font-family="Noto Sans Thai, sans-serif" font-size="9.6" fill="#0f5c66">→ ผสมข้าม 3 สาย (×): F₂ × F₃ × P₅</text>
 
-    <!-- Stage 4.1 Pareto Progeny Bed -->
+    <!-- Stage 4.1 Pareto GA -->
     <rect x="218" y="1386" width="584" height="116" rx="10" fill="url(#champBg)" stroke="#1e5c3b" stroke-width="2.6"/>
     <rect x="218" y="1386" width="584" height="25" rx="8" fill="#1e5c3b"/>
-    <text x="510" y="1403" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.4" font-weight="700" fill="#fff7dc">★ F₄ แปลงผสม 3 สาย (F₂ × F₃ × P₅) · Stage 4.1 Pareto GA (P=40 × 5 รุ่น = 200 ต้น)</text>
+    <text x="510" y="1403" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.4" font-weight="700" fill="#fff7dc">★ F₄ ผสมข้าม 3 สาย (F₂ × F₃ × P₅) · Stage 4.1 Pareto GA (P=40 × 5 รุ่น = 200 โมเดล)</text>
     <line x1="346.0" y1="1446.0" x2="674.0" y2="1446.0" stroke="#b59a72" stroke-width="1.2" stroke-dasharray="2 2"/>
 <circle cx="356.0" cy="1446.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
 <circle cx="378.0" cy="1446.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
 <circle cx="400.0" cy="1446.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
 <circle cx="422.0" cy="1446.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
 <circle cx="444.0" cy="1446.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
-<path d="M 466.0 1438.0 Q 461.0 1431.0 465.0 1429.0 Q 468.0 1433.0 466.0 1438.0 Z" fill="#2e7d4f"/>
-<path d="M 466.0 1438.0 Q 471.0 1431.0 467.0 1429.0 Q 464.0 1433.0 466.0 1438.0 Z" fill="#1e5c3b"/>
-<circle cx="466.0" cy="1446.0" r="8.5" fill="#1e5c3b" stroke="#d4a024" stroke-width="2.2"/>
+<circle cx="466.0" cy="1446.0" r="12.5" fill="none" stroke="#d4a024" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.9"/>
+<circle cx="466.0" cy="1446.0" r="8.8" fill="#1e5c3b" stroke="#d4a024" stroke-width="2.2"/>
 <text x="466.0" y="1449.3" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#fff7dc">★</text>
 <circle cx="488.0" cy="1446.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
 <circle cx="510.0" cy="1446.0" r="4.5" fill="#e8d8b7" stroke="#7d613e" stroke-width="1.1"/>
@@ -458,20 +454,20 @@
 <text x="664.0" y="1448.7" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="700" fill="#a63c2c">✗</text>
 <text x="340.0" y="1449.5" text-anchor="end" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#5c4026">P=40×5รุ่น</text>
 <text x="680.0" y="1449.5" text-anchor="start" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#8b281c">G3–5 ✗</text>
-    <text x="510" y="1478" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.8" font-weight="700" fill="#185434">★ คัดต้น CL2-R4-g2 (Crossover แท้ Gen 1→2: +0.015 → +0.1745 · Val Weak 86.7% · ภาพ 100%!)</text>
-    <text x="510" y="1494" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.6" fill="#4f3a20">จีโนมที่รอด: d_attn 1.0–1.2× · d_shexp 0.5–0.8× · e_top 0.75× · v7 +0.09× (Δlogit −0.004)</text>
+    <text x="510" y="1478" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.8" font-weight="700" fill="#185434">★ คัดโมเดล CL2-R4-g2 (Crossover แท้ Gen 1→2: +0.015 → +0.1745 · Val Weak 86.7% · ภาพ 100%!)</text>
+    <text x="510" y="1494" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.6" fill="#4f3a20">น้ำหนักผสมที่ชนะ: d_attn 1.0–1.2× · d_shexp 0.5–0.8× · e_top 0.75× · v7 +0.09× (Δlogit −0.004)</text>
 
-    <!-- Pruned Row 1 Right: Stage 4.2 Head ES -->
+    <!-- Pruned Branch 1 Right: Stage 4.2 Head ES -->
     <rect x="856" y="1500" width="340" height="74" rx="9" fill="url(#prunedBg)" stroke="#a63c2c" stroke-width="1.9" stroke-dasharray="5 3"/>
     <rect x="856" y="1500" width="340" height="22" rx="7" fill="#a63c2c"/>
-    <text x="1026" y="1515.5" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.6" font-weight="700" fill="#fff5f2">✗ ตัดทิ้งทั้งแถว · Stage 4.2 Head Adam-ES</text>
-    <text x="870" y="1539" font-family="Noto Sans Thai, sans-serif" font-size="10.4" font-weight="700" fill="#7c2015">P=48 × 44 รุ่น = 2,112 ต้น → ปัดตก 100%!</text>
+    <text x="1026" y="1515.5" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.6" font-weight="700" fill="#fff5f2">✗ ตัดกิ่งทิ้ง · Stage 4.2 Head Adam-ES</text>
+    <text x="870" y="1539" font-family="Noto Sans Thai, sans-serif" font-size="10.4" font-weight="700" fill="#7c2015">P=48 × 44 รุ่น = 2,112 โมเดล → ปัดตก 100%!</text>
     <text x="870" y="1559" font-family="Noto Sans Thai, sans-serif" font-size="9.8" fill="#5e261e">ไม่ชนะ start_r3_head (+0.177) → คง R3 Head เดิม</text>
 
-    <!-- Pruned Row 2 Right: Stage 4.3 Wisp lm_head -->
+    <!-- Pruned Branch 2 Right: Stage 4.3 Wisp lm_head -->
     <rect x="856" y="1588" width="340" height="70" rx="9" fill="url(#prunedBg)" stroke="#a63c2c" stroke-width="1.9" stroke-dasharray="5 3"/>
     <rect x="856" y="1588" width="340" height="22" rx="7" fill="#a63c2c"/>
-    <text x="1026" y="1603.5" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.6" font-weight="700" fill="#fff5f2">✗ ตัดทิ้ง &amp; Revert · Stage 4.3 Wisp lm_head</text>
+    <text x="1026" y="1603.5" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.6" font-weight="700" fill="#fff5f2">✗ ตัดกิ่งทิ้ง &amp; Revert · Stage 4.3 Wisp lm_head</text>
     <text x="870" y="1627" font-family="Noto Sans Thai, sans-serif" font-size="10.4" font-weight="700" fill="#7c2015">1 patch ทดสอบ → ปัดตก &amp; คืนค่าเดิมครบทุกบิต!</text>
     <text x="870" y="1646" font-family="Noto Sans Thai, sans-serif" font-size="9.8" fill="#5e261e">Dual-Mode หลุดจีนเพิ่ม 1/3 → 2/3 (applied = false)</text>
   </g>
@@ -480,7 +476,7 @@
   <g filter="url(#softInk)">
     <rect x="156" y="1690" width="1040" height="222" rx="14" fill="url(#finalBg)" stroke="#16482d" stroke-width="3.2"/>
     <rect x="156" y="1690" width="1040" height="36" rx="12" fill="#16482d"/>
-    <text x="676" y="1714" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="15" font-weight="700" fill="#fff4c4">★ พันธุ์แท้รับรองผล (PURE-LINE RELEASE) · centillex/Clef-2-TH-Bred ★</text>
+    <text x="676" y="1714" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="15" font-weight="700" fill="#fff4c4">★ โมเดลรุ่นสุดท้าย (FINAL RELEASE) · centillex/Clef-2-TH-Bred ★</text>
 
     <text x="676" y="1748" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="12.5" font-weight="700" fill="#18472e">รหัสสายประวัติ (Pedigree Code):  CL2-R1g2-2B60  →  CL2-R2g1-2B15  →  CL2-R3D3-3A20  →  CL2-R4g2 ★</text>
 
@@ -501,14 +497,14 @@
     <text x="1012" y="1836" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" fill="#234a34">TH Guard NLL 0.274 (ดีที่สุดในทุกรอบ!)</text>
     <text x="1012" y="1850" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10" fill="#5c4026">Δlogit −0.703 → −0.345 (บน Val −0.002)</text>
 
-    <!-- Bottom Honest Audit Strip inside Certificate -->
+    <!-- Bottom Honest Audit Strip -->
     <rect x="180" y="1868" width="992" height="30" rx="7" fill="#f5ead4" stroke="#8a6842" stroke-width="1"/>
     <text x="676" y="1887" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.8" font-weight="700" fill="#4a3119">
-      บัญชีตรวจจริง: ประเมิน 15,940 ตัว (R1: 5,185 · R2: 6,164 · R3: 2,275 · R4: 2,316) · ตัดทิ้งจริง &gt; 5,000 ตัวตาม Val Gate ทุกขั้นตอน
+      บัญชีตรวจจริง: ประเมิน 15,940 โมเดล (R1: 5,185 · R2: 6,164 · R3: 2,275 · R4: 2,316) · ปัดตกจริง &gt; 5,000 โมเดลตาม Val Gate ทุกขั้นตอน
     </text>
   </g>
 
   <!-- Footer -->
-  <text x="44" y="1952" font-family="Georgia, Noto Serif Thai, serif" font-size="10.8" font-style="italic" fill="#6b4e30">Arbor Pedigree Verificatus: แผนผังแนวตั้งตามหลักคัดเลือกแบบจดประวัติ (Pedigree Method) อ้างอิง 19 JSON logs จริงบน huggingface.co/centillex/Clef-2-TH-Bred</text>
+  <text x="44" y="1952" font-family="Georgia, Noto Serif Thai, serif" font-size="10.8" font-style="italic" fill="#6b4e30">Arbor Pedigree Verificatus: แผนผังสายพันธุ์โมเดลแนวตั้ง (P₀ → F₄) อ้างอิง 19 JSON logs จริงบน huggingface.co/centillex/Clef-2-TH-Bred</text>
   <text x="1216" y="1952" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="#6b4e30" letter-spacing="2">CENTILLEX LABS · WISP</text>
 </svg>
