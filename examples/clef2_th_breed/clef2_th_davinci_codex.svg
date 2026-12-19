@@ -1,0 +1,468 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1120" width="1600" height="1120">
+  <defs>
+    <!-- Aged Florentine Parchment Gradients -->
+    <radialGradient id="parchmentBg" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#f7efe0"/>
+      <stop offset="55%" stop-color="#eee0c2"/>
+      <stop offset="88%" stop-color="#e0caa0"/>
+      <stop offset="100%" stop-color="#cfb482"/>
+    </radialGradient>
+
+    <linearGradient id="medallionFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf5e8"/>
+      <stop offset="100%" stop-color="#e9d8b6"/>
+    </linearGradient>
+
+    <linearGradient id="sanguineWash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7e6dc"/>
+      <stop offset="100%" stop-color="#e9c8b6"/>
+    </linearGradient>
+
+    <linearGradient id="verdigrisWash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8efe9"/>
+      <stop offset="100%" stop-color="#cfdcd1"/>
+    </linearGradient>
+
+    <linearGradient id="ochreWash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9f0d8"/>
+      <stop offset="100%" stop-color="#e7d19c"/>
+    </linearGradient>
+
+    <!-- Subtle Parchment Paper Grain -->
+    <filter id="paperGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="14" result="noise"/>
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.45
+        0 0 0 0 0.32
+        0 0 0 0 0.16
+        0 0 0 0.055 0" in="noise" result="coloredNoise"/>
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="grain"/>
+      <feBlend mode="multiply" in="SourceGraphic" in2="grain"/>
+    </filter>
+
+    <!-- Standard SVG 1.1 Ink Shadow (100% compatible with Inkscape, Chrome, Safari, HF) -->
+    <filter id="softInk" x="-8%" y="-8%" width="118%" height="118%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="blur"/>
+      <feOffset in="blur" dx="2" dy="3" result="offsetBlur"/>
+      <feComponentTransfer in="offsetBlur" result="shadow">
+        <feFuncA type="linear" slope="0.22"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Sepia Arrowheads -->
+    <marker id="arrowInk" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 L 3.5 6 Z" fill="#3a2512"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 L 3.5 6 Z" fill="#8b2f24"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 L 3.5 6 Z" fill="#2b5545"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 L 3.5 6 Z" fill="#8f6321"/>
+    </marker>
+
+    <!-- Fine Crosshatch Pattern for Da Vinci Shading -->
+    <pattern id="hatchSepia" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#6b4e31" stroke-width="0.7" opacity="0.22"/>
+    </pattern>
+
+    <style>
+      .title-main { font-family: 'Georgia', 'Noto Serif Thai', 'Sarabun', serif; font-size: 30px; font-weight: 700; fill: #2a1b0e; letter-spacing: 1.2px; }
+      .title-sub  { font-family: 'Georgia', 'Noto Serif Thai', 'Sarabun', serif; font-size: 14.5px; font-style: italic; fill: #5c4026; }
+      .folio-lbl  { font-family: 'Georgia', serif; font-size: 12px; fill: #6e5033; letter-spacing: 2.2px; }
+      .sec-hdr    { font-family: 'Georgia', 'Noto Serif Thai', 'Sarabun', serif; font-size: 18px; font-weight: 700; fill: #7c2a1f; letter-spacing: 0.6px; }
+      .node-title { font-family: 'Georgia', 'Noto Serif Thai', 'Sarabun', serif; font-size: 14.5px; font-weight: 700; fill: #26180c; }
+      .node-sub   { font-family: 'Noto Sans Thai', 'Sarabun', 'Georgia', sans-serif; font-size: 12px; fill: #4a331e; }
+      .node-tiny  { font-family: 'Noto Sans Thai', 'Sarabun', 'Georgia', sans-serif; font-size: 11px; fill: #5e442b; }
+      .stat-bold  { font-family: 'Georgia', 'Noto Sans Thai', serif; font-size: 13px; font-weight: 700; fill: #244a3b; }
+      .stat-red   { font-family: 'Georgia', 'Noto Sans Thai', serif; font-size: 12.5px; font-weight: 700; fill: #8b2f24; }
+      .note-ital  { font-family: 'Georgia', 'Noto Serif Thai', serif; font-size: 11.5px; font-style: italic; fill: #694c2f; }
+      .ink-stroke { stroke: #3a2512; stroke-width: 1.8; fill: none; }
+      .ink-thin   { stroke: #5a3e24; stroke-width: 1.1; fill: none; }
+      .geo-line   { stroke: #8d6d46; stroke-width: 0.9; stroke-dasharray: 5 4; fill: none; opacity: 0.36; }
+    </style>
+  </defs>
+
+  <!-- ==================== 1. PARCHMENT CANVAS & CODEX FRAME ==================== -->
+  <rect x="0" y="0" width="1600" height="1120" fill="url(#parchmentBg)" filter="url(#paperGrain)"/>
+
+  <!-- Aged Edge Vignette & Double Folio Border -->
+  <rect x="20" y="20" width="1560" height="1080" fill="none" stroke="#5b3e22" stroke-width="2.4" opacity="0.85"/>
+  <rect x="28" y="28" width="1544" height="1064" fill="none" stroke="#7d5c38" stroke-width="1" opacity="0.7"/>
+
+  <!-- Renaissance Corner Ornaments -->
+  <g stroke="#5b3e22" stroke-width="1.4" fill="none" opacity="0.8">
+    <path d="M 28 58 L 58 28 M 28 46 L 46 28"/>
+    <path d="M 1572 58 L 1542 28 M 1572 46 L 1554 28"/>
+    <path d="M 28 1062 L 58 1092 M 28 1074 L 46 1092"/>
+    <path d="M 1572 1062 L 1542 1092 M 1572 1074 L 1554 1092"/>
+  </g>
+
+  <!-- Faint Vitruvian & Geometric Construction Lines -->
+  <g class="geo-line">
+    <!-- Left Tree Vitruvian Halo -->
+    <circle cx="385" cy="435" r="295"/>
+    <circle cx="385" cy="435" r="235"/>
+    <line x1="90" y1="435" x2="680" y2="435"/>
+    <line x1="385" y1="130" x2="385" y2="960"/>
+    <!-- Right Selection Cycle Compass Geometry -->
+    <circle cx="1160" cy="420" r="225"/>
+    <circle cx="1160" cy="420" r="155"/>
+    <rect x="935" y="195" width="450" height="450"/>
+    <line x1="935" y1="195" x2="1385" y2="645"/>
+    <line x1="1385" y1="195" x2="935" y2="645"/>
+    <!-- Vertical Center Folio Fold -->
+    <line x1="765" y1="115" x2="765" y2="1055" stroke-width="1.3" stroke-dasharray="10 6" opacity="0.45"/>
+  </g>
+
+  <!-- Faint Compass Rose Watermark Bottom-Left -->
+  <g transform="translate(105, 1005) scale(0.75)" opacity="0.32" stroke="#5c3d22" fill="none">
+    <circle cx="0" cy="0" r="46" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="38" stroke-width="0.7" stroke-dasharray="3 3"/>
+    <polygon points="0,-46 7,-7 46,0 7,7 0,46 -7,7 -46,0 -7,-7" fill="#7d5c38" opacity="0.35"/>
+    <line x1="-54" y1="0" x2="54" y2="0" stroke-width="0.9"/>
+    <line x1="0" y1="-54" x2="0" y2="54" stroke-width="0.9"/>
+  </g>
+
+  <!-- ==================== 2. HEADER / CODEX TITLE ==================== -->
+  <text x="52" y="56" class="folio-lbl">CODEX CENTILLEX · FOLIO IV · MMXXVI</text>
+  <text x="1548" y="56" text-anchor="end" class="folio-lbl">DE EVOLUTIONE WEIGHT-SPACE · CLEF-II THAI</text>
+
+  <text x="800" y="84" text-anchor="middle" class="title-main">แผนผังสายพันธุ์และการคัดเลือกเชิงวิวัฒนาการ — CLEF-2-TH-BRED</text>
+  <text x="800" y="108" text-anchor="middle" class="title-sub">Arbor Genealogica (Family Tree 3 พ่อแม่) &amp; Machina Selectionis (กลไก GA P=40 + Cached Adam-ES P=48 สู่รุ่นถัดไป)</text>
+  <line x1="60" y1="120" x2="1540" y2="120" stroke="#5b3e22" stroke-width="1.4"/>
+  <line x1="60" y1="124" x2="1540" y2="124" stroke="#8a6842" stroke-width="0.7"/>
+
+  <!-- ========================================================================= -->
+  <!-- LEFT FOLIO: ARBOR GENEALOGICA (THE 3-PARENT BREEDING FAMILY TREE)         -->
+  <!-- ========================================================================= -->
+  <text x="56" y="156" class="sec-hdr">I. ARBOR GENEALOGICA — สายพันธุ์การผสมข้ามรุ่น (Family Tree)</text>
+  <text x="56" y="175" class="note-ital">รากเดียวกัน (Qwen4) → หักลบสร้าง Task Vector บริสุทธิ์ (Δ) → ผสมข้าม 2 รอบจนทะลุเพดาน</text>
+
+  <!-- ROOT ANCESTOR: Qwen/Qwen4-35B-A3B -->
+  <g filter="url(#softInk)">
+    <rect x="225" y="192" width="320" height="72" rx="10" fill="url(#medallionFill)" stroke="#3a2512" stroke-width="2"/>
+    <rect x="230" y="197" width="310" height="62" rx="7" fill="none" stroke="#8a6842" stroke-width="0.9" stroke-dasharray="3 2"/>
+    <text x="385" y="217" text-anchor="middle" class="node-title">ROOT ANCHOR: Qwen/Qwen4-35B-A3B</text>
+    <text x="385" y="235" text-anchor="middle" class="node-sub">บรรพบุรุษฐาน BF16 (1,466 tensors ตรงกัน 100%)</text>
+    <text x="385" y="252" text-anchor="middle" class="node-tiny">ใช้หักลบหา Task Vector:  Δ = W_parent − W_Qwen4</text>
+  </g>
+
+  <!-- Organic Da Vinci Botanical Branches from Root to 3 Parents -->
+  <path d="M 305 264 C 250 292, 165 292, 165 330" class="ink-stroke" marker-end="url(#arrowInk)"/>
+  <path d="M 385 264 C 385 295, 385 305, 385 330" stroke="#8f6321" stroke-width="2" fill="none" marker-end="url(#arrowGold)"/>
+  <path d="M 465 264 C 525 292, 610 292, 610 330" stroke="#8b2f24" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
+
+  <!-- Branch annotations -->
+  <text x="165" y="282" text-anchor="middle" class="note-ital">Cloudflare SFT</text>
+  <text x="428" y="296" text-anchor="middle" class="note-ital" fill="#8f6321">Δ_B (7 shards)</text>
+  <text x="615" y="282" text-anchor="middle" class="note-ital" fill="#8b2f24">Δ_C (L24–39)</text>
+
+  <!-- PARENT A: Cloudflare/clef-2 -->
+  <g filter="url(#softInk)">
+    <rect x="52" y="334" width="222" height="140" rx="8" fill="url(#medallionFill)" stroke="#3a2512" stroke-width="2"/>
+    <rect x="52" y="334" width="222" height="26" rx="8" fill="#3a2512"/>
+    <text x="163" y="352" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-weight="700" fill="#f7efe0">PARENT A · Cloudflare/clef-2</text>
+    <text x="64" y="378" class="node-sub" font-weight="700">จุดเด่นที่สืบทอด:</text>
+    <text x="64" y="396" class="node-tiny">• Multimodal OCR ใบเสร็จ (96.9%)</text>
+    <text x="64" y="412" class="node-tiny">• English SystemOne (100%)</text>
+    <text x="64" y="428" class="node-tiny">• JointSchemaHead (209 MiB)</text>
+    <line x1="64" y1="438" x2="262" y2="438" stroke="#b0936d" stroke-width="0.8"/>
+    <text x="64" y="454" class="stat-red">จุดอ่อน: นาฬิกา 6 ชม. · หน่วยไทย</text>
+    <text x="64" y="467" class="node-tiny" fill="#8b2f24">ม.118 (47.9%) · อคติภาพ Δlogit -0.70</text>
+  </g>
+
+  <!-- PARENT B: Centillex OpenThai2.2-Wisp -->
+  <g filter="url(#softInk)">
+    <rect x="284" y="334" width="204" height="140" rx="8" fill="url(#ochreWash)" stroke="#8f6321" stroke-width="2"/>
+    <rect x="284" y="334" width="204" height="26" rx="8" fill="#8f6321"/>
+    <text x="386" y="352" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#fbf5e8">PARENT B · OpenThai2.2-Wisp</text>
+    <text x="295" y="378" class="node-sub" font-weight="700">Lossless BF16 + Wisp v7:</text>
+    <text x="295" y="396" class="node-tiny">• เฉพาะ 251 tensors (3.83 GB)</text>
+    <text x="295" y="412" class="node-tiny">  (shared_expert + attn + lm_head)</text>
+    <text x="295" y="428" class="node-tiny">• + Wisp v7 L36–39 AlphaEdit</text>
+    <line x1="295" y1="438" x2="477" y2="438" stroke="#b59254" stroke-width="0.8"/>
+    <text x="295" y="454" class="stat-bold">จุดเด่น: ล้างหลุดจีน Dual-Mode</text>
+    <text x="295" y="467" class="node-tiny" fill="#244a3b">0/3 หลุดจีน + เก็บชื่อบริษัทจีน 100%</text>
+  </g>
+
+  <!-- PARENT C: Synthetic Thai-Rules LoRA -->
+  <g filter="url(#softInk)">
+    <rect x="498" y="334" width="242" height="140" rx="8" fill="url(#sanguineWash)" stroke="#8b2f24" stroke-width="2"/>
+    <rect x="498" y="334" width="242" height="26" rx="8" fill="#8b2f24"/>
+    <text x="619" y="352" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#fbf5e8">PARENT C · Thai-Rules LoRA</text>
+    <text x="510" y="378" class="node-sub" font-weight="700">Rank-16 LoRA (เฉพาะ L24–39):</text>
+    <text x="510" y="396" class="node-tiny">• 128 linear layers (8.64M params)</text>
+    <text x="510" y="412" class="node-tiny">• ฝึกจาก 582 ข้อสังเคราะห์กฎไทย</text>
+    <text x="510" y="428" class="node-tiny">  (0% ซ้ำกับ Val และ Sealed Test)</text>
+    <line x1="510" y1="438" x2="728" y2="438" stroke="#c08479" stroke-width="0.8"/>
+    <text x="510" y="454" class="stat-bold">จุดเด่น: ยิง Val พุ่ง 44% → 82%</text>
+    <text x="510" y="467" class="node-tiny" fill="#8b2f24">แต่ LoRA ล้วนทำภาพตก 100%→96%</text>
+  </g>
+
+  <!-- ROUND 1 OFFSPRING (A + B) -->
+  <path d="M 163 474 C 163 512, 220 518, 250 538" class="ink-stroke" marker-end="url(#arrowInk)"/>
+  <path d="M 355 474 C 355 508, 310 516, 285 538" stroke="#8f6321" stroke-width="1.8" fill="none" marker-end="url(#arrowGold)"/>
+
+  <g filter="url(#softInk)">
+    <rect x="70" y="542" width="330" height="114" rx="10" fill="url(#medallionFill)" stroke="#6e5033" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <text x="235" y="564" text-anchor="middle" class="node-title">รุ่นลูกที่ 1 · Round 1 (A + B · 2-Parent)</text>
+    <text x="235" y="582" text-anchor="middle" class="node-tiny">Stage 1A GA (P=40) + Stage 2 Head ES (P=48, 100 รุ่น)</text>
+    <line x1="88" y1="591" x2="382" y2="591" stroke="#b0936d" stroke-width="0.8"/>
+    <text x="86" y="610" class="node-sub">• Sealed NLL ลดแรง: <tspan font-weight="700" fill="#244a3b">2.200 → 1.632 (-0.568)</tspan></text>
+    <text x="86" y="628" class="node-sub">• Dual-Mode: <tspan font-weight="700" fill="#244a3b">0/3 หลุดจีน</tspan> · หน่วยไทย <tspan font-weight="700" fill="#244a3b">+6.2%</tspan></text>
+    <text x="86" y="646" class="node-tiny" fill="#8b2f24">บทเรียน: ขาดฐานความรู้กฎไทยเดี่ยวๆ → ต้องเติม Parent C!</text>
+  </g>
+
+  <!-- ROUND 2 HYBRID CROSSING (A + B + C) -->
+  <!-- Parent A routed cleanly around left margin of Round 1 to Round 2 -->
+  <path d="M 68 474 C 36 535, 36 735, 214 756" class="ink-stroke" stroke-dasharray="4 2" marker-end="url(#arrowInk)"/>
+  <!-- Parent B to R2 -->
+  <path d="M 425 474 C 455 565, 455 645, 435 692" stroke="#8f6321" stroke-width="2.2" fill="none" marker-end="url(#arrowGold)"/>
+  <!-- Parent C to R2 -->
+  <path d="M 619 474 C 619 595, 575 660, 525 692" stroke="#8b2f24" stroke-width="2.4" fill="none" marker-end="url(#arrowRed)"/>
+
+  <!-- Synthesis Medallion: 3-Parent Backbone Genome -->
+  <g filter="url(#softInk)">
+    <rect x="220" y="694" width="490" height="136" rx="12" fill="url(#ochreWash)" stroke="#7c2a1f" stroke-width="2.2"/>
+    <text x="465" y="717" text-anchor="middle" class="node-title" fill="#7c2a1f">รุ่นลูกที่ 2 (ขั้นที่ 1) · 3-Parent Backbone (A + B + C)</text>
+    <text x="465" y="736" text-anchor="middle" class="node-sub">สูตรยีนส์ 12 ตัวที่ GA (P=40) ค้นพบอัตโนมัติ (ชนะ LoRA ล้วนตั้งแต่ Gen 1):</text>
+    <!-- Gene Pills -->
+    <rect x="236" y="747" width="144" height="34" rx="5" fill="#fbf5e8" stroke="#8b2f24" stroke-width="1.2"/>
+    <text x="308" y="762" text-anchor="middle" class="node-tiny" font-weight="700" fill="#8b2f24">Parent C · L24–31</text>
+    <text x="308" y="776" text-anchor="middle" class="node-tiny">shexp 1.07× · attn 1.07×</text>
+
+    <rect x="392" y="747" width="146" height="34" rx="5" fill="#fbf5e8" stroke="#8b2f24" stroke-width="1.2"/>
+    <text x="465" y="762" text-anchor="middle" class="node-tiny" font-weight="700" fill="#8b2f24">Parent C · L32–39</text>
+    <text x="465" y="776" text-anchor="middle" class="node-tiny">ลดเหลือ ~0.71× (กันภาพตก)</text>
+
+    <rect x="550" y="747" width="146" height="34" rx="5" fill="#fbf5e8" stroke="#8f6321" stroke-width="1.2"/>
+    <text x="623" y="762" text-anchor="middle" class="node-tiny" font-weight="700" fill="#8f6321">Parent B + Wisp v7</text>
+    <text x="623" y="776" text-anchor="middle" class="node-tiny">v7 shexp +0.32× · ล้างจีน</text>
+
+    <text x="465" y="803" text-anchor="middle" font-family="Georgia, 'Noto Sans Thai', serif" font-size="11.8" font-weight="700" fill="#244a3b">Unseen Val: Thai Weak 82.2% · EN 100% · TH 100% · Visual 100% (กู้คืนจาก 96%!)</text>
+    <text x="465" y="820" text-anchor="middle" class="node-tiny">ล็อก Vision Encoder &amp; PLE N-grams ของ Clef-2 ไว้ 100% · แก้แค่ 7 Shards (279 tensors)</text>
+  </g>
+
+  <!-- Arrow Down to FINAL CHAMPION -->
+  <path d="M 465 830 L 465 874" stroke="#2b5545" stroke-width="2.6" fill="none" marker-end="url(#arrowGreen)"/>
+  <text x="478" y="857" class="note-ital" fill="#2b5545">+ สวม Head (2B_gen15) จาก Adam-ES ด้านขวา</text>
+
+  <!-- FINAL CHAMPION: CLEF-2-TH-BRED -->
+  <g filter="url(#softInk)">
+    <rect x="165" y="878" width="575" height="176" rx="14" fill="url(#verdigrisWash)" stroke="#244a3b" stroke-width="2.8"/>
+    <rect x="172" y="885" width="561" height="162" rx="10" fill="none" stroke="#244a3b" stroke-width="0.9" stroke-dasharray="4 2"/>
+    <text x="452" y="910" text-anchor="middle" font-family="Georgia, 'Noto Serif Thai', serif" font-size="18" font-weight="700" fill="#1b3b2f">★ รุ่นผู้ชนะ: centillex/Clef-2-TH-Bred (Round 2 Final) ★</text>
+    <text x="452" y="929" text-anchor="middle" class="note-ital" fill="#244a3b">ผลสอบชุดปิด Sealed Unseen Test (64 ข้อข้อความใหม่ + ใบเสร็จภาพถ่ายใหม่ 4 ใบ / 32 ข้อ + Dual-Mode)</text>
+    <line x1="190" y1="939" x2="715" y2="939" stroke="#5b8473" stroke-width="1"/>
+
+    <!-- 3 Result Columns -->
+    <text x="195" y="962" class="node-sub" font-weight="700" fill="#1b3b2f">Thai Weak รวม (48 ข้อ):</text>
+    <text x="195" y="982" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#8b2f24">47.9% → 79.2%</text>
+    <text x="195" y="1000" class="node-tiny" font-weight="700" fill="#244a3b">(+31.2% · NLL 2.200 → 0.484)</text>
+    <text x="195" y="1018" class="node-tiny">• นาฬิกา 6 ชม.: 43.8% → 81.2%</text>
+    <text x="195" y="1034" class="node-tiny">• หน่วยไทย: 37.5% → 75.0%</text>
+
+    <line x1="388" y1="948" x2="388" y2="1038" stroke="#7aa091" stroke-width="0.9" stroke-dasharray="3 2"/>
+
+    <text x="404" y="962" class="node-sub" font-weight="700" fill="#1b3b2f">พ.ศ. / ปีงบ / ม.118:</text>
+    <text x="404" y="982" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#244a3b">62.5% → 81.2%</text>
+    <text x="404" y="1002" class="node-sub" font-weight="700" fill="#1b3b2f">Visual EN–TH Bias:</text>
+    <text x="404" y="1020" class="stat-bold">-0.703 → -0.426</text>
+    <text x="404" y="1035" class="node-tiny">(บน Val ลดเหลือ +0.002!)</text>
+
+    <line x1="552" y1="948" x2="552" y2="1038" stroke="#7aa091" stroke-width="0.9" stroke-dasharray="3 2"/>
+
+    <text x="564" y="962" class="node-sub" font-weight="700" fill="#1b3b2f">Anti-Forgetting Guards:</text>
+    <text x="564" y="982" font-family="Georgia, 'Noto Sans Thai', serif" font-size="12" font-weight="700" fill="#244a3b">• EN SystemOne: 100%</text>
+    <text x="564" y="1000" font-family="Georgia, 'Noto Sans Thai', serif" font-size="12" font-weight="700" fill="#244a3b">• ใบเสร็จใหม่: 96.9%</text>
+    <text x="564" y="1018" font-family="Georgia, 'Noto Sans Thai', serif" font-size="12" font-weight="700" fill="#244a3b">• TH Guard: 87.5% (NLL↓)</text>
+    <text x="564" y="1035" font-family="Georgia, 'Noto Sans Thai', serif" font-size="12" font-weight="700" fill="#244a3b">• Dual-Mode: 0/3 หลุดจีน</text>
+  </g>
+
+
+  <!-- ========================================================================= -->
+  <!-- RIGHT FOLIO: MACHINA SELECTIONIS (HOW GENERATIONS ARE BRED & SELECTED)    -->
+  <!-- ========================================================================= -->
+  <text x="795" y="156" class="sec-hdr">II. MACHINA SELECTIONIS — กลไกคัดเลือกสู่รุ่นถัดไป (Gen t → Gen t+1)</text>
+  <text x="795" y="175" class="note-ital">วงจรวิวัฒนาการ 2 เครื่องจักร: (ก) วงล้อ GA คัด Backbone (P=40) และ (ข) คันชั่ง Adam-ES ปรับ Head (P=48)</text>
+
+  <!-- ==================== MACHINE A: GA SELECTION WHEEL (P=40) ==================== -->
+  <rect x="795" y="192" width="748" height="456" rx="12" fill="#f5ead4" fill-opacity="0.55" stroke="#5b3e22" stroke-width="1.6"/>
+  <text x="812" y="216" class="node-title" fill="#7c2a1f">เครื่องจักร ก · วงล้อคัดพันธุ์ Genetic Algorithm (Backbone · P = 40 ตัว/รุ่น · 47 วิ/รุ่น)</text>
+
+  <!-- Center Mechanical Gear Sketch (Da Vinci aesthetic) -->
+  <g transform="translate(1168, 422)" opacity="0.24" stroke="#5b3e22" fill="url(#hatchSepia)">
+    <circle cx="0" cy="0" r="64" stroke-width="2"/>
+    <circle cx="0" cy="0" r="46" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="14" stroke-width="1.5"/>
+    <!-- Gear Teeth -->
+    <g stroke-width="1.8">
+      <rect x="-7" y="-76" width="14" height="14"/>
+      <rect x="-7" y="62" width="14" height="14"/>
+      <rect x="-76" y="-7" width="14" height="14"/>
+      <rect x="62" y="-7" width="14" height="14"/>
+      <rect x="-7" y="-76" width="14" height="14" transform="rotate(45)"/>
+      <rect x="-7" y="62" width="14" height="14" transform="rotate(45)"/>
+      <rect x="-76" y="-7" width="14" height="14" transform="rotate(45)"/>
+      <rect x="62" y="-7" width="14" height="14" transform="rotate(45)"/>
+    </g>
+    <line x1="-46" y1="0" x2="46" y2="0" stroke-width="1.2"/>
+    <line x1="0" y1="-46" x2="0" y2="46" stroke-width="1.2"/>
+  </g>
+  <text x="1168" y="418" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#5b3e22">GEN t → t+1</text>
+  <text x="1168" y="435" text-anchor="middle" class="note-ital">In-Place VRAM</text>
+  <text x="1168" y="450" text-anchor="middle" class="note-ital">(&lt;30 ms/ตัว)</text>
+
+  <!-- Step 1: Population Gen t (Top-Left of wheel) -->
+  <g filter="url(#softInk)">
+    <rect x="815" y="236" width="295" height="94" rx="8" fill="url(#medallionFill)" stroke="#3a2512" stroke-width="1.8"/>
+    <circle cx="835" cy="256" r="11" fill="#3a2512"/>
+    <text x="835" y="260" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#f7efe0">1</text>
+    <text x="854" y="260" class="node-title">ประชากรรุ่น t (P = 40 ตัว)</text>
+    <text x="828" y="280" class="node-tiny">• แต่ละตัวคือเวกเตอร์ยีนส์ 12 ค่า (α_B, α_v7, α_C)</text>
+    <text x="828" y="296" class="node-tiny">• สลับน้ำหนักสดใน GPU: W_A + Σ α_g Δ_g</text>
+    <text x="828" y="313" class="node-tiny" fill="#8b2f24">• ไม่ต้อง save/reload 70GB จากดิสก์เลย (เร็วขึ้น 500×)</text>
+  </g>
+
+  <!-- Step 2: Canary-16 Early-Exit Sieve (Top-Right of wheel) -->
+  <g filter="url(#softInk)">
+    <rect x="1222" y="236" width="302" height="94" rx="8" fill="url(#sanguineWash)" stroke="#8b2f24" stroke-width="1.8"/>
+    <circle cx="1242" cy="256" r="11" fill="#8b2f24"/>
+    <text x="1242" y="260" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#fbf5e8">2</text>
+    <text x="1261" y="260" class="node-title" fill="#7c2a1f">ตะแกรงคัดกรองเร็ว Canary-16</text>
+    <text x="1235" y="280" class="node-tiny">• รัน 1 batch (16 ข้อหินที่สุด: นาฬิกา/หน่วย/ม.118/EN)</text>
+    <text x="1235" y="296" class="node-tiny">• ใช้เวลาแค่ ~0.25 วิ/ตัว → <tspan font-weight="700" fill="#8b2f24">คัดทิ้งล่าง 40% ทันที!</tspan></text>
+    <text x="1235" y="313" class="node-tiny">• เหลือ 24 ตัวเก่งเข้าสอบ Train เต็ม (64 ข้อ)</text>
+  </g>
+
+  <!-- Step 3: Smooth Fitness + Unseen Val Gate (Bottom-Right of wheel) -->
+  <g filter="url(#softInk)">
+    <rect x="1222" y="512" width="302" height="118" rx="8" fill="url(#verdigrisWash)" stroke="#244a3b" stroke-width="1.8"/>
+    <circle cx="1242" cy="532" r="11" fill="#244a3b"/>
+    <text x="1242" y="536" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#fbf5e8">3</text>
+    <text x="1261" y="536" class="node-title" fill="#1b3b2f">ให้คะแนน Smooth Fitness &amp; Val Gate</text>
+    <text x="1235" y="556" class="node-tiny" font-weight="700">F = −NLL_weak + 0.45·Acc − โทษ Guard EN/TH/ภาพ</text>
+    <text x="1235" y="574" class="node-tiny">• ดึงเฉพาะ <tspan font-weight="700" fill="#1b3b2f">Top-5 Elites</tspan> ไปสอบชุด <tspan font-weight="700">Unseen Val</tspan></text>
+    <text x="1235" y="590" class="node-tiny">  (60 ข้อใหม่ + ใบเสร็จใหม่ 3 ใบ ไม่เคยใช้เทรน)</text>
+    <text x="1235" y="608" class="node-tiny" fill="#8b2f24">• Early-Stop: ถ้า Val ไม่ดีขึ้น 3 รุ่นติด → หยุดทันที!</text>
+  </g>
+
+  <!-- Step 4: Breeding Operators -> Gen t+1 (Bottom-Left of wheel) -->
+  <g filter="url(#softInk)">
+    <rect x="815" y="512" width="295" height="118" rx="8" fill="url(#ochreWash)" stroke="#8f6321" stroke-width="1.8"/>
+    <circle cx="835" cy="532" r="11" fill="#8f6321"/>
+    <text x="835" y="536" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" fill="#fbf5e8">4</text>
+    <text x="854" y="536" class="node-title" fill="#6b4712">ผสมพันธุ์สร้างรุ่นถัดไป (Gen t+1)</text>
+    <text x="828" y="556" class="node-tiny">• <tspan font-weight="700">Elitism (6 ตัว):</tspan> ลอกตัวที่เก่งสุดเก็บไว้ไม่ให้หาย</text>
+    <text x="828" y="574" class="node-tiny">• <tspan font-weight="700">BLX-α Crossover (34 ตัว):</tspan> จับคู่จาก Top-12</text>
+    <text x="828" y="590" class="node-tiny">  ผสมยีนส์แบบสุ่มน้ำหนัก w ∈ [−0.15, 1.15]</text>
+    <text x="828" y="608" class="node-tiny">• <tspan font-weight="700">Sparse Mutation:</tspan> กลายพันธุ์ 45% ยีนส์ (σ ลดลงทุกรุ่น)</text>
+  </g>
+
+  <!-- Curved Cycle Arrows connecting 1 -> 2 -> 3 -> 4 -> 1 -->
+  <path d="M 1110 278 C 1152 268, 1180 268, 1218 278" class="ink-stroke" marker-end="url(#arrowInk)"/>
+  <path d="M 1375 330 C 1398 395, 1398 445, 1375 508" stroke="#8b2f24" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
+  <path d="M 1222 572 C 1180 582, 1152 582, 1114 572" stroke="#2b5545" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M 960 512 C 938 445, 938 395, 960 334" stroke="#8f6321" stroke-width="2.2" fill="none" marker-end="url(#arrowGold)"/>
+
+  <!-- Labels on Cycle Arrows -->
+  <text x="1166" y="262" text-anchor="middle" class="note-ital">40 ตัว</text>
+  <text x="1445" y="422" text-anchor="middle" class="note-ital" fill="#8b2f24">ผ่าน 24 ตัว</text>
+  <text x="1166" y="598" text-anchor="middle" class="note-ital" fill="#2b5545">คัด Top-12</text>
+  <text x="884" y="422" text-anchor="middle" class="note-ital" fill="#8f6321">รุ่น t+1 (40 ตัว)</text>
+
+
+  <!-- ==================== MACHINE B: CACHED HEAD ADAM-ES (P=48) ==================== -->
+  <rect x="795" y="672" width="748" height="382" rx="12" fill="#f5ead4" fill-opacity="0.55" stroke="#5b3e22" stroke-width="1.6"/>
+  <text x="812" y="696" class="node-title" fill="#7c2a1f">เครื่องจักร ข · คันชั่งสมมาตร Cached JointHead Adam-ES (P = 48 = 24 คู่ ±ε · 7 วิ/รุ่น)</text>
+  <text x="812" y="714" class="note-ital">แช่แข็ง Backbone ที่ชนะจาก GA → แคช Hidden States ครั้งเดียวใน 5.4 วิ → วิวัฒนาการ Head (209 MiB) ได้หลายพันตัวในไม่กี่นาที!</text>
+
+  <!-- Step B1: Hidden-State Cache Vault -->
+  <g filter="url(#softInk)">
+    <rect x="815" y="728" width="212" height="128" rx="8" fill="url(#medallionFill)" stroke="#3a2512" stroke-width="1.8"/>
+    <text x="921" y="750" text-anchor="middle" class="node-title">1. แคช Hidden States</text>
+    <text x="921" y="768" text-anchor="middle" class="node-tiny">(รัน Backbone ครั้งเดียว 5.4 วิ)</text>
+    <line x1="828" y1="776" x2="1014" y2="776" stroke="#b0936d" stroke-width="0.8"/>
+    <text x="828" y="794" class="node-tiny">• Train: 64 ข้อ + 3 ใบเสร็จ (EN/TH)</text>
+    <text x="828" y="810" class="node-tiny">• Val: 60 ข้อ + 3 ใบเสร็จ (EN/TH)</text>
+    <text x="828" y="826" class="node-tiny">• เก็บใน VRAM แค่ ~220 MB</text>
+    <text x="828" y="844" class="stat-bold">→ ประหยัดเวลา 100×</text>
+  </g>
+
+  <!-- Arrow B1 -> B2 -->
+  <path d="M 1027 792 L 1064 792" class="ink-stroke" marker-end="url(#arrowInk)"/>
+
+  <!-- Step B2: Da Vinci Antithetic Balance Scale (±ε Pairs) -->
+  <g filter="url(#softInk)">
+    <rect x="1068" y="728" width="232" height="128" rx="8" fill="url(#sanguineWash)" stroke="#8b2f24" stroke-width="1.8"/>
+    <text x="1184" y="749" text-anchor="middle" class="node-title" fill="#7c2a1f">2. สุ่มคู่ตรงข้าม ±ε (24 คู่ = 48)</text>
+    <!-- Mini Balance Beam Drawing -->
+    <line x1="1120" y1="778" x2="1248" y2="766" stroke="#3a2512" stroke-width="2"/>
+    <polygon points="1184,772 1176,792 1192,792" fill="#5b3e22"/>
+    <circle cx="1120" cy="794" r="12.5" fill="#fbf5e8" stroke="#244a3b" stroke-width="1.4"/>
+    <text x="1120" y="798" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#244a3b">+ε</text>
+    <circle cx="1248" cy="782" r="12.5" fill="#fbf5e8" stroke="#8b2f24" stroke-width="1.4"/>
+    <text x="1248" y="786" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#8b2f24">−ε</text>
+    <text x="1184" y="818" text-anchor="middle" class="node-tiny">• Antithetic Seed-Replay (ลด variance 50%)</text>
+    <text x="1184" y="833" text-anchor="middle" class="node-tiny">• วัด F(+ε) vs F(−ε) รวมเป้า |Δlogit|→0</text>
+    <text x="1184" y="848" text-anchor="middle" class="node-tiny" fill="#8b2f24">• แปลงเป็น Rank Utility u ∈ [−0.5, +0.5]</text>
+  </g>
+
+  <!-- Arrow B2 -> B3 -->
+  <path d="M 1300 792 L 1332 792" stroke="#8b2f24" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
+
+  <!-- Step B3: Adam-ES Update Rule -->
+  <g filter="url(#softInk)">
+    <rect x="1336" y="728" width="190" height="128" rx="8" fill="url(#ochreWash)" stroke="#8f6321" stroke-width="1.8"/>
+    <text x="1431" y="750" text-anchor="middle" class="node-title" fill="#6b4712">3. อัปเดต Adam-ES</text>
+    <text x="1431" y="770" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-style="italic" fill="#3a2512">g = (1/24) Σ (u⁺ − u⁻) ε_k</text>
+    <text x="1431" y="790" text-anchor="middle" class="node-tiny">β₁ = 0.85 · β₂ = 0.98</text>
+    <text x="1431" y="806" text-anchor="middle" class="node-tiny">Cosine LR Decay</text>
+    <line x1="1348" y1="816" x2="1514" y2="816" stroke="#b59254" stroke-width="0.8"/>
+    <text x="1431" y="833" text-anchor="middle" class="node-tiny" font-weight="700" fill="#6b4712">ก้าวสู่รุ่น t+1 โดยไม่ต้องใช้</text>
+    <text x="1431" y="848" text-anchor="middle" class="node-tiny" font-weight="700" fill="#6b4712">Backprop (Gradient-Free!)</text>
+  </g>
+
+  <!-- Loopback Arrow from B3 -> B2 (Next Gen t+1) -->
+  <path d="M 1431 856 C 1431 878, 1184 878, 1184 860" stroke="#8f6321" stroke-width="1.8" stroke-dasharray="4 2" fill="none" marker-end="url(#arrowGold)"/>
+  <text x="1308" y="893" text-anchor="middle" class="note-ital" fill="#8f6321">วนซ้ำรุ่นถัดไป (Phase 2A: Low-Rank r=16 80 รุ่น → Phase 2B: Full-Matrix Polish 160 รุ่น)</text>
+
+  <!-- Two-Phase Progression Bar + Sealed Gate -->
+  <g filter="url(#softInk)">
+    <rect x="815" y="902" width="352" height="132" rx="8" fill="url(#medallionFill)" stroke="#5b3e22" stroke-width="1.5"/>
+    <text x="830" y="924" class="node-title">2 เฟสในเครื่องจักร ข (เก็บเฉพาะ *BEST* บน Val):</text>
+    <text x="830" y="945" class="node-tiny">• <tspan font-weight="700" fill="#7c2a1f">Phase 2A (Low-Rank r=16 · 80 รุ่น):</tspan> ปรับ 6 Input Projections</text>
+    <text x="830" y="961" class="node-tiny">  + residual_scorer (val_fit: −0.416 → −0.410)</text>
+    <text x="830" y="982" class="node-tiny">• <tspan font-weight="700" fill="#244a3b">Phase 2B (Full-Matrix Polish · 118 tensors):</tspan></text>
+    <text x="830" y="998" class="node-tiny">  ชนะที่ <tspan font-weight="700" fill="#244a3b">2B_gen15</tspan>: val_fit <tspan font-weight="700">−0.330</tspan> · Δlogit <tspan font-weight="700">+0.002!</tspan></text>
+    <text x="830" y="1018" class="node-tiny" fill="#8b2f24">• Val นิ่ง 30 รุ่น → Early-Stop &amp; กู้คืน 2B_gen15 ทันที</text>
+  </g>
+
+  <path d="M 1167 968 L 1200 968" stroke="#2b5545" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
+
+  <!-- Final Sealed Gate & HF Vault -->
+  <g filter="url(#softInk)">
+    <rect x="1204" y="902" width="322" height="132" rx="8" fill="url(#verdigrisWash)" stroke="#244a3b" stroke-width="2"/>
+    <text x="1365" y="924" text-anchor="middle" class="node-title" fill="#1b3b2f">ด่านสุดท้าย · Sealed Exam &amp; HF Sync</text>
+    <line x1="1220" y1="933" x2="1510" y2="933" stroke="#5b8473" stroke-width="0.9"/>
+    <text x="1218" y="952" class="node-tiny">1. สอบชุดปิด <tspan font-weight="700">Sealed Test</tspan> (แตะครั้งเดียวจบ ห้ามใช้คัดเลือก)</text>
+    <text x="1218" y="970" class="node-tiny">2. อัปโหลดขึ้น <tspan font-weight="700">centillex/Clef-2-TH-Bred</tspan> ทันทีทุก Stage</text>
+    <text x="1218" y="988" class="node-tiny">   (joint_head.safetensors + 7 shards + Logbook README)</text>
+    <text x="1218" y="1008" class="stat-bold">3. ลบ Vast.AI H200 ทันที (0 instances · ~$1.65/รอบ)</text>
+    <text x="1218" y="1024" class="node-tiny" fill="#244a3b">← ส่ง Head ที่ชนะไปประกอบกับ Backbone ทางซ้ายมือ</text>
+  </g>
+
+  <!-- Connecting Dashed Arc from Right Machine B back to Left Champion -->
+  <path d="M 795 968 C 775 968, 765 968, 744 968" stroke="#2b5545" stroke-width="2.4" stroke-dasharray="6 3" fill="none" marker-end="url(#arrowGreen)"/>
+
+  <!-- ==================== FOOTER MARGINALIA ==================== -->
+  <text x="56" y="1080" class="note-ital">Observatio: การผสม 3 พ่อแม่ด้วย GA เอาชนะ LoRA ล้วนได้ตั้งแต่รุ่นแรก เพราะคงสายตา OCR (100%) ของ Parent A และความสะอาดภาษาไทยของ Parent B ไว้พร้อมความรู้กฎไทยจาก Parent C</text>
+  <text x="1544" y="1080" text-anchor="end" class="folio-lbl">CENTILLEX LABS · WISP</text>
+</svg>
