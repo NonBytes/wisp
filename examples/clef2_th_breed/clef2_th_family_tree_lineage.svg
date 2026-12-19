@@ -1,0 +1,733 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 1240" width="1840" height="1240">
+
+  <defs>
+    <radialGradient id="parchmentBg" cx="50%" cy="46%" r="70%">
+      <stop offset="0%" stop-color="#f8f0e2"/>
+      <stop offset="58%" stop-color="#efe1c4"/>
+      <stop offset="88%" stop-color="#e1cba1"/>
+      <stop offset="100%" stop-color="#cfb482"/>
+    </radialGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcf7ec"/>
+      <stop offset="100%" stop-color="#eedec0"/>
+    </linearGradient>
+    <linearGradient id="champBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#edf5ee"/>
+      <stop offset="100%" stop-color="#d4e5d7"/>
+    </linearGradient>
+    <linearGradient id="finalChampBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3f2e7"/>
+      <stop offset="60%" stop-color="#cde4d3"/>
+      <stop offset="100%" stop-color="#e7d9b0"/>
+    </linearGradient>
+    <linearGradient id="prunedBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9eee9"/>
+      <stop offset="100%" stop-color="#ecd5cb"/>
+    </linearGradient>
+    <linearGradient id="parentBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf3e3"/>
+      <stop offset="100%" stop-color="#e7d3ad"/>
+    </linearGradient>
+    <filter id="paperGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="3" seed="29" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45 0 0 0 0 0.32 0 0 0 0 0.16 0 0 0 0.048 0" in="noise" result="cn"/>
+      <feComposite operator="in" in="cn" in2="SourceGraphic" result="grain"/>
+      <feBlend mode="multiply" in="SourceGraphic" in2="grain"/>
+    </filter>
+    <filter id="softInk" x="-8%" y="-8%" width="118%" height="118%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="blur"/>
+      <feOffset in="blur" dx="2" dy="3" result="ob"/>
+      <feComponentTransfer in="ob" result="sh"><feFuncA type="linear" slope="0.20"/></feComponentTransfer>
+      <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrBlood" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.8 L 10.5 6 L 1 10.2 L 3.4 6 Z" fill="#1e5c3b"/>
+    </marker>
+    <marker id="arrCrimson" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.8 L 10.5 6 L 1 10.2 L 3.4 6 Z" fill="#8b281c"/>
+    </marker>
+    <marker id="arrBridge" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1.8 L 10.5 6 L 1 10.2 L 3.4 6 Z" fill="#0f6c78"/>
+    </marker>
+    <marker id="arrPrune" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 L 3.2 6 Z" fill="#a63c2c"/>
+    </marker>
+    <marker id="arrFeedback" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 L 3.2 6 Z" fill="#8a5a18"/>
+    </marker>
+  </defs>
+
+
+  <rect x="0" y="0" width="1840" height="1240" fill="url(#parchmentBg)" filter="url(#paperGrain)"/>
+  <rect x="18" y="18" width="1804" height="1204" fill="none" stroke="#5b3e22" stroke-width="2.5" opacity="0.88"/>
+  <rect x="26" y="26" width="1788" height="1188" fill="none" stroke="#805e3a" stroke-width="1" opacity="0.72"/>
+
+  <!-- Subtle Vitruvian compass watermark behind tree -->
+  <g opacity="0.06" stroke="#5b3e22" fill="none">
+    <circle cx="920" cy="600" r="370" stroke-width="1.6"/>
+    <circle cx="920" cy="600" r="356" stroke-width="0.9" stroke-dasharray="6 4"/>
+    <line x1="510" y1="600" x2="1330" y2="600" stroke-width="1"/>
+    <line x1="920" y1="210" x2="920" y2="990" stroke-width="1"/>
+  </g>
+
+
+  <text x="46" y="52" font-family="Georgia, serif" font-size="12" fill="#6e5033" letter-spacing="2.2">CODEX CENTILLEX · FOLIO VI · ARBOR EVOLUTIONIS &amp; LINEAGE</text>
+  <text x="1794" y="52" text-anchor="end" font-family="Georgia, serif" font-size="12" fill="#6e5033" letter-spacing="2.2">15,940 CANDIDATES · 4 ROUNDS · FULL PEDIGREE &amp; PRUNING TREE</text>
+  <text x="920.0" y="84" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="29" font-weight="700" fill="#29190c">ผังเส้นสายพันธุ์และกิ่งการคัดเลือกจริง — CLEF-2-TH-BRED (ROUNDS 1–4)</text>
+  <text x="920.0" y="108" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="14" font-style="italic" fill="#5c4026">เส้นสายเลือดจริงจาก 19 JSON Logs: แสดงบรรพบุรุษ → ประชากรแต่ละรุ่น (P) → กิ่งผู้ชนะที่สืบทอด (★ เส้นทึบ) และกิ่งที่โดนตัดทิ้งจริง (✗ เส้นประ)</text>
+  <line x1="48" y1="120" x2="1792" y2="120" stroke="#5b3e22" stroke-width="1.4"/>
+  <line x1="48" y1="124" x2="1792" y2="124" stroke="#8a6842" stroke-width="0.7"/>
+
+
+  <g transform="translate(48, 134)">
+    <rect x="0" y="0" width="1744" height="30" rx="6" fill="#f5ead4" stroke="#9e7f58" stroke-width="1"/>
+    <!-- Surviving bloodline -->
+    <line x1="18" y1="15" x2="58" y2="15" stroke="#1e5c3b" stroke-width="3.2" marker-end="url(#arrBlood)"/>
+    <text x="66" y="19" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#1e5c3b">สายเลือดผู้ชนะที่สืบทอดจริง (Surviving Bloodline ★)</text>
+    <!-- Parent intro -->
+    <line x1="392" y1="15" x2="432" y2="15" stroke="#8b281c" stroke-width="2.8" marker-end="url(#arrCrimson)"/>
+    <text x="440" y="19" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#8b281c">สายพันธุ์พ่อแม่ใหม่ (LoRA / Task Vector)</text>
+    <!-- Skip-gen crossover -->
+    <line x1="705" y1="15" x2="745" y2="15" stroke="#0f6c78" stroke-width="3" marker-end="url(#arrBridge)"/>
+    <text x="753" y="19" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#0f6c78">สายเลือดผสมข้ามรุ่น (Skip-Gen Crossover R2 → R4)</text>
+    <!-- Pruned branch -->
+    <line x1="1080" y1="15" x2="1120" y2="15" stroke="#a63c2c" stroke-width="2" stroke-dasharray="5 3.5" marker-end="url(#arrPrune)"/>
+    <text x="1128" y="19" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#a63c2c">กิ่งที่โดน Val Gate ปัดตก / ย้อนกลับ (Pruned ✗)</text>
+    <!-- AC/DC feedback -->
+    <line x1="1430" y1="15" x2="1470" y2="15" stroke="#8a5a18" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#arrFeedback)"/>
+    <text x="1478" y="19" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#7a4f12">AC/DC ขุดจุดพลาดไปฝึกพ่อใหม่</text>
+  </g>
+
+
+    <rect x="46" y="176" width="252" height="908" rx="10" fill="#fbf5e8" fill-opacity="0.34" stroke="#6a4c2d" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.72"/>
+    <rect x="46" y="176" width="252" height="28" rx="8" fill="#6a4c2d" opacity="0.92"/>
+    <text x="172.0" y="194.5" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="12.5" font-weight="700" fill="#fbf5e8">0. บรรพบุรุษ (ROOT &amp; PARENTS)</text>
+    
+
+    <rect x="316" y="176" width="336" height="908" rx="10" fill="#fbf5e8" fill-opacity="0.34" stroke="#6b4f32" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.72"/>
+    <rect x="316" y="176" width="336" height="28" rx="8" fill="#6b4f32" opacity="0.92"/>
+    <text x="484.0" y="194.5" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="12.5" font-weight="700" fill="#fbf5e8">ROUND 1 · 2-Parent (5,185 ตัว)</text>
+    
+
+    <rect x="672" y="176" width="344" height="908" rx="10" fill="#fbf5e8" fill-opacity="0.34" stroke="#8a5a1e" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.72"/>
+    <rect x="672" y="176" width="344" height="28" rx="8" fill="#8a5a1e" opacity="0.92"/>
+    <text x="844.0" y="194.5" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="12.5" font-weight="700" fill="#fbf5e8">ROUND 2 · 3-Parent (6,164 ตัว)</text>
+    
+
+    <rect x="1036" y="176" width="344" height="908" rx="10" fill="#fbf5e8" fill-opacity="0.34" stroke="#8b281c" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.72"/>
+    <rect x="1036" y="176" width="344" height="28" rx="8" fill="#8b281c" opacity="0.92"/>
+    <text x="1208.0" y="194.5" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="12.5" font-weight="700" fill="#fbf5e8">ROUND 3 · AC/DC (2,275 ตัว)</text>
+    
+
+    <rect x="1400" y="176" width="392" height="908" rx="10" fill="#fbf5e8" fill-opacity="0.34" stroke="#1e5c3b" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.72"/>
+    <rect x="1400" y="176" width="392" height="28" rx="8" fill="#1e5c3b" opacity="0.92"/>
+    <text x="1596.0" y="194.5" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="12.5" font-weight="700" fill="#fbf5e8">ROUND 4 · Pareto Release (2,316 ตัว)</text>
+    
+<g id='lineage-lines'>
+<path d="M 176 304 L 176 414" fill="none" stroke="#8b281c" stroke-width="2.8" marker-end="url(#arrCrimson)"/>
+<path d="M 74 282 C 50 315, 50 648, 68 676" fill="none" stroke="#8b281c" stroke-width="2.5" marker-end="url(#arrCrimson)"/>
+<rect x="44" y="486" width="17" height="106" rx="6" fill="#f7efe0" stroke="#8b281c" stroke-width="0.7" opacity="0.95"/>
+<text x="56" y="539" transform="rotate(-90 56 539)" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-style="italic" font-weight="700" fill="#8b281c">Δ_B (251 tensors)</text>
+<path d="M 284.0 488.0 C 307.0 488.0, 307.0 488.0, 330.0 488.0" fill="none" stroke="#1e5c3b" stroke-width="3.2" marker-end="url(#arrBlood)"/>
+<path d="M 284.0 680.0 C 309.3 680.0, 304.7 525.0, 330.0 525.0" fill="none" stroke="#8b281c" stroke-width="2.8" marker-end="url(#arrCrimson)"/>
+<path d="M 284 720 C 310 720, 300 944, 345 944 L 642 944 C 668 944, 662 544, 688 544" fill="none" stroke="#8b281c" stroke-width="1.8" stroke-dasharray="6 3" opacity="0.72" marker-end="url(#arrCrimson)"/>
+<text x="488" y="938" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10" font-weight="700" fill="#8b281c">ยีน OpenThai + Wisp v7 ส่งต่อให้ R2 (3-Parent Crossover)</text>
+<path d="M 484 410 L 484 440" fill="none" stroke="#1e5c3b" stroke-width="2.6" marker-end="url(#arrBlood)"/>
+<path d="M 284.0 452.0 C 307.0 452.0, 307.0 382.0, 330.0 382.0" fill="none" stroke="#6e5033" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrBlood)"/>
+<path d="M 634 472 C 650 472, 650 278, 638 278" fill="none" stroke="#a63c2c" stroke-width="2.2" stroke-dasharray="5 3.5" marker-end="url(#arrPrune)"/>
+<path d="M 484 582 L 484 622" fill="none" stroke="#1e5c3b" stroke-width="3.2" marker-end="url(#arrBlood)"/>
+<path d="M 484 756 L 484 792" fill="none" stroke="#1e5c3b" stroke-width="3.2" marker-end="url(#arrBlood)"/>
+<path d="M 636 845 C 664 845, 656 502, 688 502" fill="none" stroke="#1e5c3b" stroke-width="3.4" marker-end="url(#arrBlood)"/>
+<path d="M 844 342 L 844 438" fill="none" stroke="#8b281c" stroke-width="3.0" marker-end="url(#arrCrimson)"/>
+<path d="M 844 582 L 844 622" fill="none" stroke="#1e5c3b" stroke-width="3.2" marker-end="url(#arrBlood)"/>
+<path d="M 844 756 L 844 792" fill="none" stroke="#1e5c3b" stroke-width="3.2" marker-end="url(#arrBlood)"/>
+<path d="M 1000 845 C 1028 845, 1020 504, 1052 504" fill="none" stroke="#1e5c3b" stroke-width="3.4" marker-end="url(#arrBlood)"/>
+<path d="M 1000 816 C 1026 780, 1018 286, 1052 286" fill="none" stroke="#8a5a18" stroke-width="1.9" stroke-dasharray="4 3.5" marker-end="url(#arrFeedback)"/>
+<rect x="1015" y="308" width="18" height="176" rx="7" fill="#faf3e3" stroke="#8a5a18" stroke-width="0.8" opacity="0.96"/>
+<text x="1028" y="396" transform="rotate(-90 1028 396)" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.3" font-weight="700" fill="#7a4f12">ขุดจุดพลาด R2 → 552 ข้อฝึก Parent D</text>
+<path d="M 844 902 L 844 1028 C 844 1046, 858 1052, 878 1052 L 1366 1052 C 1392 1052, 1388 544, 1416 544" fill="none" stroke="#0f6c78" stroke-width="3.6" marker-end="url(#arrBridge)"/>
+
+  <rect x="978" y="1037" width="332" height="24" rx="12" fill="#e6f4f5" stroke="#0f6c78" stroke-width="1.4"/>
+  <text x="1144" y="1053" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#0c555f">★ สายเลือดข้ามรุ่น (R2 → R4): ส่งยีนภาพ 96.9% + v7 ผสม R3 + E</text>
+
+<path d="M 1208 342 L 1208 438" fill="none" stroke="#8b281c" stroke-width="3.0" marker-end="url(#arrCrimson)"/>
+<path d="M 1208 582 L 1208 622" fill="none" stroke="#1e5c3b" stroke-width="3.2" marker-end="url(#arrBlood)"/>
+<path d="M 1208 756 L 1208 792" fill="none" stroke="#1e5c3b" stroke-width="3.2" marker-end="url(#arrBlood)"/>
+<path d="M 1364 845 C 1392 845, 1384 496, 1416 496" fill="none" stroke="#1e5c3b" stroke-width="3.5" marker-end="url(#arrBlood)"/>
+<path d="M 1364 880 C 1392 880, 1392 940, 1416 940" fill="none" stroke="#1e5c3b" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arrBlood)"/>
+<rect x="1368" y="902" width="46" height="16" rx="5" fill="#edf5ee" stroke="#1e5c3b" stroke-width="0.9"/>
+<text x="1391" y="913.5" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.5" font-weight="700" fill="#1e5c3b">R3 Head</text>
+<path d="M 1596 342 L 1596 438" fill="none" stroke="#8b281c" stroke-width="3.0" marker-end="url(#arrCrimson)"/>
+<path d="M 1456 598 L 1456 814" fill="none" stroke="#1e5c3b" stroke-width="4.2" marker-end="url(#arrBlood)"/>
+<text x="1446" y="710" transform="rotate(-90 1446 710)" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10" font-weight="700" fill="#1e5c3b">สายเลือดผู้ชนะผ่านตรง (ข้ามกิ่งที่ปัดตก)</text>
+<path d="M 1456 654 L 1488 654" fill="none" stroke="#a63c2c" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arrPrune)"/>
+<path d="M 1456 750 L 1488 750" fill="none" stroke="#a63c2c" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arrPrune)"/>
+</g>
+
+  <g filter="url(#softInk)">
+    <!-- ROOT -->
+    <rect x="70" y="218" width="214" height="86" rx="10" fill="url(#parentBg)" stroke="#5b3e22" stroke-width="2.2"/>
+    <rect x="70" y="218" width="214" height="24" rx="8" fill="#4a3119"/>
+    <text x="177" y="234" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#fbf5e8">ROOT ANCHOR (BF16)</text>
+    <text x="177" y="260" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-weight="700" fill="#2b1a0c">Qwen/Qwen4-35B-A3B</text>
+    <text x="177" y="278" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" fill="#5b4024">ฐานร่วม 1,466 tensors ตรงกัน 100%</text>
+    <text x="177" y="294" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10" fill="#6b4e30">ใช้หักลบหา Task Vector (Δ = W − W₀)</text>
+
+    <!-- PARENT A -->
+    <rect x="70" y="418" width="214" height="148" rx="10" fill="url(#cardBg)" stroke="#3d2815" stroke-width="2.2"/>
+    <rect x="70" y="418" width="214" height="26" rx="8" fill="#3d2815"/>
+    <text x="177" y="435" text-anchor="middle" font-family="Georgia, serif" font-size="11.2" font-weight="700" fill="#fbf5e8">PARENT A · Cloudflare/clef-2</text>
+    <text x="80" y="462" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#1e5c3b">จุดเด่นที่สืบทอด:</text>
+    <text x="80" y="478" font-family="Noto Sans Thai, sans-serif" font-size="10.3" fill="#2f2012">• ใบเสร็จใหม่ (OCR): 96.9% (31/32)</text>
+    <text x="80" y="494" font-family="Noto Sans Thai, sans-serif" font-size="10.3" fill="#2f2012">• EN Guard: 100% · JointHead 209MB</text>
+    <text x="80" y="514" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#8b281c">จุดอ่อน (Baseline Sealed):</text>
+    <text x="80" y="530" font-family="Noto Sans Thai, sans-serif" font-size="10.3" fill="#5e2a1e">• Thai Weak: 47.9% (NLL 2.200)</text>
+    <text x="80" y="546" font-family="Noto Sans Thai, sans-serif" font-size="10.3" fill="#5e2a1e">• อคติภาพ Δlogit −0.703 · หลุดจีน 1/3</text>
+
+    <!-- PARENT B -->
+    <rect x="70" y="618" width="214" height="140" rx="10" fill="url(#parentBg)" stroke="#8a5a1e" stroke-width="2.2"/>
+    <rect x="70" y="618" width="214" height="26" rx="8" fill="#8a5a1e"/>
+    <text x="177" y="635" text-anchor="middle" font-family="Georgia, serif" font-size="11.2" font-weight="700" fill="#fbf5e8">PARENT B · OpenThai2.2-Wisp</text>
+    <text x="80" y="662" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#1e5c3b">ยีนที่สืบทอด (Lossless BF16):</text>
+    <text x="80" y="678" font-family="Noto Sans Thai, sans-serif" font-size="10.3" fill="#2f2012">• แก้แค่ 251 tensors (3.83 GB)</text>
+    <text x="80" y="694" font-family="Noto Sans Thai, sans-serif" font-size="10.3" fill="#2f2012">• Dense shared_exp + attn + lm_head</text>
+    <text x="80" y="710" font-family="Noto Sans Thai, sans-serif" font-size="10.3" fill="#2f2012">• ผนวก Wisp v7 AlphaEdit (L36–39)</text>
+    <text x="80" y="730" font-family="Noto Sans Thai, sans-serif" font-size="10.3" font-weight="700" fill="#6e4312">• ล้างหลุดจีน Dual-Mode: 1/3 → 0/3!</text>
+    <text x="80" y="746" font-family="Noto Sans Thai, sans-serif" font-size="10" fill="#5c4026">• ไม่แตะ Vision / MoE ของ Clef-2</text>
+
+    <!-- Key Note box bottom of Col 0 -->
+    <rect x="70" y="796" width="214" height="106" rx="9" fill="#f6ebd6" stroke="#8a6842" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text x="177" y="818" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#5c3b1c">กติกาการคัดเลือกทุก Round</text>
+    <text x="80" y="838" font-family="Noto Sans Thai, sans-serif" font-size="10.1" fill="#3a2816">1. ประเมิน GA P=40 / ES P=48 ต่อรุ่น</text>
+    <text x="80" y="855" font-family="Noto Sans Thai, sans-serif" font-size="10.1" fill="#3a2816">2. เก็บเฉพาะรุ่นที่ชนะบน Unseen Val</text>
+    <text x="80" y="872" font-family="Noto Sans Thai, sans-serif" font-size="10.1" fill="#3a2816">3. ถ้า overfit/drift → ตัดกิ่งทิ้ง (✗)</text>
+    <text x="80" y="889" font-family="Noto Sans Thai, sans-serif" font-size="10.1" fill="#3a2816">4. Sealed Test แตะครั้งเดียวหลังจบ</text>
+  </g>
+
+
+  <g filter="url(#softInk)">
+    <!-- PRUNED BRANCH: Stage 1B Backbone ES (top of Col 1) -->
+    <rect x="334" y="220" width="300" height="104" rx="9" fill="url(#prunedBg)" stroke="#a63c2c" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <rect x="334" y="220" width="300" height="23" rx="7" fill="#a63c2c"/>
+    <text x="484" y="236" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#fff5f2">✗ กิ่งถูกตัดทิ้ง · Stage 1B Backbone ES</text>
+    <text x="348" y="262" font-family="Noto Sans Thai, sans-serif" font-size="10.8" font-weight="700" fill="#7c2015">P=40 × 4 รุ่น = 160 ตัว · ปัดตก 100%!</text>
+    <text x="348" y="280" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#5e261e">Val fit หล่น −1.751 → −1.849 .. −1.859</text>
+    <text x="348" y="297" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#5e261e">ระบบไม่ยอมรับ → ย้อนกลับใช้ตัวชนะ 1A Gen 2</text>
+    <text x="348" y="313" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-style="italic" fill="#8c3b2e">improved_over_1a = false (หลักฐานจาก stage1b_results.json)</text>
+
+    <!-- Stage 0 Sweep -->
+    <rect x="334" y="346" width="300" height="64" rx="8" fill="url(#cardBg)" stroke="#7a5c3c" stroke-width="1.6"/>
+    <text x="484" y="366" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#4a3119">Stage 0 · Grid Sweep (25 configs)</text>
+    <text x="484" y="384" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#5c4026">สแกน α ของ OpenThai2.2 เพื่อตั้ง Seed ตั้งต้นให้ GA</text>
+    <text x="484" y="400" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10" font-weight="700" fill="#1e5c3b">→ ส่งต่อ Top Seeds เข้า Stage 1A</text>
+
+    <!-- Stage 1A GA -->
+    <rect x="334" y="444" width="300" height="138" rx="10" fill="url(#cardBg)" stroke="#1e5c3b" stroke-width="2.2"/>
+    <rect x="334" y="444" width="300" height="24" rx="8" fill="#6b4f32"/>
+    <text x="484" y="460" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#fbf5e8">Stage 1A · GA (P=40 × 5 รุ่น = 200 ตัว)</text>
+    <text x="484" y="484" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#3a2816">11 ยีนแยกชั้น A × B · แตกกิ่งคัดประชากรทีละรุ่น:</text>
+    <line x1="366.0" y1="518.0" x2="355.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="355.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="366.0" y1="518.0" x2="360.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="360.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="366.0" y1="518.0" x2="366.0" y2="525.0" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="366.0" cy="525.0" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="366.0" y1="518.0" x2="371.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="371.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="366.0" y1="518.0" x2="377.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="377.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<circle cx="366.0" cy="514.0" r="6" fill="#fbf5e8" stroke="#235c3d" stroke-width="1.8"/>
+<text x="366.0" y="502.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9" fill="#3a2816">G1</text>
+<line x1="373.0" y1="514.0" x2="417.0" y2="514.0" stroke="#235c3d" stroke-width="2.4"/>
+<line x1="424.0" y1="518.0" x2="413.0" y2="527.5" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="413.0" cy="527.5" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="424.0" y1="518.0" x2="418.5" y2="526.2" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="418.5" cy="526.2" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="424.0" y1="518.0" x2="424.0" y2="525.0" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="424.0" cy="525.0" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="424.0" y1="518.0" x2="429.5" y2="526.2" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="429.5" cy="526.2" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="424.0" y1="518.0" x2="435.0" y2="527.5" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="435.0" cy="527.5" r="1.7" fill="#235c3d" opacity="0.65"/>
+<circle cx="424.0" cy="514.0" r="9.5" fill="#1e5c3b" stroke="#d4a024" stroke-width="2.2"/>
+<text x="424.0" y="517.5" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#fff7dc">★</text>
+<text x="424.0" y="500.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#1b5436">G2★</text>
+<line x1="431.0" y1="514.0" x2="475.0" y2="514.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<line x1="482.0" y1="518.0" x2="471.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="471.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="482.0" y1="518.0" x2="476.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="476.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="482.0" y1="518.0" x2="482.0" y2="525.0" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="482.0" cy="525.0" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="482.0" y1="518.0" x2="487.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="487.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="482.0" y1="518.0" x2="493.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="493.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<circle cx="482.0" cy="514.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="482.0" y="517.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="482.0" y="502.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">G3</text>
+<line x1="489.0" y1="514.0" x2="533.0" y2="514.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<line x1="540.0" y1="518.0" x2="529.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="529.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="540.0" y1="518.0" x2="534.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="534.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="540.0" y1="518.0" x2="540.0" y2="525.0" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="540.0" cy="525.0" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="540.0" y1="518.0" x2="545.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="545.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="540.0" y1="518.0" x2="551.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="551.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<circle cx="540.0" cy="514.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="540.0" y="517.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="540.0" y="502.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">G4</text>
+<line x1="547.0" y1="514.0" x2="591.0" y2="514.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<line x1="598.0" y1="518.0" x2="587.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="587.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="598.0" y1="518.0" x2="592.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="592.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="598.0" y1="518.0" x2="598.0" y2="525.0" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="598.0" cy="525.0" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="598.0" y1="518.0" x2="603.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="603.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="598.0" y1="518.0" x2="609.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="609.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<circle cx="598.0" cy="514.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="598.0" y="517.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="598.0" y="502.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">G5</text>
+    <text x="484" y="556" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.3" font-weight="700" fill="#1e5c3b">★ ชนะ Gen 2 (Val −1.774 → −1.751) · G3–5 หยุดคัด</text>
+    <text x="484" y="572" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.5" fill="#5e442b">shexp 0.67/0.11/0.52 · lm_head 0.52 · v7 +0.22</text>
+
+    <!-- Stage 2 Head ES -->
+    <rect x="334" y="626" width="300" height="130" rx="10" fill="url(#cardBg)" stroke="#1e5c3b" stroke-width="2.2"/>
+    <rect x="334" y="626" width="300" height="24" rx="8" fill="#2c5e42"/>
+    <text x="484" y="642" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#fbf5e8">Stage 2 · Cached Head ES (P=48 × 100 รุ่น)</text>
+    <text x="484" y="666" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.3" fill="#3a2816">ประเมิน 4,800 ตัวบน JointHead (209 MB):</text>
+    <!-- Mini bar timeline for ES -->
+    <line x1="358" y1="692" x2="604" y2="692" stroke="#1e5c3b" stroke-width="3"/>
+    <circle cx="358" cy="692" r="5" fill="#fbf5e8" stroke="#1e5c3b" stroke-width="1.8"/>
+    <circle cx="458" cy="692" r="5.5" fill="#fbf5e8" stroke="#1e5c3b" stroke-width="1.8"/>
+    <circle cx="604" cy="692" r="9" fill="#1e5c3b" stroke="#d4a024" stroke-width="2"/>
+    <text x="604" y="695.5" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#fff7dc">★</text>
+    <text x="358" y="681" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9" fill="#3a2816">เริ่ม −2.01</text>
+    <text x="458" y="681" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9" fill="#3a2816">2A (40 รุ่น)</text>
+    <text x="588" y="681" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.2" font-weight="700" fill="#1e5c3b">2B_g60 (−1.629)</text>
+    <text x="484" y="722" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#1e5c3b">★ ชนะ 2B_gen60 (ดีขึ้น 41/42 รอบต่อเนื่อง!)</text>
+    <text x="484" y="741" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.5" fill="#5e442b">Antithetic ES 24 คู่ ±ε · ไม่ Overfit Val</text>
+
+    <!-- ROUND 1 CHAMPION -->
+    <rect x="334" y="796" width="300" height="106" rx="10" fill="url(#champBg)" stroke="#1e5c3b" stroke-width="2.4"/>
+    <rect x="334" y="796" width="300" height="24" rx="8" fill="#1e5c3b"/>
+    <text x="484" y="812" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.5" font-weight="700" fill="#fff7dc">★ ROUND 1 CHAMPION (Sealed)</text>
+    <text x="348" y="838" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#1c3d29">Thai Weak: 47.9% · NLL 2.200 → 1.632</text>
+    <text x="348" y="857" font-family="Noto Sans Thai, sans-serif" font-size="10.5" fill="#294835">• หน่วยไทย +6.2% · ใบเสร็จ 96.9% · EN 100%</text>
+    <text x="348" y="875" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#1e5c3b">• Dual-Mode หลุดจีน: 1/3 → 0/3!</text>
+    <text x="348" y="892" font-family="Noto Sans Thai, sans-serif" font-size="9.5" fill="#5c4026">บทเรียน: ต้องเพิ่ม Parent C เพื่อเติมกฎไทยตรง</text>
+  </g>
+
+
+  <g filter="url(#softInk)">
+    <!-- PARENT C -->
+    <rect x="690" y="220" width="308" height="122" rx="10" fill="url(#parentBg)" stroke="#8b281c" stroke-width="2.2"/>
+    <rect x="690" y="220" width="308" height="24" rx="8" fill="#8b281c"/>
+    <text x="844" y="236" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.2" font-weight="700" fill="#fbf5e8">PARENT C · Thai-Rules LoRA (L24–39)</text>
+    <text x="844" y="262" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#3a2816">ฝึกจาก 582 กฎไทยสังเคราะห์ (0% ซ้ำ Val/Sealed):</text>
+    <circle cx="720.0" cy="294.0" r="9.5" fill="#1e5c3b" stroke="#d4a024" stroke-width="2.2"/>
+<text x="720.0" y="297.5" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#fff7dc">★</text>
+<text x="720.0" y="280.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#1b5436">Ep1★</text>
+<line x1="727.0" y1="294.0" x2="787.0" y2="294.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<circle cx="794.0" cy="294.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="794.0" y="297.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="794.0" y="282.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">Ep2</text>
+<line x1="801.0" y1="294.0" x2="861.0" y2="294.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<circle cx="868.0" cy="294.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="868.0" y="297.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="868.0" y="282.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">Ep3</text>
+<line x1="875.0" y1="294.0" x2="935.0" y2="294.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<circle cx="942.0" cy="294.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="942.0" y="297.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="942.0" y="282.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">Ep4</text>
+    <text x="844" y="328" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10" font-weight="700" fill="#8b281c">★ เก็บ Ep 1 (−0.608, ภาพตก 96%) · ✗ ตัด Ep 2–4 (−2.22)</text>
+
+    <!-- Stage 2.1 3-Parent GA -->
+    <rect x="690" y="444" width="308" height="138" rx="10" fill="url(#cardBg)" stroke="#1e5c3b" stroke-width="2.2"/>
+    <rect x="690" y="444" width="308" height="24" rx="8" fill="#8a5a1e"/>
+    <text x="844" y="460" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#fbf5e8">Stage 2.1 · 3-Parent GA (P=40 × 4 รุ่น = 160)</text>
+    <text x="844" y="484" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#3a2816">ผสมข้ามสาย 3 พ่อแม่ (A + B(v7) + Parent C):</text>
+    <line x1="728.0" y1="518.0" x2="717.0" y2="527.5" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="717.0" cy="527.5" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="728.0" y1="518.0" x2="722.5" y2="526.2" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="722.5" cy="526.2" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="728.0" y1="518.0" x2="728.0" y2="525.0" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="728.0" cy="525.0" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="728.0" y1="518.0" x2="733.5" y2="526.2" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="733.5" cy="526.2" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="728.0" y1="518.0" x2="739.0" y2="527.5" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="739.0" cy="527.5" r="1.7" fill="#235c3d" opacity="0.65"/>
+<circle cx="728.0" cy="514.0" r="9.5" fill="#1e5c3b" stroke="#d4a024" stroke-width="2.2"/>
+<text x="728.0" y="517.5" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#fff7dc">★</text>
+<text x="728.0" y="500.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#1b5436">G1★</text>
+<line x1="735.0" y1="514.0" x2="795.0" y2="514.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<line x1="802.0" y1="518.0" x2="791.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="791.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="802.0" y1="518.0" x2="796.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="796.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="802.0" y1="518.0" x2="802.0" y2="525.0" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="802.0" cy="525.0" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="802.0" y1="518.0" x2="807.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="807.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="802.0" y1="518.0" x2="813.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="813.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<circle cx="802.0" cy="514.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="802.0" y="517.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="802.0" y="502.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">G2</text>
+<line x1="809.0" y1="514.0" x2="869.0" y2="514.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<line x1="876.0" y1="518.0" x2="865.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="865.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="876.0" y1="518.0" x2="870.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="870.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="876.0" y1="518.0" x2="876.0" y2="525.0" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="876.0" cy="525.0" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="876.0" y1="518.0" x2="881.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="881.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="876.0" y1="518.0" x2="887.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="887.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<circle cx="876.0" cy="514.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="876.0" y="517.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="876.0" y="502.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">G3</text>
+<line x1="883.0" y1="514.0" x2="943.0" y2="514.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<line x1="950.0" y1="518.0" x2="939.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="939.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="950.0" y1="518.0" x2="944.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="944.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="950.0" y1="518.0" x2="950.0" y2="525.0" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="950.0" cy="525.0" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="950.0" y1="518.0" x2="955.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="955.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="950.0" y1="518.0" x2="961.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="961.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<circle cx="950.0" cy="514.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="950.0" y="517.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="950.0" y="502.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">G4</text>
+    <text x="844" y="556" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#1e5c3b">★ ชนะ Crossover Gen 1 (−0.415) · กู้ภาพ 96%→100%!</text>
+    <text x="844" y="572" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.5" fill="#5e442b">L24–31 1.07× · L32–39 0.71× · v7 +0.32× (ชนะ C เดี่ยว +0.193)</text>
+
+    <!-- Stage 2.2 Head Adam-ES -->
+    <rect x="690" y="626" width="308" height="130" rx="10" fill="url(#cardBg)" stroke="#1e5c3b" stroke-width="2.2"/>
+    <rect x="690" y="626" width="308" height="24" rx="8" fill="#2c5e42"/>
+    <text x="844" y="642" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#fbf5e8">Stage 2.2 · Adam-ES (P=48 × 125 รุ่น = 6,000)</text>
+    <text x="844" y="665" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#3a2816">2A Low-Rank (80 รุ่น) → 2B Full-Matrix (45 รุ่น):</text>
+    <!-- Mini timeline with pruned tail -->
+    <line x1="716" y1="692" x2="862" y2="692" stroke="#1e5c3b" stroke-width="3"/>
+    <line x1="870" y1="692" x2="968" y2="692" stroke="#a63c2c" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="716" cy="692" r="5" fill="#fbf5e8" stroke="#1e5c3b" stroke-width="1.8"/>
+    <circle cx="792" cy="692" r="5.5" fill="#fbf5e8" stroke="#1e5c3b" stroke-width="1.8"/>
+    <circle cx="862" cy="692" r="9" fill="#1e5c3b" stroke="#d4a024" stroke-width="2"/>
+    <text x="862" y="695.5" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#fff7dc">★</text>
+    <circle cx="968" cy="692" r="6" fill="#f9eee9" stroke="#a63c2c" stroke-width="1.6"/>
+    <text x="968" y="695" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#a63c2c">✗</text>
+    <text x="716" y="681" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#3a2816">เริ่ม −0.42</text>
+    <text x="792" y="681" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#3a2816">2A (80g)</text>
+    <text x="862" y="680" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.2" font-weight="700" fill="#1e5c3b">2B_g15 ★</text>
+    <text x="955" y="681" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" font-weight="700" fill="#a63c2c">g20–45 ✗</text>
+    <text x="844" y="722" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#1e5c3b">★ เก็บ 2B_gen15 (Val −0.330 · Δlogit +0.002)</text>
+    <text x="844" y="741" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.8" font-weight="700" fill="#a63c2c">✗ ปัดตก 2B g20–45 (1,440 ตัว) — Early-Stop</text>
+
+    <!-- ROUND 2 CHAMPION -->
+    <rect x="690" y="796" width="308" height="106" rx="10" fill="url(#champBg)" stroke="#0f6c78" stroke-width="2.5"/>
+    <rect x="690" y="796" width="308" height="24" rx="8" fill="#8a5a1e"/>
+    <text x="844" y="812" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.5" font-weight="700" fill="#fff7dc">★ ROUND 2 CHAMPION (Sealed)</text>
+    <text x="704" y="838" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#1c3d29">Thai Weak: 79.2% (+31.2% · NLL 0.484)</text>
+    <text x="704" y="857" font-family="Noto Sans Thai, sans-serif" font-size="10.5" fill="#294835">• ใบเสร็จใหม่ 96.9% · EN 100% · Δlogit −0.426</text>
+    <text x="704" y="875" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#1e5c3b">• Dual-Mode หลุดจีน: 0/3!</text>
+    <text x="704" y="892" font-family="Noto Sans Thai, sans-serif" font-size="9.8" font-weight="700" fill="#0f6c78">→ แตก 2 สาย: ส่งต่อ R3 + ข้ามรุ่นไป R4!</text>
+  </g>
+
+
+  <g filter="url(#softInk)">
+    <!-- PARENT D -->
+    <rect x="1054" y="220" width="308" height="122" rx="10" fill="url(#parentBg)" stroke="#8b281c" stroke-width="2.2"/>
+    <rect x="1054" y="220" width="308" height="24" rx="8" fill="#8b281c"/>
+    <text x="1208" y="236" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.2" font-weight="700" fill="#fbf5e8">PARENT D · Hard-Case LoRA (L20–39)</text>
+    <text x="1208" y="262" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#3a2816">ฝึกจาก 552 โจทย์หินที่ขุดจากจุดพลาดของ R2:</text>
+    <circle cx="1106.0" cy="294.0" r="6" fill="#fbf5e8" stroke="#235c3d" stroke-width="1.8"/>
+<text x="1106.0" y="282.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9" fill="#3a2816">Ep1</text>
+<line x1="1113.0" y1="294.0" x2="1199.0" y2="294.0" stroke="#235c3d" stroke-width="2.4"/>
+<circle cx="1206.0" cy="294.0" r="6" fill="#fbf5e8" stroke="#235c3d" stroke-width="1.8"/>
+<text x="1206.0" y="282.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9" fill="#3a2816">Ep2</text>
+<line x1="1213.0" y1="294.0" x2="1299.0" y2="294.0" stroke="#235c3d" stroke-width="2.4"/>
+<circle cx="1306.0" cy="294.0" r="9.5" fill="#1e5c3b" stroke="#d4a024" stroke-width="2.2"/>
+<text x="1306.0" y="297.5" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#fff7dc">★</text>
+<text x="1306.0" y="280.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#1b5436">Ep3★</text>
+    <text x="1208" y="328" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#1e5c3b">★ ดีขึ้นทุก epoch → เก็บ Ep 3 (Val −0.150)</text>
+
+    <!-- Stage 3.1 GA -->
+    <rect x="1054" y="444" width="308" height="138" rx="10" fill="url(#cardBg)" stroke="#8b281c" stroke-width="2.2"/>
+    <rect x="1054" y="444" width="308" height="24" rx="8" fill="#8b281c"/>
+    <text x="1208" y="460" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#fbf5e8">Stage 3.1 · GA (P=40 × 4 รุ่น = 160 ตัว)</text>
+    <text x="1208" y="484" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#3a2816">ทดสอบผสม R2 × Parent D (ผลจริงแบบตรงไปตรงมา):</text>
+    <line x1="1094.0" y1="518.0" x2="1083.0" y2="527.5" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="1083.0" cy="527.5" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="1094.0" y1="518.0" x2="1088.5" y2="526.2" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="1088.5" cy="526.2" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="1094.0" y1="518.0" x2="1094.0" y2="525.0" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="1094.0" cy="525.0" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="1094.0" y1="518.0" x2="1099.5" y2="526.2" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="1099.5" cy="526.2" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="1094.0" y1="518.0" x2="1105.0" y2="527.5" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="1105.0" cy="527.5" r="1.7" fill="#235c3d" opacity="0.65"/>
+<circle cx="1094.0" cy="514.0" r="9.5" fill="#1e5c3b" stroke="#d4a024" stroke-width="2.2"/>
+<text x="1094.0" y="517.5" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#fff7dc">★</text>
+<text x="1094.0" y="500.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#1b5436">G1★</text>
+<line x1="1101.0" y1="514.0" x2="1161.0" y2="514.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<line x1="1168.0" y1="518.0" x2="1157.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1157.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1168.0" y1="518.0" x2="1162.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1162.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1168.0" y1="518.0" x2="1168.0" y2="525.0" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1168.0" cy="525.0" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1168.0" y1="518.0" x2="1173.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1173.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1168.0" y1="518.0" x2="1179.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1179.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<circle cx="1168.0" cy="514.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="1168.0" y="517.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="1168.0" y="502.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">G2</text>
+<line x1="1175.0" y1="514.0" x2="1235.0" y2="514.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<line x1="1242.0" y1="518.0" x2="1231.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1231.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1242.0" y1="518.0" x2="1236.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1236.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1242.0" y1="518.0" x2="1242.0" y2="525.0" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1242.0" cy="525.0" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1242.0" y1="518.0" x2="1247.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1247.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1242.0" y1="518.0" x2="1253.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1253.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<circle cx="1242.0" cy="514.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="1242.0" y="517.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="1242.0" y="502.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">G3</text>
+<line x1="1249.0" y1="514.0" x2="1309.0" y2="514.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<line x1="1316.0" y1="518.0" x2="1305.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1305.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1316.0" y1="518.0" x2="1310.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1310.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1316.0" y1="518.0" x2="1316.0" y2="525.0" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1316.0" cy="525.0" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1316.0" y1="518.0" x2="1321.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1321.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1316.0" y1="518.0" x2="1327.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1327.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<circle cx="1316.0" cy="514.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="1316.0" y="517.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="1316.0" y="502.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">G4</text>
+    <text x="1208" y="556" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#8b281c">★ เก็บ Seed #1 = Pure Parent D 1.0 (−0.202)</text>
+    <text x="1208" y="572" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.6" fill="#a63c2c">✗ ลูกผสม 159 ตัวแพ้ Parent D → ไม่ฝืนเลือก!</text>
+
+    <!-- Stage 3.2 Rich Head ES -->
+    <rect x="1054" y="626" width="308" height="130" rx="10" fill="url(#cardBg)" stroke="#1e5c3b" stroke-width="2.2"/>
+    <rect x="1054" y="626" width="308" height="24" rx="8" fill="#2c5e42"/>
+    <text x="1208" y="642" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#fbf5e8">Stage 3.2 · Rich Adam-ES (P=48 × 44 รุ่น)</text>
+    <text x="1208" y="665" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#3a2816">แคช 248 ข้อความ + 6 ภาพ · ประเมิน 2,112 ตัว:</text>
+    <line x1="1088" y1="692" x2="1192" y2="692" stroke="#1e5c3b" stroke-width="3"/>
+    <line x1="1200" y1="692" x2="1330" y2="692" stroke="#a63c2c" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <circle cx="1088" cy="692" r="5" fill="#fbf5e8" stroke="#1e5c3b" stroke-width="1.8"/>
+    <circle cx="1192" cy="692" r="9" fill="#1e5c3b" stroke="#d4a024" stroke-width="2"/>
+    <text x="1192" y="695.5" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#fff7dc">★</text>
+    <circle cx="1330" cy="692" r="6.5" fill="#f9eee9" stroke="#a63c2c" stroke-width="1.7"/>
+    <text x="1330" y="695" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#a63c2c">✗</text>
+    <text x="1088" y="681" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#3a2816">เริ่ม 3A</text>
+    <text x="1192" y="680" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.2" font-weight="700" fill="#1e5c3b">3A_g20 ★</text>
+    <text x="1298" y="681" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" font-weight="700" fill="#a63c2c">3B (24g) ✗ ทั้งหมด!</text>
+    <text x="1208" y="722" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#1e5c3b">★ เก็บ 3A_gen20 (Val −0.201)</text>
+    <text x="1208" y="741" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.8" font-weight="700" fill="#a63c2c">✗ ปัดตก 3B ทั้ง 24 รุ่น (1,152 ตัว — Δlogit ไหล!)</text>
+
+    <!-- ROUND 3 CHAMPION -->
+    <rect x="1054" y="796" width="308" height="106" rx="10" fill="url(#champBg)" stroke="#8b281c" stroke-width="2.4"/>
+    <rect x="1054" y="796" width="308" height="24" rx="8" fill="#8b281c"/>
+    <text x="1208" y="812" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.5" font-weight="700" fill="#fff7dc">★ ROUND 3 CHAMPION (Sealed)</text>
+    <text x="1068" y="838" font-family="Noto Sans Thai, sans-serif" font-size="11" font-weight="700" fill="#1c3d29">Thai Weak: 89.6% (+41.7% · NLL 0.203!)</text>
+    <text x="1068" y="857" font-family="Noto Sans Thai, sans-serif" font-size="10.5" fill="#294835">• นาฬิกา 87.5% · หน่วย 87.5% · พ.ศ./§118 93.8%</text>
+    <text x="1068" y="875" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#9c2b1e">⚠ Trade-off: ใบเสร็จ EN ตก 1 ข้อ (93.8%)</text>
+    <text x="1068" y="892" font-family="Noto Sans Thai, sans-serif" font-size="9.5" fill="#5c4026">→ ต้องแก้ภาพด้วย Parent E + ผสมข้ามรุ่น R2 × R3</text>
+  </g>
+
+
+  <g filter="url(#softInk)">
+    <!-- PARENT E -->
+    <rect x="1418" y="220" width="356" height="122" rx="10" fill="url(#parentBg)" stroke="#1e5c3b" stroke-width="2.2"/>
+    <rect x="1418" y="220" width="356" height="24" rx="8" fill="#1e5c3b"/>
+    <text x="1596" y="236" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="11.2" font-weight="700" fill="#fbf5e8">PARENT E · Multimodal LoRA (L24–39)</text>
+    <text x="1596" y="262" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#3a2816">540 ข้อความหิน + 8× Visual Receipt Replay (EN+TH):</text>
+    <circle cx="1494.0" cy="294.0" r="9.5" fill="#1e5c3b" stroke="#d4a024" stroke-width="2.2"/>
+<text x="1494.0" y="297.5" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#fff7dc">★</text>
+<text x="1494.0" y="280.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#1b5436">Ep1★</text>
+<line x1="1501.0" y1="294.0" x2="1589.0" y2="294.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<circle cx="1596.0" cy="294.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="1596.0" y="297.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="1596.0" y="282.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">Ep2</text>
+<line x1="1603.0" y1="294.0" x2="1691.0" y2="294.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<circle cx="1698.0" cy="294.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="1698.0" y="297.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="1698.0" y="282.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">Ep3</text>
+    <text x="1596" y="328" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.1" font-weight="700" fill="#1e5c3b">★ เก็บ Ep 1 (+0.061 · ภาพ 100% ทุก ep) · ✗ ตัด Ep 2–3</text>
+
+    <!-- Stage 4.1 Pareto 3-Way Crossover GA -->
+    <rect x="1418" y="444" width="356" height="154" rx="10" fill="url(#champBg)" stroke="#1e5c3b" stroke-width="2.6"/>
+    <rect x="1418" y="444" width="356" height="25" rx="8" fill="#1e5c3b"/>
+    <text x="1596" y="461" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.2" font-weight="700" fill="#fff7dc">★ Stage 4.1 · Pareto GA 3 สาย (P=40 × 5 รุ่น = 200)</text>
+    <text x="1596" y="484" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#0f5c66">จุดบรรจบ 3 สายเลือด: R2 (ข้ามรุ่น) × R3 × Parent E</text>
+    <line x1="1466.0" y1="518.0" x2="1455.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1455.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1466.0" y1="518.0" x2="1460.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1460.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1466.0" y1="518.0" x2="1466.0" y2="525.0" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1466.0" cy="525.0" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1466.0" y1="518.0" x2="1471.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1471.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1466.0" y1="518.0" x2="1477.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1477.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<circle cx="1466.0" cy="514.0" r="6" fill="#fbf5e8" stroke="#235c3d" stroke-width="1.8"/>
+<text x="1466.0" y="502.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9" fill="#3a2816">G1</text>
+<line x1="1473.0" y1="514.0" x2="1525.0" y2="514.0" stroke="#235c3d" stroke-width="2.4"/>
+<line x1="1532.0" y1="518.0" x2="1521.0" y2="527.5" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="1521.0" cy="527.5" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="1532.0" y1="518.0" x2="1526.5" y2="526.2" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="1526.5" cy="526.2" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="1532.0" y1="518.0" x2="1532.0" y2="525.0" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="1532.0" cy="525.0" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="1532.0" y1="518.0" x2="1537.5" y2="526.2" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="1537.5" cy="526.2" r="1.7" fill="#235c3d" opacity="0.65"/>
+<line x1="1532.0" y1="518.0" x2="1543.0" y2="527.5" stroke="#235c3d" stroke-width="0.65" opacity="0.45"/>
+<circle cx="1543.0" cy="527.5" r="1.7" fill="#235c3d" opacity="0.65"/>
+<circle cx="1532.0" cy="514.0" r="9.5" fill="#1e5c3b" stroke="#d4a024" stroke-width="2.2"/>
+<text x="1532.0" y="517.5" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#fff7dc">★</text>
+<text x="1532.0" y="500.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.5" font-weight="700" fill="#1b5436">G2★</text>
+<line x1="1539.0" y1="514.0" x2="1591.0" y2="514.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<line x1="1598.0" y1="518.0" x2="1587.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1587.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1598.0" y1="518.0" x2="1592.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1592.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1598.0" y1="518.0" x2="1598.0" y2="525.0" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1598.0" cy="525.0" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1598.0" y1="518.0" x2="1603.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1603.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1598.0" y1="518.0" x2="1609.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1609.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<circle cx="1598.0" cy="514.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="1598.0" y="517.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="1598.0" y="502.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">G3</text>
+<line x1="1605.0" y1="514.0" x2="1657.0" y2="514.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<line x1="1664.0" y1="518.0" x2="1653.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1653.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1664.0" y1="518.0" x2="1658.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1658.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1664.0" y1="518.0" x2="1664.0" y2="525.0" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1664.0" cy="525.0" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1664.0" y1="518.0" x2="1669.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1669.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1664.0" y1="518.0" x2="1675.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1675.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<circle cx="1664.0" cy="514.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="1664.0" y="517.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="1664.0" y="502.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">G4</text>
+<line x1="1671.0" y1="514.0" x2="1723.0" y2="514.0" stroke="#9b7b56" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+<line x1="1730.0" y1="518.0" x2="1719.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1719.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1730.0" y1="518.0" x2="1724.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1724.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1730.0" y1="518.0" x2="1730.0" y2="525.0" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1730.0" cy="525.0" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1730.0" y1="518.0" x2="1735.5" y2="526.2" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1735.5" cy="526.2" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<line x1="1730.0" y1="518.0" x2="1741.0" y2="527.5" stroke="#8c6d46" stroke-width="0.65" opacity="0.28"/>
+<circle cx="1741.0" cy="527.5" r="1.7" fill="#8c6d46" opacity="0.40"/>
+<circle cx="1730.0" cy="514.0" r="5.5" fill="#f3e6cf" stroke="#a63c2c" stroke-width="1.3" stroke-dasharray="2 1.5"/>
+<text x="1730.0" y="517.0" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#a63c2c">✗</text>
+<text x="1730.0" y="502.0" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="8.8" fill="#8b6d4a">G5</text>
+    <text x="1596" y="556" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#1e5c3b">★ ชนะ Crossover แท้ Gen 1→2 (+0.015 → +0.1745!)</text>
+    <text x="1596" y="573" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.8" fill="#1f4730">Val Weak 86.7% · ภาพ 100% · Δlogit −0.004 · ✗ ตัด G3–5</text>
+    <text x="1596" y="589" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="9.3" fill="#4f3a20">d_attn 1.0–1.2× · d_shexp 0.5–0.8× · e_top 0.75× · v7 +0.09×</text>
+
+    <!-- PRUNED BRANCH 1: Stage 4.2 Head Adam-ES -->
+    <rect x="1490" y="616" width="284" height="76" rx="9" fill="url(#prunedBg)" stroke="#a63c2c" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <rect x="1490" y="616" width="284" height="22" rx="7" fill="#a63c2c"/>
+    <text x="1632" y="631" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#fff5f2">✗ ตัดกิ่งทิ้ง · Stage 4.2 Head Adam-ES</text>
+    <text x="1502" y="655" font-family="Noto Sans Thai, sans-serif" font-size="10.3" font-weight="700" fill="#7c2015">P=48 × 44 รุ่น = 2,112 ตัว → ปัดตก 100%!</text>
+    <text x="1502" y="672" font-family="Noto Sans Thai, sans-serif" font-size="9.7" fill="#5e261e">ไม่ชนะ start_r3_head (+0.177) → เก็บ R3 Head เดิม</text>
+    <text x="1502" y="686" font-family="Noto Sans Thai, sans-serif" font-size="9.2" font-style="italic" fill="#8c3b2e">4A (24g) + 4B (20g) โดน Gate ตัดเรียบ</text>
+
+    <!-- PRUNED BRANCH 2: Stage 4.3 Wisp lm_head -->
+    <rect x="1490" y="710" width="284" height="76" rx="9" fill="url(#prunedBg)" stroke="#a63c2c" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <rect x="1490" y="710" width="284" height="22" rx="7" fill="#a63c2c"/>
+    <text x="1632" y="725" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#fff5f2">✗ ตัดกิ่งทิ้ง · Stage 4.3 Wisp lm_head</text>
+    <text x="1502" y="749" font-family="Noto Sans Thai, sans-serif" font-size="10.3" font-weight="700" fill="#7c2015">1 patch ทดสอบ → ปัดตก &amp; Revert ทันที!</text>
+    <text x="1502" y="766" font-family="Noto Sans Thai, sans-serif" font-size="9.7" fill="#5e261e">Dual-Mode หลุดจีนเพิ่ม 1/3 → 2/3 (applied = false)</text>
+    <text x="1502" y="780" font-family="Noto Sans Thai, sans-serif" font-size="9.2" font-style="italic" fill="#8c3b2e">Safety Gate คืนค่าน้ำหนักเดิมครบทุกบิต</text>
+
+    <!-- FINAL CHAMPION RELEASE -->
+    <rect x="1418" y="818" width="356" height="246" rx="12" fill="url(#finalChampBg)" stroke="#1a5234" stroke-width="3"/>
+    <rect x="1418" y="818" width="356" height="32" rx="10" fill="#1a5234"/>
+    <text x="1596" y="839" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="13" font-weight="700" fill="#fff4c4">★ FINAL RELEASE · ROUND 4 CHAMPION ★</text>
+    <text x="1596" y="868" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-weight="700" fill="#18472e">centillex/Clef-2-TH-Bred (Sealed Unseen Test)</text>
+    <line x1="1436" y1="876" x2="1756" y2="876" stroke="#1e5c3b" stroke-width="1" opacity="0.5"/>
+
+    <!-- Big KPI highlight box -->
+    <rect x="1434" y="886" width="324" height="52" rx="8" fill="#fbf7eb" stroke="#c89b2b" stroke-width="1.8"/>
+    <text x="1596" y="907" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="13" font-weight="700" fill="#185434">ใบเสร็จถ่ายจริงใหม่: 100.0% (32/32) ★</text>
+    <text x="1596" y="927" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.8" fill="#5c4026">EN 100.0% · TH 100.0% (ชนะ Clef-2 เดิม 96.9%!)</text>
+
+    <text x="1438" y="960" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#1c3d29">• Thai Weak (48 ข้อ): 89.6% (+41.7% · NLL 0.216)</text>
+    <text x="1438" y="980" font-family="Noto Sans Thai, sans-serif" font-size="11" fill="#294835">• EN Guard: 100.0% (NLL 0.019) — ไม่เสื่อมแม้แต่น้อย</text>
+    <text x="1438" y="1000" font-family="Noto Sans Thai, sans-serif" font-size="11" fill="#294835">• TH Guard: 87.5% (NLL 0.274 ดีที่สุดทุกรอบ!)</text>
+    <text x="1438" y="1020" font-family="Noto Sans Thai, sans-serif" font-size="11" fill="#294835">• อคติภาพ Δlogit: −0.703 → −0.345 (Val −0.002)</text>
+    <text x="1438" y="1042" font-family="Noto Sans Thai, sans-serif" font-size="10.2" font-weight="700" fill="#0f5c66">ยีนที่รอดชีวิต: Pareto GA g2 + R3 3A_gen20 Head</text>
+  </g>
+
+
+  <g filter="url(#softInk)">
+    <rect x="46" y="1098" width="1748" height="90" rx="10" fill="url(#cardBg)" stroke="#5b3e22" stroke-width="1.8"/>
+    <rect x="46" y="1098" width="250" height="90" rx="10" fill="#4a3119"/>
+    <text x="171" y="1132" text-anchor="middle" font-family="Georgia, Noto Serif Thai, serif" font-size="13.5" font-weight="700" fill="#fff4c4">สรุปสายเลือดจริง</text>
+    <text x="171" y="1152" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11" fill="#f0d9b5">ประเมิน 15,940 ตัวจริง</text>
+    <text x="171" y="1171" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#e6c48c">จาก 19 HF JSON Logs</text>
+
+
+    <rect x="326" y="1110" width="250" height="66" rx="8" fill="#fbf6ea" stroke="#6e5033" stroke-width="1.5"/>
+    <text x="451.0" y="1129" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#6e5033">Baseline (Clef-2)</text>
+    <text x="451.0" y="1148" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#2c1d0f">Weak 47.9% · NLL 2.20</text>
+    <text x="451.0" y="1165" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#5a4026" font-weight="400">Vis 96.9% · 1/3 leak</text>
+    
+<line x1="579" y1="1143" x2="605" y2="1143" stroke="#1e5c3b" stroke-width="2.4" marker-end="url(#arrBlood)"/>
+
+    <rect x="610" y="1110" width="250" height="66" rx="8" fill="#fbf6ea" stroke="#6b4f32" stroke-width="1.5"/>
+    <text x="735.0" y="1129" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#6b4f32">Round 1 (A × B)</text>
+    <text x="735.0" y="1148" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#2c1d0f">Weak 47.9% · NLL 1.63</text>
+    <text x="735.0" y="1165" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#5a4026" font-weight="400">Vis 96.9% · 0/3 leak</text>
+    
+<line x1="863" y1="1143" x2="889" y2="1143" stroke="#1e5c3b" stroke-width="2.4" marker-end="url(#arrBlood)"/>
+
+    <rect x="894" y="1110" width="250" height="66" rx="8" fill="#fbf6ea" stroke="#8a5a1e" stroke-width="1.5"/>
+    <text x="1019.0" y="1129" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#8a5a1e">Round 2 (+Parent C)</text>
+    <text x="1019.0" y="1148" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#2c1d0f">Weak 79.2% · NLL 0.48</text>
+    <text x="1019.0" y="1165" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#5a4026" font-weight="400">Vis 96.9% · 0/3 leak</text>
+    
+<line x1="1147" y1="1143" x2="1173" y2="1143" stroke="#1e5c3b" stroke-width="2.4" marker-end="url(#arrBlood)"/>
+
+    <rect x="1178" y="1110" width="250" height="66" rx="8" fill="#fbf6ea" stroke="#8b281c" stroke-width="1.5"/>
+    <text x="1303.0" y="1129" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#8b281c">Round 3 (+Parent D)</text>
+    <text x="1303.0" y="1148" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#2c1d0f">Weak 89.6% · NLL 0.20</text>
+    <text x="1303.0" y="1165" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#5a4026" font-weight="400">Vis 93.8% (ตก 1 ข้อ)</text>
+    
+<line x1="1431" y1="1143" x2="1457" y2="1143" stroke="#1e5c3b" stroke-width="2.4" marker-end="url(#arrBlood)"/>
+
+    <rect x="1462" y="1110" width="310" height="66" rx="8" fill="#fbf6ea" stroke="#1a5234" stroke-width="2.4"/>
+    <text x="1617.0" y="1129" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="11.5" font-weight="700" fill="#1a5234">★ Round 4 (R2×R3×E)</text>
+    <text x="1617.0" y="1148" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.5" font-weight="700" fill="#2c1d0f">Weak 89.6% · NLL 0.22</text>
+    <text x="1617.0" y="1165" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="10.2" fill="#1a5234" font-weight="700">Vis 100.0% (32/32) ★</text>
+    
+
+  </g>
+  <!-- Footer -->
+  <text x="48" y="1210" font-family="Georgia, Noto Serif Thai, serif" font-size="10.8" font-style="italic" fill="#6b4e30">Arbor Verificatus: เส้นสายพันธุ์และจุดตัดกิ่งทุกจุดอ้างอิงตรงจาก 19 JSON artifacts บน huggingface.co/centillex/Clef-2-TH-Bred</text>
+  <text x="1792" y="1210" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="#6b4e30" letter-spacing="2">CENTILLEX LABS · WISP</text>
+</svg>
