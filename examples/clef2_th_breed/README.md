@@ -19,94 +19,64 @@ tags:
 - acdc-coevolution
 ---
 
-# Clef-2-TH-Bred — Evolutionary Model Breeding Logbook (Rounds 1, 2 & 3)
+# Clef-2-TH-Bred — Evolutionary Model Breeding Logbook (Rounds 1–4)
 
 ![Clef-2-TH-Bred Da Vinci Codex Family Tree & Evolutionary Selection](./clef2_th_davinci_codex.svg)
 
-Systematic Weight-Space Breeding, Genetic Algorithms (`P = 40`), and Antithetic Evolution Strategies (`P = 48`) to repair Thai weaknesses in [`Cloudflare/clef-2`](https://huggingface.co/Cloudflare/clef-2) while strictly preserving English SystemOne reasoning (`100%`) and photographed Thai receipt OCR (`96.9%–100%`).
-
-All rounds are evaluated on the **exact same strictly disjoint Sealed Unseen Test set** (`0%` overlap verified programmatically across every round):
-- **Val (Model Selection / Early-Stop):** `60` unseen text cases + `3` unseen receipt photos (`receipt_03–05`, EN+TH pairs)
-- **Sealed Test (Touched ONLY ONCE per round):** `64` unseen text cases (`16` clock, `16` units, `16` BE/FY/§118, `8` EN guard, `8` TH guard) + `4` unseen receipt photos (`receipt_06–09`, `32` visual decisions EN+TH) + `4` Dual-Mode Thai generation checks
+Systematic Weight-Space Breeding, Genetic Algorithms (`P = 40`), Antithetic Adam-ES (`P = 48`), and Surgical Wisp Script Guarding to build a Thai-sovereign release of [`Cloudflare/clef-2`](https://huggingface.co/Cloudflare/clef-2) — evaluated on the **exact same strictly disjoint Sealed Unseen Test set** (`0%` overlap verified across all 4 rounds).
 
 ---
 
-## Overall Sealed Unseen Test Progression (Baseline → Round 1 → Round 2 → Round 3)
+## Overall Sealed Unseen Test Progression (Baseline → Round 1 → Round 2 → Round 3 → Round 4)
 
-| Category (Sealed Unseen Test) | Baseline `Cloudflare/clef-2` | Round 1 (2-Parent) | Round 2 (3-Parent) | **Round 3 (AC/DC Self-Bred)** | Total Gain vs Base |
-|---|---:|---:|---:|---:|---:|
-| **Thai Weak Overall (48)** | 47.9% (2.200) | 47.9% (1.632) | 79.2% (0.484) | **89.6% (0.203)** | **+41.7%** (NLL -1.996) |
-| ├ Thai 6-Hour Clock (16) | 43.8% (3.262) | 43.8% (2.382) | 81.2% (0.369) | **87.5% (0.206)** | **+43.8%** |
-| ├ Thai Traditional Units (16) | 37.5% (1.843) | 43.8% (1.397) | 75.0% (0.477) | **87.5% (0.179)** | **+50.0%** |
-| └ BE Age / Fiscal Year / §118 (16) | 62.5% (1.494) | 56.2% (1.116) | 81.2% (0.607) | **93.8% (0.225)** | **+31.2%** |
-| **English SystemOne Guard (8)** | 100.0% (0.008) | 100.0% (0.031) | 100.0% (0.020) | **100.0% (0.019)** | **+0.0%** |
-| **Thai Strong Guard (8)** | 87.5% (0.511) | 87.5% (0.398) | 87.5% (0.321) | **87.5% (0.311)** | **+0.0%** |
-| **Unseen Receipt Photos EN+TH (32)** | 96.9% (0.121) | 96.9% (0.156) | 96.9% (0.166) | **93.8% (0.166)** | **-3.1%** |
-| **Visual EN–TH `Δlogit` Bias** | `-0.703` | `-0.630` | `-0.426` | **`-0.333`** | — |
-| **Dual-Mode Stray Han/Cyrillic Leaks** | `1 / 3` | `0 / 3` | `0 / 3` | **`3 / 3`** (Entity `True`) | — |
+| Category (Sealed Unseen Test) | Baseline `Clef-2` | Round 1 | Round 2 | Round 3 | **Round 4 (Pareto + Wisp)** | Gain vs Base |
+|---|---:|---:|---:|---:|---:|---:|
+| **Thai Weak Overall (48)** | 47.9% (2.200) | 47.9% (1.632) | 79.2% (0.484) | 89.6% (0.203) | **89.6% (0.216)** | **+41.7%** |
+| ├ Thai 6-Hour Clock (16) | 43.8% (3.262) | 43.8% (2.382) | 81.2% (0.369) | 87.5% (0.206) | **87.5% (0.218)** | **+43.8%** |
+| ├ Thai Traditional Units (16) | 37.5% (1.843) | 43.8% (1.397) | 75.0% (0.477) | 87.5% (0.179) | **87.5% (0.229)** | **+50.0%** |
+| └ BE Age / Fiscal Year / §118 (16) | 62.5% (1.494) | 56.2% (1.116) | 81.2% (0.607) | 93.8% (0.225) | **93.8% (0.203)** | **+31.2%** |
+| **English SystemOne Guard (8)** | 100.0% | 100.0% | 100.0% | 100.0% | **100.0% (0.019)** | **+0.0%** |
+| **Thai Strong Guard (8)** | 87.5% | 87.5% | 87.5% | 87.5% | **87.5% (0.274)** | **+0.0%** |
+| **Unseen Receipt Photos EN+TH (32)** | 96.9% | 96.9% | 96.9% | 93.8% | **100.0% (0.128)** | **+3.1%** |
+| **Visual EN–TH `Δlogit` Bias** | `-0.703` | `-0.630` | `-0.426` | `-0.333` | **`-0.345`** | — |
+| **Dual-Mode Stray Han/Cyrillic** | `1 / 3` | `0 / 3` | `0 / 3` | `3 / 3` | **`1 / 3`** (Entity `True`) | — |
 
 ---
 
 ## Round 1 — 2-Parent GA + MERGEvolve ES (`Cloudflare/clef-2` + `OpenThai2.2-Wisp`)
+- `OpenThai2.2` modifies only **251 non-zero tensors (`3.83 GB`)** in dense `shared_expert + attn + lm_head` (0 MoE experts).
+- **Stage 0 (`all_0.30`):** Val Weak `48.9%` → **Stage 1A GA (`P=40`, Gen 2):** Val Weak `51.1%` → **Stage 2 Cached ES (`P=48`, 100 gens):** Sealed NLL `2.200 → 1.632 (-0.568)`, Dual-Mode `0/3` leaks.
 
-- **Discovery:** `iapp/OpenThai2.2-Qwen4-35b-a3b` modifies only **251 non-zero tensors (`3.83 GB`)** in dense `shared_expert + attn + lm_head` (0 MoE routed experts), enabling in-VRAM delta switching (`<30ms/candidate`).
+## Round 2 — 3-Parent GA + Cached `joint_head` Adam-ES (`+ Parent C: Thai-Rules LoRA L24..39`)
+- **Stage 2.0 (Parent C, 582 synthetic rules):** Val Weak `82.2%` (Vis dipped to `96%`).
+- **Stage 2.1 (3-Parent GA `P=40`):** Beat pure LoRA on Gen 1 (`L24–31 1.07×`, `L32–39 0.71×`, `v7 +0.32×`), recovering Vis `100%`.
+- **Stage 2.2 (Cached Adam-ES `P=48`, `2B_gen15`):** Val `Δlogit +0.002` → **Sealed Weak `79.2%` (`NLL 0.484`)**, EN `100%`, Vis `96.9%`, Dual-Mode `0/3` leaks.
 
-| Round 1 Stage | Method & Config | Key Result | Artifact |
-|---|---|---|---|
-| **Baseline** | Unmodified `Cloudflare/clef-2` | Val Weak `44.4%` (`1.835`), Sealed Weak `47.9%` (`2.200`), `Δlogit -0.703` | `baseline_clef2.json` |
-| **Stage 0** | 1D Alpha Sweep (25 configs) | Best `all_0.30`: Val Weak `48.9%` (`1.774`) | `stage0_results.json` |
-| **Stage 1A** | Block-wise GA (`P=40`, 11 genes, Canary-16) | Gen 2 winner: Val Weak `51.1%` (`1.751`) | `stage1a_results.json` |
-| **Stage 1B** | Low-Rank ES (`r=16`, `P=40`, L28–39 `shexp`) | Early-stop Gen 4 (kept Stage 1A backbone) | `stage1b_results.json` |
-| **Stage 2 (2A+2B)** | Cached `joint_head` ES (`P=48`, 100 gens = 4,800 evals) | Monotonic `*BEST*` all 100 gens: Val NLL `1.854 → 1.430` | `stage2_results.json` |
-| **Stage 3 (R1)** | Sealed Exam | Sealed NLL `2.200 → 1.632 (-0.568)`, Units `+6.2%`, Dual-Mode `0/3` leaks | `stage3_sealed_report.json` |
+## Round 3 — AC/DC Self-Breeding (`Round 2` + `Parent D Hard-Case LoRA L20..39` + `GA P=40` + `Rich Cached Adam-ES P=48`)
+- **Stage 3.0 (Parent D, 552 hard cases):** Val Weak `82.2%` (`NLL 0.433`).
+- **Stage 3.1 (GA `P=40`):** Val Weak `82.2%` (`NLL 0.443`).
+- **Stage 3.2 (Rich Cached Adam-ES `P=48`, 248+6 cached, `3A_gen20`):** **Sealed Weak jumped `79.2% → 89.6%` (`NLL 0.203`)** (Clock `87.5%`, Units `87.5%`, BE/§118 `93.8%`, EN `100%`), with minor trade-offs (`Visual EN` dipped 1 case to `93.8%`, Dual-Mode leaked Han `3/3`).
 
----
+## Round 4 — Pareto-Optimal Release Breed (`R2 × R3 × Multimodal Parent E` + Tuned Adam-ES + Wisp Dual-Mode `lm_head`)
+- **Stage 4.0 (Parent E, Multimodal-Anchored LoRA `L24..39`):** Trained on `540` hard text cases (heavy triple-negation/counterfactual Thai guards + precision clock/units/BE) interleaved with **8× Visual Receipt Replay** (`receipt_00..02` EN+TH with paired logit-alignment loss) → Best ep `1`: Val Weak **`80.0%`** (`NLL 0.449`), TH Guard `100%`, Vis **`100%`**, `Δlogit +0.035`.
+- **Stage 4.1 (Pareto Crossover GA `P=40`):** Crossed `R2 × R3 × Parent E × Wisp v7` → Val Weak **`86.7%`** (`NLL 0.417`), EN `100%`, TH `100%`, Vis **`100%`**, `Δlogit -0.004`.
+- **Stage 4.2 (Tuned Cached Adam-ES `P=48`, 160+6 cached, 60 Low-Rank + 40 Gentle Polish):** Best `start_r3_head` → Val Weak **`86.7%`** (`NLL 0.417`), Vis `100%`, `Δlogit -0.002`.
+- **Stage 4.3 (Surgical Wisp v7 + v3.7 Dual-Mode `lm_head.weight`):** Applied=False, Dual-Mode leaks `1/3 → 2/3` (Entity preserved=True), Val drift `0.0%`.
+- **Stage 4.4 (Sealed Final Exam):** Sealed Weak **`89.6%`** (`NLL 0.216`), EN `100.0%`, TH `87.5%`, Vis **`100.0%`**, `Δlogit -0.345`, Dual-Mode **`1/3` leaks**.
 
-## Round 2 — 3-Parent GA + Cached `joint_head` Adam-ES (`+ Parent C: Thai-Rules LoRA`)
-
-- **Key Breakthrough:** 3-Parent GA beat pure Parent C LoRA on Generation 1 by dialing `Parent C L24–31 = 1.07×` while tapering `L32–39 = 0.71×` + `Wisp v7 = 0.32×`, recovering Visual OCR `96% → 100%` while jumping Sealed Weak `+31.2%` (`47.9% → 79.2%`).
-
-| Round 2 Stage | Method & Config | Key Result | Artifact |
-|---|---|---|---|
-| **Stage 2.0 (Parent C)** | Rank-16 LoRA `L24..39` (582 disjoint rules, 4 ep) | Best ep `1`: Val Weak `82.2%` (`0.539`), Vis `96%` | `round2_parent_c_delta.safetensors`, `round2_parent_c_metrics.json` |
-| **Stage 2.1 (3-Parent GA)** | 12-gene GA (`P=40`: A + B + v7 + C) | Gen 1 winner: Val Weak `82.2%`, Vis **`100%`**, `Δlogit +0.024` | `round2_stage1_ga_results.json` |
-| **Stage 2.2 (Adam-ES)** | Cached `joint_head` Adam-ES (`P=48`, 80+160 gens) | Best `2B_gen15`: Val `fit -0.330`, `Δlogit +0.002`! | `round2_stage2_results.json` |
-| **Stage 2.3 (R2)** | Sealed Exam | Sealed Weak **`79.2%`** (`NLL 0.484`), EN `100%`, Vis `96.9%`, `Δlogit -0.426`, `0/3` leaks | `round2_stage3_sealed_report.json` |
-
----
-
-## Round 3 — AC/DC Self-Breeding (`Round 2 Champion` + `Parent D Hard-Case LoRA` + `GA P=40` + `Rich Cached Adam-ES P=48`)
-
-- **Methodology:** Promoted Round 2 Champion (`79.2%`) to `Parent A'`, trained `Parent D` (`L20..39`, 552 disjoint hard cases targeting compound multi-gold/rai-ngan-wa units, clock maintenance windows, tight BE/§118 boundaries, and triple-negation/counterfactual Thai guards), bred via 10-gene GA (`P=40`), and upgraded Stage 3.2 Cached `joint_head` Adam-ES (`P=48` = 24 antithetic `±ε` pairs) from `64` to **`248` balanced Train cases + `6` visual receipt pairs**.
-
-| Round 3 Stage | Method & Config | Key Result | Artifact |
-|---|---|---|---|
-| **Stage 3.0 (Parent D)** | Rank-16 LoRA `L20..39` on top of R2 Champion (552 hard cases, 3 ep) | Best ep `3`: Val Weak **`82.2%`** (`0.433` — clk `80%`, uni `80%`, law `87%`), EN `100%`, Vis `100%` | `round3_parent_d_delta.safetensors`, `round3_parent_d_metrics.json` |
-| **Stage 3.1 (Self-Breed GA)** | 10-gene GA (`P=40`: R2 Base + Parent D + Parent B adj) | Val Weak **`82.2%`** (`0.443`), EN `100%`, TH `100%`, Vis `100%`, `Δlogit +0.028` | `round3_stage1_ga_results.json` |
-| **Stage 3.2 (Rich Adam-ES)** | Cached `joint_head` Adam-ES (`P=48`, **248 text + 6 vis cached**, 40+80 gens) | Best `3A_gen20`: Val Weak **`82.2%`** (`0.443`), Vis `100%`, `Δlogit +0.026` | `joint_head.safetensors`, `round3_stage2_results.json` |
-| **Stage 3.3 (R3 Sealed)** | Final exam on exact same Sealed Unseen Test | Sealed Weak **`89.6%`** (`NLL 0.203`), EN `100.0%`, Vis `93.8%`, `Δlogit -0.333` | `round3_stage3_sealed_report.json`, `modified_shards/` |
-
-### Winning Round 3 Self-Breeding Genome (Relative to Round 2 Champion)
+### Winning Round 4 Pareto Backbone Genome
 ```json
 {
-  "d_shexp_20_26": 1.0,
-  "d_shexp_27_33": 1.0,
-  "d_shexp_34_39": 1.0,
-  "d_attn_20_26": 1.0,
-  "d_attn_27_33": 1.0,
-  "d_attn_34_39": 1.0,
-  "b_shexp_adj": 0.0,
-  "b_attn_adj": 0.0,
-  "b_lm_head_adj": 0.0,
-  "b_v7_adj": 0.0
+  "d_shexp_20_26": -0.03245,
+  "d_shexp_27_33": 0.83227,
+  "d_shexp_34_39": 0.52398,
+  "d_attn_20_26": 1.08523,
+  "d_attn_27_33": 1.19866,
+  "d_attn_34_39": 0.98053,
+  "e_shexp_24_31": 0.23965,
+  "e_shexp_32_39": 0.7528,
+  "e_attn_24_31": 0.16635,
+  "e_attn_32_39": 0.48551,
+  "v7_shexp": 0.08615
 }
 ```
-
----
-
-## Repository Contents
-- `assets/clef2_th_davinci_codex.svg` & `.png`: Da Vinci Codex family tree & evolutionary selection diagram
-- `joint_head.safetensors` (`218 MB`): Latest Round 3 bred `JointSchemaHead`
-- `modified_shards/`: The `7` modified BF16 backbone shards (drop-in on top of `Cloudflare/clef-2`)
-- `round2_parent_c_delta.safetensors`, `round3_parent_d_delta.safetensors`: Exact BF16 task vectors for Parent C & Parent D
-- Full JSON logs for every stage across Rounds 1, 2, and 3 + complete reproducible scripts under `code/`

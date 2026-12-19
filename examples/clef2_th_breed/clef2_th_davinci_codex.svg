@@ -143,7 +143,7 @@
   <!-- LEFT FOLIO: ARBOR GENEALOGICA (THE 3-PARENT BREEDING FAMILY TREE)         -->
   <!-- ========================================================================= -->
   <text x="56" y="156" class="sec-hdr">I. ARBOR GENEALOGICA — สายพันธุ์การผสมข้ามรุ่น (Family Tree)</text>
-  <text x="56" y="175" class="note-ital">รากเดียวกัน (Qwen4) → หักลบสร้าง Task Vector บริสุทธิ์ (Δ) → ผสมข้าม 2 รอบจนทะลุเพดาน</text>
+  <text x="56" y="175" class="note-ital">รากเดียวกัน (Qwen4) → หักลบ Task Vector (Δ) → ผสมข้ามสาย 4 รุ่น (R1 → R2 → R3 AC/DC → R4 Pareto Release)</text>
 
   <!-- ROOT ANCESTOR: Qwen/Qwen4-35B-A3B -->
   <g filter="url(#softInk)">
@@ -228,62 +228,65 @@
   <!-- Parent C to R2 -->
   <path d="M 619 474 C 619 595, 575 660, 525 692" stroke="#8b2f24" stroke-width="2.4" fill="none" marker-end="url(#arrowRed)"/>
 
-  <!-- Synthesis Medallion: 3-Parent Backbone Genome -->
+  <!-- Synthesis Medallion: Rounds 2 -> 3 -> 4 Pareto Evolution -->
   <g filter="url(#softInk)">
-    <rect x="220" y="694" width="490" height="136" rx="12" fill="url(#ochreWash)" stroke="#7c2a1f" stroke-width="2.2"/>
-    <text x="465" y="717" text-anchor="middle" class="node-title" fill="#7c2a1f">รุ่นลูกที่ 2 (ขั้นที่ 1) · 3-Parent Backbone (A + B + C)</text>
-    <text x="465" y="736" text-anchor="middle" class="node-sub">สูตรยีนส์ 12 ตัวที่ GA (P=40) ค้นพบอัตโนมัติ (ชนะ LoRA ล้วนตั้งแต่ Gen 1):</text>
-    <!-- Gene Pills -->
-    <rect x="236" y="747" width="144" height="34" rx="5" fill="#fbf5e8" stroke="#8b2f24" stroke-width="1.2"/>
-    <text x="308" y="762" text-anchor="middle" class="node-tiny" font-weight="700" fill="#8b2f24">Parent C · L24–31</text>
-    <text x="308" y="776" text-anchor="middle" class="node-tiny">shexp 1.07× · attn 1.07×</text>
+    <rect x="200" y="694" width="528" height="138" rx="12" fill="url(#ochreWash)" stroke="#7c2a1f" stroke-width="2.2"/>
+    <text x="464" y="716" text-anchor="middle" class="node-title" fill="#7c2a1f">สายวิวัฒนาการต่อยอด: Round 2 → Round 3 (AC/DC) → Round 4 (Pareto)</text>
+    <text x="464" y="734" text-anchor="middle" class="node-tiny">GA (P=40) ผสมข้ามสายอัตโนมัติทีละรุ่น พร้อมล็อก Vision Encoder &amp; PLE ของ Clef-2 ไว้ 100%</text>
+    <!-- 3 Evolution Pills: R2, R3, R4 -->
+    <rect x="214" y="745" width="156" height="44" rx="5" fill="#fbf5e8" stroke="#8f6321" stroke-width="1.2"/>
+    <text x="292" y="760" text-anchor="middle" class="node-tiny" font-weight="700" fill="#8f6321">Round 2 · 3-Parent</text>
+    <text x="292" y="773" text-anchor="middle" class="node-tiny">A + B(v7) + C (L24–39)</text>
+    <text x="292" y="785" text-anchor="middle" class="node-tiny" fill="#244a3b">Weak 79.2% · Vis 96.9%</text>
 
-    <rect x="392" y="747" width="146" height="34" rx="5" fill="#fbf5e8" stroke="#8b2f24" stroke-width="1.2"/>
-    <text x="465" y="762" text-anchor="middle" class="node-tiny" font-weight="700" fill="#8b2f24">Parent C · L32–39</text>
-    <text x="465" y="776" text-anchor="middle" class="node-tiny">ลดเหลือ ~0.71× (กันภาพตก)</text>
+    <rect x="382" y="745" width="160" height="44" rx="5" fill="#fbf5e8" stroke="#8b2f24" stroke-width="1.2"/>
+    <text x="462" y="760" text-anchor="middle" class="node-tiny" font-weight="700" fill="#8b2f24">Round 3 · +Parent D</text>
+    <text x="462" y="773" text-anchor="middle" class="node-tiny">Hard-Case L20–39 (552)</text>
+    <text x="462" y="785" text-anchor="middle" class="node-tiny" fill="#244a3b">Weak 89.6% · NLL 0.203</text>
 
-    <rect x="550" y="747" width="146" height="34" rx="5" fill="#fbf5e8" stroke="#8f6321" stroke-width="1.2"/>
-    <text x="623" y="762" text-anchor="middle" class="node-tiny" font-weight="700" fill="#8f6321">Parent B + Wisp v7</text>
-    <text x="623" y="776" text-anchor="middle" class="node-tiny">v7 shexp +0.32× · ล้างจีน</text>
+    <rect x="554" y="745" width="160" height="44" rx="5" fill="#e8efe9" stroke="#244a3b" stroke-width="1.4"/>
+    <text x="634" y="760" text-anchor="middle" class="node-tiny" font-weight="700" fill="#1b3b2f">Round 4 · +Parent E</text>
+    <text x="634" y="773" text-anchor="middle" class="node-tiny">R2×R3×Multimodal Replay</text>
+    <text x="634" y="785" text-anchor="middle" class="node-tiny" font-weight="700" fill="#1b3b2f">Vis 100%! · Val 86.7%</text>
 
-    <text x="465" y="803" text-anchor="middle" font-family="Georgia, 'Noto Sans Thai', serif" font-size="11.8" font-weight="700" fill="#244a3b">Unseen Val: Thai Weak 82.2% · EN 100% · TH 100% · Visual 100% (กู้คืนจาก 96%!)</text>
-    <text x="465" y="820" text-anchor="middle" class="node-tiny">ล็อก Vision Encoder &amp; PLE N-grams ของ Clef-2 ไว้ 100% · แก้แค่ 7 Shards (279 tensors)</text>
+    <text x="464" y="808" text-anchor="middle" font-family="Georgia, 'Noto Sans Thai', serif" font-size="11.5" font-weight="700" fill="#244a3b">R4 Pareto Genome: d_attn 1.0–1.2× · d_shexp 0.52× · e_shexp_top 0.75× · v7 +0.09×</text>
+    <text x="464" y="823" text-anchor="middle" class="node-tiny">Unseen Val: Thai Weak 86.7% · EN 100% · TH 100% · Visual 100% · Δlogit −0.002</text>
   </g>
 
   <!-- Arrow Down to FINAL CHAMPION -->
-  <path d="M 465 830 L 465 874" stroke="#2b5545" stroke-width="2.6" fill="none" marker-end="url(#arrowGreen)"/>
-  <text x="478" y="857" class="note-ital" fill="#2b5545">+ สวม Head (2B_gen15) จาก Adam-ES ด้านขวา</text>
+  <path d="M 464 832 L 464 874" stroke="#2b5545" stroke-width="2.6" fill="none" marker-end="url(#arrowGreen)"/>
+  <text x="478" y="857" class="note-ital" fill="#2b5545">+ สวม Head (Round 4 Adam-ES) ด้านขวา</text>
 
-  <!-- FINAL CHAMPION: CLEF-2-TH-BRED -->
+  <!-- FINAL CHAMPION: CLEF-2-TH-BRED (ROUND 4 RELEASE) -->
   <g filter="url(#softInk)">
     <rect x="165" y="878" width="575" height="176" rx="14" fill="url(#verdigrisWash)" stroke="#244a3b" stroke-width="2.8"/>
     <rect x="172" y="885" width="561" height="162" rx="10" fill="none" stroke="#244a3b" stroke-width="0.9" stroke-dasharray="4 2"/>
-    <text x="452" y="910" text-anchor="middle" font-family="Georgia, 'Noto Serif Thai', serif" font-size="18" font-weight="700" fill="#1b3b2f">★ รุ่นผู้ชนะ: centillex/Clef-2-TH-Bred (Round 2 Final) ★</text>
-    <text x="452" y="929" text-anchor="middle" class="note-ital" fill="#244a3b">ผลสอบชุดปิด Sealed Unseen Test (64 ข้อข้อความใหม่ + ใบเสร็จภาพถ่ายใหม่ 4 ใบ / 32 ข้อ + Dual-Mode)</text>
+    <text x="452" y="910" text-anchor="middle" font-family="Georgia, 'Noto Serif Thai', serif" font-size="18" font-weight="700" fill="#1b3b2f">★ รุ่นผู้ชนะ: centillex/Clef-2-TH-Bred (Round 4 Release) ★</text>
+    <text x="452" y="929" text-anchor="middle" class="note-ital" fill="#244a3b">ผลสอบชุดปิด Sealed Unseen Test ชุดเดิมเป๊ะ (64 ข้อข้อความใหม่ + ใบเสร็จภาพถ่ายใหม่ 4 ใบ / 32 ข้อ)</text>
     <line x1="190" y1="939" x2="715" y2="939" stroke="#5b8473" stroke-width="1"/>
 
     <!-- 3 Result Columns -->
-    <text x="195" y="962" class="node-sub" font-weight="700" fill="#1b3b2f">Thai Weak รวม (48 ข้อ):</text>
-    <text x="195" y="982" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#8b2f24">47.9% → 79.2%</text>
-    <text x="195" y="1000" class="node-tiny" font-weight="700" fill="#244a3b">(+31.2% · NLL 2.200 → 0.484)</text>
-    <text x="195" y="1018" class="node-tiny">• นาฬิกา 6 ชม.: 43.8% → 81.2%</text>
-    <text x="195" y="1034" class="node-tiny">• หน่วยไทย: 37.5% → 75.0%</text>
+    <text x="192" y="962" class="node-sub" font-weight="700" fill="#1b3b2f">Thai Weak รวม (48 ข้อ):</text>
+    <text x="192" y="982" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#8b2f24">47.9% → 89.6%</text>
+    <text x="192" y="1000" class="node-tiny" font-weight="700" fill="#244a3b">(+41.7% · NLL 2.200 → 0.216)</text>
+    <text x="192" y="1018" class="node-tiny">• นาฬิกา 6 ชม.: 43.8% → 87.5%</text>
+    <text x="192" y="1034" class="node-tiny">• หน่วยไทย: 37.5% → 87.5%</text>
 
-    <line x1="388" y1="948" x2="388" y2="1038" stroke="#7aa091" stroke-width="0.9" stroke-dasharray="3 2"/>
+    <line x1="384" y1="948" x2="384" y2="1038" stroke="#7aa091" stroke-width="0.9" stroke-dasharray="3 2"/>
 
-    <text x="404" y="962" class="node-sub" font-weight="700" fill="#1b3b2f">พ.ศ. / ปีงบ / ม.118:</text>
-    <text x="404" y="982" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#244a3b">62.5% → 81.2%</text>
-    <text x="404" y="1002" class="node-sub" font-weight="700" fill="#1b3b2f">Visual EN–TH Bias:</text>
-    <text x="404" y="1020" class="stat-bold">-0.703 → -0.426</text>
-    <text x="404" y="1035" class="node-tiny">(บน Val ลดเหลือ +0.002!)</text>
+    <text x="398" y="962" class="node-sub" font-weight="700" fill="#1b3b2f">พ.ศ. / ปีงบ / ม.118:</text>
+    <text x="398" y="982" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#244a3b">62.5% → 93.8%</text>
+    <text x="398" y="1002" class="node-sub" font-weight="700" fill="#1b3b2f">Visual EN–TH Bias:</text>
+    <text x="398" y="1020" class="stat-bold">-0.703 → -0.345</text>
+    <text x="398" y="1035" class="node-tiny">(บน Val ลดเหลือ −0.002!)</text>
 
     <line x1="552" y1="948" x2="552" y2="1038" stroke="#7aa091" stroke-width="0.9" stroke-dasharray="3 2"/>
 
-    <text x="564" y="962" class="node-sub" font-weight="700" fill="#1b3b2f">Anti-Forgetting Guards:</text>
-    <text x="564" y="982" font-family="Georgia, 'Noto Sans Thai', serif" font-size="12" font-weight="700" fill="#244a3b">• EN SystemOne: 100%</text>
-    <text x="564" y="1000" font-family="Georgia, 'Noto Sans Thai', serif" font-size="12" font-weight="700" fill="#244a3b">• ใบเสร็จใหม่: 96.9%</text>
-    <text x="564" y="1018" font-family="Georgia, 'Noto Sans Thai', serif" font-size="12" font-weight="700" fill="#244a3b">• TH Guard: 87.5% (NLL↓)</text>
-    <text x="564" y="1035" font-family="Georgia, 'Noto Sans Thai', serif" font-size="12" font-weight="700" fill="#244a3b">• Dual-Mode: 0/3 หลุดจีน</text>
+    <text x="564" y="962" class="node-sub" font-weight="700" fill="#1b3b2f">Pareto Visual &amp; Guards:</text>
+    <text x="564" y="982" font-family="Georgia, 'Noto Sans Thai', serif" font-size="12" font-weight="700" fill="#8b2f24">• ใบเสร็จใหม่: 100.0%!</text>
+    <text x="564" y="1000" font-family="Georgia, 'Noto Sans Thai', serif" font-size="12" font-weight="700" fill="#244a3b">  (EN 100% · TH 100%!)</text>
+    <text x="564" y="1018" font-family="Georgia, 'Noto Sans Thai', serif" font-size="12" font-weight="700" fill="#244a3b">• EN SystemOne: 100%</text>
+    <text x="564" y="1035" font-family="Georgia, 'Noto Sans Thai', serif" font-size="12" font-weight="700" fill="#244a3b">• TH Guard: 87.5% (0.27)</text>
   </g>
 
 
