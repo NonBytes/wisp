@@ -1,0 +1,226 @@
+{
+  "profile": "thai-erp-business/v1alpha1",
+  "total": 40,
+  "acc_pass": 30,
+  "acc_pct": 75.0,
+  "script_clean_pct": 100.0,
+  "glued_en_th_pct": 0.0,
+  "strict_pass": 30,
+  "strict_pct": 75.0,
+  "by_category": {
+    "quotation": {
+      "total": 5,
+      "acc_pass": 5,
+      "acc_pct": 100.0,
+      "clean_pct": 100.0
+    },
+    "vat_pp30": {
+      "total": 6,
+      "acc_pass": 4,
+      "acc_pct": 66.7,
+      "clean_pct": 100.0
+    },
+    "wht": {
+      "total": 7,
+      "acc_pass": 6,
+      "acc_pct": 85.7,
+      "clean_pct": 100.0
+    },
+    "50tawi_pnd": {
+      "total": 5,
+      "acc_pass": 2,
+      "acc_pct": 40.0,
+      "clean_pct": 100.0
+    },
+    "invoice_taxpoint": {
+      "total": 5,
+      "acc_pass": 4,
+      "acc_pct": 80.0,
+      "clean_pct": 100.0
+    },
+    "procurement_inventory": {
+      "total": 4,
+      "acc_pass": 4,
+      "acc_pct": 100.0,
+      "clean_pct": 100.0
+    },
+    "payroll_hr": {
+      "total": 4,
+      "acc_pass": 2,
+      "acc_pct": 50.0,
+      "clean_pct": 100.0
+    },
+    "finance_accounting": {
+      "total": 4,
+      "acc_pass": 3,
+      "acc_pct": 75.0,
+      "clean_pct": 100.0
+    }
+  },
+  "failures": [
+    {
+      "id": "ERP-VAT-03",
+      "category": "vat_pp30",
+      "acc_ok": false,
+      "foreign_leak": false,
+      "glued_en_th": false,
+      "missing_groups": [
+        [
+          "เครดิต",
+          "ยกไป"
+        ]
+      ],
+      "forbid_hits": [],
+      "snippet": "บริษัทมีสถานะเป็น **ภาษีซื้อเกินภาษีขาย** หรือ **ภาษีซื้อรอหักกลบ**  เนื่องจากภาษีซื้อ 65,000 บาท มากกว่าภาษีขาย 42,000 บาท บริษัทจึงไม่ต้องชำระภาษีเพิ่มในงวดนี้ แต่จะมีภาษีซื้อส่ว"
+    },
+    {
+      "id": "ERP-VAT-06",
+      "category": "vat_pp30",
+      "acc_ok": false,
+      "foreign_leak": false,
+      "glued_en_th": false,
+      "missing_groups": [
+        [
+          "23"
+        ]
+      ],
+      "forbid_hits": [],
+      "snippet": "แบบแสดงรายการภาษีมูลค่าเพิ่ม ภ.พ.30 ประจำเดือนมกราคม ยื่นภายในเดือนกุมภาพันธ์ ดังนี้  ยื่นแบบกระดาษที่สำนักงานสรรพากร ภายในวันที่ 15 ของเดือนถัดไป  ยื่นผ่านระบบอินเทอร์เน็ต ภายในวั"
+    },
+    {
+      "id": "ERP-WHT-02",
+      "category": "wht",
+      "acc_ok": false,
+      "foreign_leak": false,
+      "glued_en_th": false,
+      "missing_groups": [
+        [
+          "ไม่ต้องหัก",
+          "0%",
+          "ไม่มีการหัก",
+          "ไม่หัก"
+        ]
+      ],
+      "forbid_hits": [],
+      "snippet": "หนึ่งเปอร์เซ็นต์"
+    },
+    {
+      "id": "ERP-50T-02",
+      "category": "50tawi_pnd",
+      "acc_ok": false,
+      "foreign_leak": false,
+      "glued_en_th": false,
+      "missing_groups": [
+        [
+          "ทันทีทุกครั้งที่มีการหัก",
+          "ทุกครั้งที่จ่าย",
+          "ในทันที"
+        ],
+        [
+          "2 ฉบับ",
+          "ฉบับที่ 1",
+          "ฉบับที่ 2",
+          "4 ฉบับ"
+        ]
+      ],
+      "forbid_hits": [],
+      "snippet": "หนังสือรับรองการหักภาษี ณ ที่จ่าย ผู้จ่ายเงินต้องออกให้แก่ผู้ถูกหักภาษีภายในสิบห้าวันนับแต่วันสิ้นเดือนที่ได้หักภาษีไว้  โดยปกติในระบบบัญชีอิเล็กทรอนิกส์จะพิมพ์หนังสือรับรองดังกล่า"
+    },
+    {
+      "id": "ERP-50T-03",
+      "category": "50tawi_pnd",
+      "acc_ok": false,
+      "foreign_leak": false,
+      "glued_en_th": false,
+      "missing_groups": [
+        [
+          "15"
+        ]
+      ],
+      "forbid_hits": [],
+      "snippet": "ภายในวันที่ ๗ ของเดือนเมษายน"
+    },
+    {
+      "id": "ERP-50T-05",
+      "category": "50tawi_pnd",
+      "acc_ok": false,
+      "foreign_leak": false,
+      "glued_en_th": false,
+      "missing_groups": [
+        [
+          "ใบแทน"
+        ]
+      ],
+      "forbid_hits": [],
+      "snippet": "ในระบบ ERP ต้องดำเนินการออกหนังสือรับรองการหักภาษี ณ ที่จ่าย (ภ.ง.ด. 50 ทวิ) ฉบับใหม่ โดย **ห้ามใช้เลขที่เอกสารเดิมซ้ำ** และต้องทำเครื่องหมายให้ชัดเจนว่าเป็นฉบับออกแทน  ### 1. หลัก"
+    },
+    {
+      "id": "ERP-INV-03",
+      "category": "invoice_taxpoint",
+      "acc_ok": false,
+      "foreign_leak": false,
+      "glued_en_th": false,
+      "missing_groups": [
+        [
+          "ลำดับ",
+          "เลขที่"
+        ]
+      ],
+      "forbid_hits": [],
+      "snippet": "ตามมาตรา 86/4 แห่งประมวลรัษฎากร ใบกำกับภาษีเต็มรูปต้องมีรายการบังคับดังต่อไปนี้  1. คำว่า ใบกำกับภาษี 2. ชื่อ นามสกุล หรือชื่อผู้ประกอบการ เลขประจำตัวผู้เสียภาษีอากร และที่อยู่ของผ"
+    },
+    {
+      "id": "ERP-HR-01",
+      "category": "payroll_hr",
+      "acc_ok": false,
+      "foreign_leak": false,
+      "glued_en_th": false,
+      "missing_groups": [
+        [
+          "600"
+        ],
+        [
+          "1,200",
+          "1200"
+        ]
+      ],
+      "forbid_hits": [],
+      "snippet": "ค่าจ้างต่อชั่วโมงเท่ากับ ๑๐๐ บาท  วันทำงานปกติ ทำโอที ๔ ชั่วโมง ๒ ชั่วโมงแรก คิดอัตราครึ่งหนึ่งของค่าจ้างปกติ ๒ ชั่วโมงแรก คูณ ๑.๕ เท่า เท่ากับ ๓๐๐ บาท อีก ๒ ชั่วโมง คิดอัตราสองเท่"
+    },
+    {
+      "id": "ERP-HR-04",
+      "category": "payroll_hr",
+      "acc_ok": false,
+      "foreign_leak": false,
+      "glued_en_th": false,
+      "missing_groups": [
+        [
+          "ภ.ง.ด.1",
+          "ภงด.1"
+        ],
+        [
+          "ภ.ง.ด.1 ก",
+          "ภ.ง.ด.1ก",
+          "ภงด.1ก"
+        ]
+      ],
+      "forbid_hits": [],
+      "snippet": "การหักภาษีเงินได้ ณ ที่จ่ายจากเงินเดือนพนักงานประจำทุกเดือน ต้องยื่นนำส่งกรมสรรพากรด้วยแบบแสดงรายการภาษีเงินได้หัก ณ ที่จ่าย ภ.ง.ด. 1 ภายในวันที่ 7 ของเดือนถัดไป  เมื่อสิ้นปีต้องสร"
+    },
+    {
+      "id": "ERP-FIN-03",
+      "category": "finance_accounting",
+      "acc_ok": false,
+      "foreign_leak": false,
+      "glued_en_th": false,
+      "missing_groups": [
+        [
+          "13,450",
+          "13450"
+        ]
+      ],
+      "forbid_hits": [],
+      "snippet": "ฝ่ายการเงินต้องเบิกชดเชยเงินสดย่อย หนึ่งหมื่นสามพันสี่ร้อยห้าสิบ บาท"
+    }
+  ]
+}
