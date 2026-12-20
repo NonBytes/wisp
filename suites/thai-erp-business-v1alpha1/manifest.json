@@ -1,0 +1,22 @@
+{
+  "profile": "thai-erp-business/v1alpha1",
+  "license": "MIT (100% clean-room Thai ERP & Everyday Business benchmark)",
+  "total_prompts": 40,
+  "categories": {
+    "quotation": 5,
+    "vat_pp30": 6,
+    "wht": 7,
+    "50tawi_pnd": 5,
+    "invoice_taxpoint": 5,
+    "procurement_inventory": 4,
+    "payroll_hr": 4,
+    "finance_accounting": 4
+  },
+  "suites": {
+    "erp_full": {
+      "file": "prompts.jsonl",
+      "count": 40,
+      "sha256": "8a811ea32bfc4d41827d3c9ad822b9018ffd92de4a1d08d06701178ce201b6a2"
+    }
+  }
+}
